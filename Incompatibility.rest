@@ -142,45 +142,6 @@ Incompatibility with GNAT runtime
 
 Refer `GNAT reference manual <http://gcc.gnu.org/onlinedocs/gnat_rm/>`_.
 
-Form parameter
---------------
-
-- TEXT_TRANSLATION=[YES|NO]
-  
-  This parameter selects line-mark on GNAT runtime.
-  
-  ``"lm=m"`` (CR-LF), ``"lm=cr"`` (CR) or ``"lm=lf"`` (LF) are supported on drake. Please replace.
-  LF is default on POSIX platform.
-  
-  (CR-LF may be default on Windows in the future)
-
-- SHARED=[YES|NO]
-  
-  This parameter selects file locking mode on GNAT runtime.
-  
-  ``"shared=yes"`` (shared-lock) or ``"shared=no"`` (exclusive-lock) are supported on drake, too.
-  But default mode is different.
-  Shared-lock is default when ``In_File``.
-  Exclusive-lock is default when others (``Out_File`` or ``Append_File``).
-
-- WCEM=[n|h|u|s|e|8|b]
-  
-  This parameter selects encoding/decoding mode for contents of a file on ``Wide_Text_IO``/``Wide_Wide_Text_IO`` of GNAT runtime.
-  
-  It's disused.
-  ``Wide_Text_IO`` is always consider contents of a file as UTF-8 and encode/decode it to UTF-16, and ``Wide_Wide_Text_IO`` encode/decode it to UTF-32 on drake.
-  
-  (I have a plan to make a parameter to switch to use the user locale (ex. Latin-1, SHIFT-JIS) depended on the setting of operating system, on only Windows, in the future.
-  This parameter will have only an effect for contents of a file.
-  ``Text_IO`` will do appropriate conversion to keep that ``String`` is UTF-8 in the application.)
-
-- ENCODING=[UTF8|8BITS]
-  
-  This parameter selects an encoding of file name on GNAT runtime.
-  
-  It's disused.
-  File name is always UTF-8 on drake.
-
 The libraries possible to replace easily
 ----------------------------------------
 
@@ -239,11 +200,24 @@ Interfaces.C.Streams    C.stdio (stdio.h)
 Latin-9 packages
 ----------------
 
-``Ada.Characters.Latin_9``, ``Ada.Characters.Wide_Latin_9``, ``Ada.Characters.Wide_Wide_Latin_9`` of GNAT runtime are not supported.
++--------------------------------+
+|GNAT library                    |
++================================+
+|Ada.Characters.Latin_9          |
++--------------------------------+
+|Ada.Characters.Wide_Latin_9     |
++--------------------------------+
+|Ada.Characters.Wide_Wide_Latin_9|
++--------------------------------+
 
-Excuse me, I have broken the rule, and might not have a right to pursues these.
+GNAT has latin-9 packages. These are not supported in drake.
+
+Excuse me, I have broken the rule, and might not have a right to pursues.
 But I think... is RM A.3.3 really permit it?
 It's consistent from start to finish in the standard that ``Character``/``String`` is latin-1, ``Wide_Character``/``Wide_String`` is UCS-2 and ``Wide_Wide_Character``/``Wide_Wide_String`` is UCS-4.
+
+(RM 3.5.2 allows to make ``Character`` as EBCDIC by **enumeration_representation_clause**.
+It means ``Character'Val`` and ``Character'Pos`` takes a code as latin-1 as ever.)
 
 Perhaps, this is a correct declaration ::
 
@@ -257,14 +231,82 @@ instead of the declaration in a-cwila9.ads. ::
 
 What do you think?
 
+Form parameter
+--------------
+
+* New-line marker
+
+================================= ============= =================================
+Form in GNAT                      Form in drake What does New_Line put
+================================= ============= =================================
+"text_translation=yes" or default default       LF in POSIX or CR & LF in Windows
+"text_translation=no"             "lm=lf"       LF
+nothing                           "lm=m"        CR & LF
+nothing                           "lm=cr"       CR
+================================= ============= =================================
+
+* Locking mode
+
+======================= ================================== ========================
+Form in GNAT            Form in drake                      Locking mode
+======================= ================================== ========================
+"shared=yes" or default "shared=yes" or default of In_File Shared-locking mode
+"shared=no"             "shared=no" or default of Out_File Exclusive-locking mode
+======================= ================================== ========================
+
+* Encoding of file name
+
+=========================== ==================== ============================================
+Form in GNAT                Form in drake        Which encoding is Name parameter interpreted
+=========================== ==================== ============================================
+"encoding=8bits" or default (nothing)            The system locale
+"encoding=utf8"             (default and always) UTF-8
+=========================== ==================== ============================================
+
+* Encoding of file contents
+
+====================== ============= ========== =======================
+Form in GNAT           Form in drake In program In file
+====================== ============= ========== =======================
+"wcem=n" or default    (default)     Binary     Binary
+"wcem=h"               (nothing)     16#ABCD#   16#1c# 'A' 'B' 'C' 'D'
+"wcem=u"               (nothing)     16#ABCD#   16#AB# 16#CD#
+"wcem=s"               (nothing)     JIS code   Shift JIS
+"wcem=e"               (nothing)     JIS code   EUC-JP
+"wcem=8"               (nothing)     UCS-2      UTF-8
+"wcem=b"               (nothing)     16#ABCD#   '[' 'A' 'B' 'C' 'D' ']'
+====================== ============= ========== =======================
+
+I have a plan to make a parameter to switch to the system locale (``LANG`` variable or ``GetACP``), in the future.
+
+=================== ========== =================
+Form in drake       In program In file
+=================== ========== =================
+"encode=system" ??? UCS-4      The system locale
+=================== ========== =================
+
 Interface to FILE *
 -------------------
 
-GNAT runtime provides ``*_IO.C_Streams`` package to access ``FILE *`` of C runtime.
++-------------------------------+
+|GNAT library                   |
++===============================+
+|Ada.Direct_IO.C_Streams        |
++-------------------------------+
+|Ada.Streams.Stream_IO.C_Streams|
++-------------------------------+
+|Ada.Sequential_IO.C_Streams    |
++-------------------------------+
+|Ada.Text_IO.C_Streams          |
++-------------------------------+
 
-I/O packages of drake use system calls directly. These do not use ``FILE *``.
+GNAT runtime provides ``C_Streams`` package to access ``FILE *`` of C runtime.
+
+These I/O packages in drake use system calls directly. These do not use ``FILE *``.
+So, there is no way to access to ``FILE *``.
+
 If you want to use ``Text_IO.File_Type`` as a stream, please use ``Ada.Text_IO.Text_Streams`` package.
-If you want to do low-level operation, please see ``*_IO.Inside`` packages.
+If you want to do low-level operation, please see ``Inside`` packages.
 (Attention please. The packages named ``Inside`` are for implementation. I may change these more easily.)
 
 Other packages
