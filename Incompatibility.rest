@@ -1,0 +1,273 @@
+Incompatibility features
+========================
+
+There is the list of ACATS violations, see drake-expected.txt_.
+
+.. _drake-expected.txt: https://github.com/ytomino/drake/blob/master/demo/acats/drake-expected.txt
+
+.. contents::
+
+Incompatibility with the standard
+*********************************
+
+Refer `Ada Standards <http://www.adaic.org/ada-resources/standards/>`_ and `ACATS <http://www.ada-auth.org/acats.html>`_.
+
+String is UTF-8, not Latin-1
+----------------------------
+
+This is a large violation of the standard.
+But I think it's usable and indispensable for real-world applications.
+
+For example, ``String`` contains latin-1 characters in the standard.
+But the encoding of modern operating systems is usually unicode.
+By the way, you want to open a file. The ``Name`` parameter of ``Open`` is ``String``.
+Therefore you can not open a file named with unicode!
+(``Wide_Wide_Open`` is not existing. Also, if ``Wide_Wide_Open`` is existing, normal ``Open`` will be garbage...)
+
+Next, you want to convert a line read from the file to upper case.
+``Ada.Characters.Handling.To_Upper`` converts all latin-1 alphabets including upper half characters.
+It means that ``To_Upper`` may break multi-byte characters of UTF-8.
+You can not use standard library and have to write new case conversion function.
+
+It's not possible to use almost all standard functions at all like this...
+if we keep the standard :-)
+
+``Character'Image`` returns no ASCII names (ex. ``"BPH"`` for ``16#82#``) but returns ``"Hex_82"``.
+``Character'Value`` does not parse ASCII names.
+
+All functions of drake treat ``String`` as UTF-8, ``Wide_String`` as UTF-16, and ``Wide_Wide_String`` as UTF-32.
+
+The upper half values of ``Ada.Characters.Latin_1`` are redefined as UTF-8 ``String`` instead of latin-1 ``Character``.
+
+``Ada.Strings.Maps.Character_Set`` and ``Character_Mapping`` are able to have all of UCS-4 characters.
+All functions taking these types in ``Ada.Strings.Fixed``, ``Ada.Strings.Bounded`` and ``Ada.Strings.Unbounded`` process by each code-points instead of each raw elements.
+
+``Ada.Characters.Handling`` and ``Ada.Strings.Maps.Constants`` have full Unicode Character Database.
+
+The functions in ``Ada.Characters.Conversions`` convert UTF-8/16/32.
+(``Ada.Strings.UTF_Encoding`` is unnecessary)
+
+The functions in ``Ada.Wide_Text_IO``/``Wide_Wide_Text_IO`` convert between UTF-16 ``Wide_String`` (or UTF-32 ``Wide_Wide_String``) and UTF-8 in a file.
+
+Other Wide/Wide_Wide version functions (ex. ``Ada.Exceptions.Wide_Exception_Name``, ``Ada.Tags.Wide_Wide_Expanded_Name`` and etc...) returns UTF-16/32 converted from UTF-8 ``String``.
+
+Ada.Calendar can't handle all range
+-----------------------------------
+
+These functions in ``Ada.Calendar`` calls POSIX time functions.
+Unfortunately, the valid range of POSIX time is smaller than the range of the subtypes in ``Ada.Calendar`` in the standard.
+These functions may cause a error when you gived a value that is out of POSIX time.
+
+(It's not my policy. It's just my omission.)
+
+Strict End_Of_File
+------------------
+
+``Text_IO.End_Of_File`` shold return true over one end-of-line in the standard,
+but this behavior has a little problem that it ignores the last empty line in a file.
+Please imagine a file containing 10 empty lines, and you are going to copy this file with ``Text_IO``. ::
+
+  with Text_IO; use Text_IO;
+  with Ada.Command_Line;
+  procedure M is
+     S, D : File_Type;
+  begin
+     Open (S, Mode => In_File, Name => Ada.Command_Line.Argument (1));
+     Create (D, Mode => Out_File, Name => Ada.Command_Line.Argument (2));
+     while not End_Of_File (S) loop
+        Put_Line (D, Get_Line (S));
+     end loop;
+     Close (D);
+     Close (S);
+  end M;
+
+You may get a file containing 9 empty lines after one execution,
+and get a file containing 8 empty lines after twice execution,
+and get a file containing 7 empty lines...
+
+``Text_IO.End_Of_File`` of drake is *strict*.
+It does not ignore any end-of-line, and you may get a file containing 10 lines.
+
+Default Out_File sharing mode is exclusive
+------------------------------------------
+
+It causes dead-lock like below: ::
+
+ with Text_IO; use Text_IO;
+ procedure M is
+    File_1, File_2 : File_Type;
+ begin
+    Create (File_1, Mode => Out_File, Name => "a"); -- acquiring exclusive-lock
+    Open (File_2, Mode => In_File, Name => "a"); -- dead lock !!
+ end M;
+
+It's able to use shared-lock instead of exclusive-lock. ::
+
+ Create (..., Form => "shared=yes");
+
+Separated packages
+------------------
+
+Some packages (ex. ``Ada.Strings.Bounded`` and etc...) are separated since convenience of my implemetation like below: ::
+
+ with A_Impl_1;
+ with A_Impl_2;
+ pacakge A is
+    subtype T is A_Impl_1.T;
+    function "=" (Lef, Right : T) return Boolean renames A_Impl_1."=";
+    procedure P renames A_Impl_2.P;
+ end A;
+
+Normally, it's no problem, of course.
+But it causes a little error on rare case. ::
+
+ with A;
+ procedure M is
+    use A;
+    use type A.T;
+    X, Y : T;
+    Z : Boolean;
+ begin
+    Z := X = Y; -- error !!
+    -- A."=" (introduced by use A) conflicts with A_Impl_1."=" (introduced by use type A.T)
+ end M;
+
+Unimplemented
+-------------
+
+Many many features are unimplemented.
+
+Incompatibility with GNAT runtime
+*********************************
+
+Refer `GNAT reference manual <http://gcc.gnu.org/onlinedocs/gnat_rm/>`_.
+
+Form parameter
+--------------
+
+- TEXT_TRANSLATION=[YES|NO]
+  
+  This parameter selects line-mark on GNAT runtime.
+  
+  ``"lm=m"`` (CR-LF), ``"lm=cr"`` (CR) or ``"lm=lf"`` (LF) are supported on drake. Please replace.
+  LF is default on POSIX platform.
+  
+  (CR-LF may be default on Windows in the future)
+
+- SHARED=[YES|NO]
+  
+  This parameter selects file locking mode on GNAT runtime.
+  
+  ``"shared=yes"`` (shared-lock) or ``"shared=no"`` (exclusive-lock) are supported on drake, too.
+  But default mode is different.
+  Shared-lock is default when ``In_File``.
+  Exclusive-lock is default when others (``Out_File`` or ``Append_File``).
+
+- WCEM=[n|h|u|s|e|8|b]
+  
+  This parameter selects encoding/decoding mode for contents of a file on ``Wide_Text_IO``/``Wide_Wide_Text_IO`` of GNAT runtime.
+  
+  It's disused.
+  ``Wide_Text_IO`` is always consider contents of a file as UTF-8 and encode/decode it to UTF-16, and ``Wide_Wide_Text_IO`` encode/decode it to UTF-32 on drake.
+  
+  (I have a plan to make a parameter to switch to use the user locale (ex. Latin-1, SHIFT-JIS) depended on the setting of operating system, on only Windows, in the future.
+  This parameter will have only an effect for contents of a file.
+  ``Text_IO`` will do appropriate conversion to keep that ``String`` is UTF-8 in the application.)
+
+- ENCODING=[UTF8|8BITS]
+  
+  This parameter selects an encoding of file name on GNAT runtime.
+  
+  It's disused.
+  File name is always UTF-8 on drake.
+
+The libraries possible to replace easily
+----------------------------------------
+
+=================================== =======================================================
+GNAT library                        similar library in drake (or defined in the standard)
+=================================== =======================================================
+Ada.Characters.Wide_Latin_1         Ada.Wide_Characters.Latin_1
+Ada.Characters.Wide_Wide_Latin_1    Ada.Wide_Wide_Characters.Latin_1
+Ada.Command_Line.Environment        Ada.Environment_Variables
+Ada.Containers.Formal_*             Ada.Containers.*
+Ada.Strings.Unbounded.Text_IO       Ada.Text_IO.Unbounded
+Ada.Wide_Characters.Unicode         Ada.Strings.Wide_Maps.Wide_Constants
+Ada.Wide_Wide_Characters.Unicode    Ada.Strings.Wide_Wide_Maps.Wide_Wide_Constants
+GNAT.Bubble_Sort (A/G)              Ada.Containers.Generic_Array_Sort [#sort]_
+GNAT.Byte_Order_Mark                Ada.Strings.UTF_Encoding
+GNAT.Calendar                       Ada.Calendar.Formatting
+GNAT.Calendar.Time_IO               Ada.Calendar.Formatting
+GNAT.Case_Util                      Ada.Characters.ASCII.Handling
+GNAT.Debug_Utilities                System.Address_Image
+GNAT.Decode_String                  Ada.Characters.Conversions or Ada.Strings.UTF_Encoding
+GNAT.Decode_UTF8_String             Ada.Characters.Conversions or Ada.Strings.UTF_Encoding
+GNAT.Directory_Operations           Ada.Directories
+GNAT.Directory_Operations.Iteration Ada.Directories
+GNAT.Dynamic_HTables                Ada.Containers.Hashed_Maps
+GNAT.Dynamic_Tables                 Ada.Containers.Vectors
+GNAT.Encode_String                  Ada.Characters.Conversions or Ada.Strings.UTF_Encoding
+GNAT.Encode_UTF8_String             Ada.Characters.Conversions or Ada.Strings.UTF_Encoding
+GNAT.Expect                         Ada.Processes
+GNAT.Heap_Sort (A/G)                Ada.Containers.Generic_Array_Sort [#sort]_
+GNAT.HTables                        Ada.Containers.Hashed_Maps
+GNAT.IO                             Ada.Text_IO
+GNAT.MBBS_Discrete_Random           Ada.Numerics.Discrete_Random [#random]_
+GNAT.MBBS_Float_Random              Ada.Numerics.Float_Random [#random]_
+GNAT.Random_Numbers                 Ada.Numerics.MT19937
+GNAT.Source_Info                    Ada.Debug
+GNAT.Strings                        Ada.Strings.Unbounded
+GNAT.Tables                         Ada.Containers.Vectors
+GNAT.Time_Stamp                     Ada.Calendar.Formatting
+=================================== =======================================================
+
+.. [#sort] Ada.Containers.Generic_Array_Sort in drake is implemented with in-place merge sort.
+.. [#random] Ada.Numerics.Discrete_Random and Float_Random in drake is implemented with MT19937.
+
+Some interface libraries for operating system or C runtime are able to be replaced with translated headers generated by `headmaster <https://github.com/ytomino/headmaster>`_.
+
+======================= ===========================================================
+GNAT library            similar translated headers
+======================= ===========================================================
+GNAT.OS_Lib             C.time (time.h), C.stdlib (stdlib.h) or C.unistd (unistd.h)
+GNAT.Threads            C.pthread (pthread.h)
+GNAT.Signals            C.signal (signal.h)
+Interfaces.C.Extensions C
+Interfaces.C.Streams    C.stdio (stdio.h)
+======================= ===========================================================
+
+Latin-9 packages
+----------------
+
+``Ada.Characters.Latin_9``, ``Ada.Characters.Wide_Latin_9``, ``Ada.Characters.Wide_Wide_Latin_9`` of GNAT runtime are not supported.
+
+Excuse me, I have broken the rule, and might not have a right to pursues these.
+But I think... is RM A.3.3 really permit it?
+It's consistent from start to finish in the standard that ``Character``/``String`` is latin-1, ``Wide_Character``/``Wide_String`` is UCS-2 and ``Wide_Wide_Character``/``Wide_Wide_String`` is UCS-4.
+
+Perhaps, this is a correct declaration ::
+
+ Euro_Sign : constant Wide_Character := Wide_Character'Val (16#20AC#);
+ -- good, it represents one latin-9 character as UCS-2 Wide_Character.
+
+instead of the declaration in a-cwila9.ads. ::
+
+ Euro_Sign : constant Wide_Character := Wide_Character'Val (164);
+ -- bad, it breaks the rule that Wide_Character is UCS-2
+
+What do you think?
+
+Interface to FILE *
+-------------------
+
+GNAT runtime provides ``*_IO.C_Streams`` package to access ``FILE *`` of C runtime.
+
+I/O packages of drake use system calls directly. These do not use ``FILE *``.
+If you want to use ``Text_IO.File_Type`` as a stream, please use ``Ada.Text_IO.Text_Streams`` package.
+If you want to do low-level operation, please see ``*_IO.Inside`` packages.
+(Attention please. The packages named ``Inside`` are for implementation. I may change these more easily.)
+
+Other packages
+--------------
+
+Other many GNAT libraries are not supported.
