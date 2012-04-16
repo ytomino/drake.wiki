@@ -1,0 +1,2665 @@
+=================
+Extended features
+=================
+
+.. contents::
+
+Standard packages
+*****************
+
+Ada
+---
+
+:file: `ada.ads <source/ada.ads>`_
+
+| This is usable debug output.
+| It placed in package Ada directly, therefore it makes no necessary additonal "with" clause.
+
+::
+
+ package Debug is
+    function File return String;
+    function Line return Positive;
+    function Source_Location return String;
+    function Enclosing_Entity return String;
+    procedure Put (
+       S : String;
+       Source_Location : String := Debug.Source_Location;
+       Enclosing_Entity : String := Debug.Enclosing_Entity);
+    function Put (
+       S : String;
+       Source_Location : String := Debug.Source_Location;
+       Enclosing_Entity : String := Debug.Enclosing_Entity)
+       return Boolean; -- always True to use in pragma Assert/Check
+ end Debug;
+
+Ada.Assertions
+--------------
+
+:file: `a-assert.ads <source/a-assert.ads>`_
+
+::
+
+ --  procedure Assert (Check : Boolean);
+ --  procedure Assert (Check : Boolean; Message : String);
+ procedure Assert (
+    Check : Boolean;
+    Message : String := Debug.Source_Location);
+
+Ada.Calendar.Formatting
+-----------------------
+
+:file: `a-calfor.ads <source/a-calfor.ads>`_
+
+| This function returns seconds in a day including the offset of the time zone.
+
+::
+
+ function Seconds (Date : Time; Time_Zone : Time_Zones.Time_Offset := 0)
+    return Day_Duration;
+
+| The format of time-zone is "+00:00".
+
+::
+
+ function Image (Time_Zone : Time_Zones.Time_Offset) return String;
+ function Value (Time_Zone : String) return Time_Zones.Time_Offset;
+
+Ada.Characters.Conversions
+--------------------------
+
+:file: `a-chacon.ads <source/strings/a-chacon.ads>`_
+
+::
+
+ function Is_Wide_Character (Item : Character) return Boolean;
+
+::
+
+ function Is_Wide_Wide_Character (Item : Character) return Boolean
+    renames Is_Wide_Character;
+
+::
+
+ function Is_Wide_Wide_Character (Item : Wide_Character) return Boolean;
+
+::
+
+ function To_Wide_Character (
+    Item : Character;
+    Substitute : Wide_Character := ' ') -- additional
+    return Wide_Character;
+ function To_Wide_String (
+    Item : String;
+    Substitute : Wide_Character := ' ') -- additional
+    return Wide_String;
+
+::
+
+ function To_Wide_Wide_Character (
+    Item : Character;
+    Substitute : Wide_Wide_Character := ' ') -- additional
+    return Wide_Wide_Character;
+ function To_Wide_Wide_String (
+    Item : String;
+    Substitute : Wide_Wide_Character := ' ') -- additional
+    return Wide_Wide_String;
+
+::
+
+ function To_Wide_Wide_Character (
+    Item : Wide_Character;
+    Substitute : Wide_Wide_Character := ' ') -- additional
+    return Wide_Wide_Character;
+ function To_Wide_Wide_String (
+    Item : Wide_String;
+    Substitute : Wide_Wide_Character := ' ') -- additional
+    return Wide_Wide_String;
+
+| There are functions for code-point based decoding iteration.
+
+::
+
+ procedure Get (
+    Item : String;
+    Last : out Natural;
+    Value : out Wide_Wide_Character;
+    Substitute : Wide_Wide_Character := ' ');
+ procedure Get (
+    Item : String;
+    Last : out Natural;
+    Value : out Wide_Wide_Character;
+    Is_Illegal_Sequence : out Boolean);
+ procedure Get_Reverse (
+    Item : String;
+    First : out Positive;
+    Value : out Wide_Wide_Character;
+    Substitute : Wide_Wide_Character := ' ');
+ procedure Get_Reverse (
+    Item : String;
+    First : out Positive;
+    Value : out Wide_Wide_Character;
+    Is_Illegal_Sequence : out Boolean);
+ procedure Get (
+    Item : Wide_String;
+    Last : out Natural;
+    Value : out Wide_Wide_Character;
+    Substitute : Wide_Wide_Character := ' ');
+ procedure Get (
+    Item : Wide_String;
+    Last : out Natural;
+    Value : out Wide_Wide_Character;
+    Is_Illegal_Sequence : out Boolean);
+ procedure Get_Reverse (
+    Item : Wide_String;
+    First : out Positive;
+    Value : out Wide_Wide_Character;
+    Substitute : Wide_Wide_Character := ' ');
+ procedure Get_Reverse (
+    Item : Wide_String;
+    First : out Positive;
+    Value : out Wide_Wide_Character;
+    Is_Illegal_Sequence : out Boolean);
+ procedure Get (
+    Item : Wide_Wide_String;
+    Last : out Natural;
+    Value : out Wide_Wide_Character;
+    Substitute : Wide_Wide_Character := ' ');
+ procedure Get (
+    Item : Wide_Wide_String;
+    Last : out Natural;
+    Value : out Wide_Wide_Character;
+    Is_Illegal_Sequence : out Boolean);
+ procedure Get_Reverse (
+    Item : Wide_Wide_String;
+    First : out Positive;
+    Value : out Wide_Wide_Character;
+    Substitute : Wide_Wide_Character := ' ');
+ procedure Get_Reverse (
+    Item : Wide_Wide_String;
+    First : out Positive;
+    Value : out Wide_Wide_Character;
+    Is_Illegal_Sequence : out Boolean);
+
+| There are encoding functions.
+
+::
+
+ procedure Put (
+    Value : Wide_Wide_Character;
+    Item : out String;
+    Last : out Natural);
+ procedure Put (
+    Value : Wide_Wide_Character;
+    Item : out Wide_String;
+    Last : out Natural);
+ procedure Put (
+    Value : Wide_Wide_Character;
+    Item : out Wide_Wide_String;
+    Last : out Natural);
+
+Ada.Characters.Handling
+-----------------------
+
+:file: `a-chahan.ads <source/strings/a-chahan.ads>`_
+
+::
+
+ function To_Case_Folding (Item : Character) return Character;
+
+::
+
+ function To_Case_Folding (Item : String) return String;
+
+Ada.Characters.Latin_1
+----------------------
+
+:file: `a-chlat1.ads <source/strings/a-chlat1.ads>`_
+
+| These constants are stored as UTF-8, not Character but String.
+
+Ada.Containers
+--------------
+
+:file: `a-contai.ads <source/a-contai.ads>`_
+
+::
+
+ function Rotate_Left (Left : Hash_Type; Right : Natural) return Hash_Type;
+
+::
+
+ --  type Count_Type is range 0 .. implementation-defined;
+ subtype Count_Type is Natural;
+
+Ada.Containers.Doubly_Linked_Lists
+----------------------------------
+
+:file: `a-cdlili.ads <source/containers/a-cdlili.ads>`_
+
+::
+
+ --  Empty_List : constant List;
+ function Empty_List return List;
+
+::
+
+ procedure Update_Element (
+    Container : in out List'Class; -- not primitive
+    Position : Cursor;
+    Process : not null access procedure (Element : in out Element_Type));
+
+::
+
+ --  function Find (
+ --    Container : List;
+ --    Item : Element_Type;
+ --    Position : Cursor := No_Element)
+ --    return Cursor;
+ function Find (
+    Container : List;
+    Item : Element_Type)
+    return Cursor;
+ function Find (
+    Container : List;
+    Item : Element_Type;
+    Position : Cursor) return Cursor;
+
+::
+
+ --  function Reverse_Find (
+ --    Container : List;
+ --    Item : Element_Type;
+ --    Position : Cursor := No_Element)
+ --    return Cursor;
+ function Reverse_Find (
+    Container : List;
+    Item : Element_Type)
+    return Cursor;
+ function Reverse_Find (
+    Container : List;
+    Item : Element_Type;
+    Position : Cursor)
+    return Cursor;
+
+::
+
+ function "<" (Left, Right : Cursor) return Boolean;
+
+::
+
+ procedure Iterate (
+    Container : List'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ procedure Reverse_Iterate (
+    Container : List'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ function Iterate (Container : List; First, Last : Cursor)
+    return Iterator;
+
+Ada.Containers.Hashed_Maps
+--------------------------
+
+:file: `a-cohama.ads <source/containers/a-cohama.ads>`_
+
+::
+
+ --  Empty_Map : constant Map;
+ function Empty_Map return Map;
+
+::
+
+ procedure Update_Element (
+    Container : in out Map'Class; -- not primitive
+    Position : Cursor;
+    Process : not null access procedure (
+       Key : Key_Type;
+       Element : in out Element_Type));
+
+::
+
+ function Element (
+    Container : Map'Class; -- not primitive
+    Key : Key_Type) return Element_Type;
+
+::
+
+ procedure Iterate (
+    Container : Map'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+Ada.Containers.Hashed_Sets
+--------------------------
+
+:file: `a-cohase.ads <source/containers/a-cohase.ads>`_
+
+::
+
+ --  Empty_Set : constant Set;
+ function Empty_Set return Set;
+
+::
+
+ procedure Iterate (
+    Container : Set'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ generic
+    type Index_Type is (<>);
+    type Element_Array is array (Index_Type range <>) of Element_Type;
+ function Generic_Array_To_Set (S : Element_Array) return Set;
+
+Ada.Containers.Indefinite_Doubly_Linked_Lists
+---------------------------------------------
+
+:file: `a-cidlli.ads <source/containers/a-cidlli.ads>`_
+
+::
+
+ --  Empty_List : constant List;
+ function Empty_List return List;
+
+::
+
+ procedure Update_Element (
+    Container : in out List'Class; -- not primitive
+    Position : Cursor;
+    Process : not null access procedure (Element : in out Element_Type));
+
+::
+
+ --  function Find (
+ --    Container : List;
+ --    Item : Element_Type;
+ --    Position : Cursor := No_Element)
+ --    return Cursor;
+ function Find (
+    Container : List;
+    Item : Element_Type)
+    return Cursor;
+ function Find (
+    Container : List;
+    Item : Element_Type;
+    Position : Cursor) return Cursor;
+
+::
+
+ --  function Reverse_Find (
+ --    Container : List;
+ --    Item : Element_Type;
+ --    Position : Cursor := No_Element)
+ --    return Cursor;
+ function Reverse_Find (
+    Container : List;
+    Item : Element_Type)
+    return Cursor;
+ function Reverse_Find (
+    Container : List;
+    Item : Element_Type;
+    Position : Cursor)
+    return Cursor;
+
+::
+
+ function "<" (Left, Right : Cursor) return Boolean;
+
+::
+
+ procedure Iterate (
+    Container : List'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ procedure Reverse_Iterate (
+    Container : List'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ function Iterate (Container : List; First, Last : Cursor)
+    return Iterator;
+
+Ada.Containers.Indefinite_Hashed_Maps
+-------------------------------------
+
+:file: `a-cihama.ads <source/containers/a-cihama.ads>`_
+
+::
+
+ --  Empty_Map : constant Map;
+ function Empty_Map return Map;
+
+::
+
+ procedure Update_Element (
+    Container : in out Map'Class; -- not primitive
+    Position : Cursor;
+    Process : not null access procedure (
+       Key : Key_Type;
+       Element : in out Element_Type));
+
+::
+
+ function Element (
+    Container : Map'Class; -- not primitive
+    Key : Key_Type) return Element_Type;
+
+::
+
+ procedure Iterate (
+    Container : Map'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+Ada.Containers.Indefinite_Hashed_Sets
+-------------------------------------
+
+:file: `a-cihase.ads <source/containers/a-cihase.ads>`_
+
+::
+
+ --  Empty_Set : constant Set;
+ function Empty_Set return Set;
+
+::
+
+ procedure Iterate (
+    Container : Set'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+Ada.Containers.Indefinite_Holders
+---------------------------------
+
+:file: `a-coinho.ads <source/containers/a-coinho.ads>`_
+
+::
+
+ --  Empty_Holder : constant Holder;
+ function Empty_Holder return Holder;
+
+::
+
+ function Element (
+    Container : Holder'Class) -- not primitive
+    return Element_Type;
+
+::
+
+ procedure Query_Element (
+    Container : Holder'Class; -- not primitive
+    Process : not null access procedure (Element : Element_Type));
+
+::
+
+ procedure Update_Element (
+    Container : in out Holder'Class; -- not primitive
+    Process : not null access procedure (Element : in out Element_Type));
+
+Ada.Containers.Indefinite_Ordered_Maps
+--------------------------------------
+
+:file: `a-ciorma.ads <source/containers/a-ciorma.ads>`_
+
+::
+
+ --  Empty_Map : constant Map;
+ function Empty_Map return Map;
+
+::
+
+ procedure Update_Element (
+    Container : in out Map'Class; -- not primitive
+    Position : Cursor;
+    Process : not null access procedure (
+       Key : Key_Type;
+       Element : in out Element_Type));
+
+::
+
+ function Element (
+    Container : Map'Class; -- not primitive
+    Key : Key_Type)
+    return Element_Type;
+
+::
+
+ procedure Iterate (
+    Container : Map'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ procedure Reverse_Iterate (
+    Container : Map'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+Ada.Containers.Indefinite_Ordered_Sets
+--------------------------------------
+
+:file: `a-ciorse.ads <source/containers/a-ciorse.ads>`_
+
+::
+
+ --  Empty_Set : constant Set;
+ function Empty_Set return Set;
+
+::
+
+ procedure Iterate (
+    Container : Set'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ procedure Reverse_Iterate (
+    Container : Set'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+Ada.Containers.Indefinite_Vectors
+---------------------------------
+
+:file: `a-coinve.ads <source/containers/a-coinve.ads>`_
+
+::
+
+ --  type Cursor is private;
+ subtype Cursor is Extended_Index;
+
+::
+
+ --  Empty_Vector : constant Vector;
+ function Empty_Vector return Vector;
+
+::
+
+ function Element (
+    Container : Vector'Class; -- not primitive
+    Index : Index_Type)
+    return Element_Type;
+
+::
+
+ procedure Query_Element (
+    Container : Vector'Class; -- not primitive
+    Index : Index_Type;
+    Process : not null access procedure (Element : Element_Type));
+
+::
+
+ procedure Update_Element (
+    Container : in out Vector'Class; -- not primitive
+    Index : Index_Type;
+    Process : not null access procedure (Element : in out Element_Type));
+
+::
+
+ --  function Find (
+ --    Container : Vector;
+ --    Item : Element_Type;
+ --    Position : Cursor := No_Element)
+ --    return Cursor;
+ function Find (
+    Container : Vector;
+    Item : Element_Type)
+    return Cursor;
+ function Find (
+    Container : Vector;
+    Item : Element_Type;
+    Position : Cursor)
+    return Cursor;
+
+::
+
+ --  function Reverse_Find (
+ --    Container : Vector;
+ --    Item : Element_Type;
+ --    Position : Cursor := No_Element)
+ --    return Cursor;
+ function Reverse_Find (
+    Container : Vector;
+    Item : Element_Type)
+    return Cursor;
+ function Reverse_Find (
+    Container : Vector;
+    Item : Element_Type;
+    Position : Cursor)
+    return Cursor;
+
+::
+
+ procedure Iterate (
+    Container : Vector'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ procedure Reverse_Iterate (
+    Container : Vector'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ function Iterate (Container : Vector; First, Last : Cursor)
+    return Iterator;
+
+Ada.Containers.Ordered_Maps
+---------------------------
+
+:file: `a-coorma.ads <source/containers/a-coorma.ads>`_
+
+::
+
+ --  Empty_Map : constant Map;
+ function Empty_Map return Map;
+
+::
+
+ procedure Update_Element (
+    Container : in out Map'Class; -- not primitive
+    Position : Cursor;
+    Process : not null access procedure (
+       Key : Key_Type;
+       Element : in out Element_Type));
+
+::
+
+ function Element (
+    Container : Map'Class; -- not primitive
+    Key : Key_Type)
+    return Element_Type;
+
+::
+
+ procedure Iterate (
+    Container : Map'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ procedure Reverse_Iterate (
+    Container : Map'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+Ada.Containers.Ordered_Sets
+---------------------------
+
+:file: `a-coorse.ads <source/containers/a-coorse.ads>`_
+
+::
+
+ --  Empty_Set : constant Set;
+ function Empty_Set return Set;
+
+::
+
+ procedure Iterate (
+    Container : Set'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ procedure Reverse_Iterate (
+    Container : Set'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ generic
+    type Index_Type is (<>);
+    type Element_Array is array (Index_Type range <>) of Element_Type;
+ function Generic_Array_To_Set (S : Element_Array) return Set;
+
+Ada.Containers.Vectors
+----------------------
+
+:file: `a-convec.ads <source/containers/a-convec.ads>`_
+
+::
+
+ --  type Cursor is private;
+ subtype Cursor is Extended_Index;
+
+::
+
+ --  Empty_Vector : constant Vector;
+ function Empty_Vector return Vector;
+
+::
+
+ function Element (
+    Container : Vector'Class; -- not primitive
+    Index : Index_Type)
+    return Element_Type;
+
+::
+
+ procedure Query_Element (
+    Container : Vector'Class; -- not primitive
+    Index : Index_Type;
+    Process : not null access procedure (Element : Element_Type));
+
+::
+
+ procedure Update_Element (
+    Container : in out Vector'Class; -- not primitive
+    Index : Index_Type;
+    Process : not null access procedure (Element : in out Element_Type));
+
+::
+
+ --  function Find (
+ --    Container : Vector;
+ --    Item : Element_Type;
+ --    Position : Cursor := No_Element)
+ --    return Cursor;
+ function Find (
+    Container : Vector;
+    Item : Element_Type)
+    return Cursor;
+ function Find (
+    Container : Vector;
+    Item : Element_Type;
+    Position : Cursor)
+    return Cursor;
+
+::
+
+ --  function Reverse_Find (
+ --    Container : Vector;
+ --    Item : Element_Type;
+ --    Position : Cursor := No_Element)
+ --    return Cursor;
+ function Reverse_Find (
+    Container : Vector;
+    Item : Element_Type)
+    return Cursor;
+ function Reverse_Find (
+    Container : Vector;
+    Item : Element_Type;
+    Position : Cursor)
+    return Cursor;
+
+::
+
+ procedure Iterate (
+    Container : Vector'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ procedure Reverse_Iterate (
+    Container : Vector'Class; -- not primitive
+    Process : not null access procedure (Position : Cursor));
+
+::
+
+ function Iterate (Container : Vector; First, Last : Cursor)
+    return Iterator;
+
+::
+
+ type Element_Array is array (Index_Type range <>) of aliased Element_Type;
+ package Slicing is new System.Arrays.Generic_Slicing (
+    Index_Type,
+    Element_Type,
+    Element_Array);
+ function Constant_Reference (Container : not null access constant Vector)
+    return Slicing.Constant_Reference_Type;
+ function Constant_Reference (
+    Container : not null access constant Vector;
+    First_Index : Index_Type;
+    Last_Index : Extended_Index)
+    return Slicing.Constant_Reference_Type;
+ function Reference (Container : not null access Vector)
+    return Slicing.Reference_Type;
+ function Reference (
+    Container : not null access Vector;
+    First_Index : Index_Type;
+    Last_Index : Extended_Index)
+    return Slicing.Reference_Type;
+
+::
+
+ generic
+    type Element_Array is array (Index_Type range <>) of Element_Type;
+ function Generic_Array_To_Vector (S : Element_Array) return Vector;
+
+Ada.Directories
+---------------
+
+:file: `a-direct.ads <source/directories/i686-apple-darwin9/a-direct.ads>`_
+
+::
+
+ procedure Rename (
+    Old_Name : String;
+    New_Name : String;
+    Overwrite : Boolean := True); -- additional
+
+::
+
+ procedure Copy_File (
+    Source_Name : String;
+    Target_Name : String;
+    Form : String := "";
+    Overwrite : Boolean := True); -- additional
+
+| There are procedure version.
+
+::
+
+ procedure Simple_Name (
+    Name : String;
+    First : out Positive;
+    Last : out Natural);
+ procedure Containing_Directory (
+    Name : String;
+    First : out Positive;
+    Last : out Natural);
+ procedure Extension (
+    Name : String;
+    First : out Positive;
+    Last : out Natural);
+ procedure Base_Name (
+    Name : String;
+    First : out Positive;
+    Last : out Natural);
+
+::
+
+ procedure Start_Search (
+    Search : in out Search_Type;
+    Directory : String;
+    Pattern : String := "*"; -- additional default
+    Filter : Filter_Type := (others => True));
+
+::
+
+ function Start_Search (
+    Directory : String;
+    Pattern : String := "*";
+    Filter : Filter_Type := (others => True))
+    return Search_Type;
+
+::
+
+ procedure Search (
+    Directory : String;
+    Pattern : String := "*"; -- additional default
+    Filter : Filter_Type := (others => True);
+    Process : not null access procedure (
+       Directory_Entry : Directory_Entry_Type));
+
+Ada.Directories.Hierarchical_File_Names
+---------------------------------------
+
+:file: `a-dhfina.ads <source/directories/i686-apple-darwin9/a-dhfina.ads>`_
+
+| There are procedure version.
+
+::
+
+ procedure Initial_Directory (
+    Name : String;
+    First : out Positive;
+    Last : out Natural);
+ procedure Relative_Name (
+    Name : String;
+    First : out Positive;
+    Last : out Natural);
+
+| This function returns the relative name from the base directory.
+| For example: Relative_Name ("A", "B") = "../A", Relative_Name (Name, Initial_Directory (Name)) = Relative_Name (Name)
+
+::
+
+ function Relative_Name (Name : String; From : String)
+    return String;
+
+Ada.Environment_Variables
+-------------------------
+
+:file: `a-envvar.ads <source/i686-apple-darwin9/a-envvar.ads>`_
+
+| There are iterator functions like AI05-0139-2 style.
+
+::
+
+ package Slicing is new System.Arrays.Generic_Slicing (
+    Positive,
+    Character,
+    String);
+ type Iterator is limited private;
+ type Cursor is private;
+ function Has_Element (Position : Cursor) return Boolean;
+ function Iterate return Iterator;
+ function First (Object : Iterator) return Cursor;
+ function Next (Object : Iterator; Position : Cursor) return Cursor;
+ function Name (Position : Cursor) return Slicing.Constant_Reference_Type;
+ function Value (Position : Cursor) return Slicing.Constant_Reference_Type;
+
+Ada.Locales
+-----------
+
+:file: `a-locale.ads <source/a-locale.ads>`_
+
+| These are for ISO 639-1.
+| Ada RM requires alpha-3 in spite of that almost all the operating systems use alpha-2.
+
+::
+
+ type ISO_639_Alpha_2 is array (1 .. 2) of Character range 'a' .. 'z';
+ type ISO_639_Alpha_3 is array (1 .. 3) of Character range 'a' .. 'z';
+ ISO_639_Alpha_2_Unknown : constant ISO_639_Alpha_2 := "un"; -- ???
+ ISO_639_Alpha_3_Unknown : constant ISO_639_Alpha_3 := "und";
+ function To_Alpha_2 (Item : ISO_639_Alpha_3) return ISO_639_Alpha_2;
+ function To_Alpha_3 (Item : ISO_639_Alpha_2) return ISO_639_Alpha_3;
+ function Language return ISO_639_Alpha_2;
+ function Language return ISO_639_Alpha_3;
+
+| These are for ISO 3166.
+
+::
+
+ type ISO_3166_1_Alpha_2 is array (1 .. 2) of Character range 'A' .. 'Z';
+ ISO_3166_1_Alpha_2_Unknown : constant ISO_3166_1_Alpha_2 := "ZZ";
+ function Country return ISO_3166_1_Alpha_2;
+
+| These functions are for ease to put.
+
+::
+
+ subtype String_2 is String (1 .. 2);
+ subtype String_3 is String (1 .. 3);
+ function To_String (Item : ISO_639_Alpha_2) return String_2;
+ function To_String (Item : ISO_639_Alpha_3) return String_3;
+ function To_String (Item : ISO_3166_1_Alpha_2) return String_2;
+
+Ada.Numerics.Generic_Complex_Types
+----------------------------------
+
+:file: `a-ngcoty.ads <source/numerics/a-ngcoty.ads>`_
+
+::
+
+ --   i : constant Imaginary;
+ --   j : constant Imaginary;
+ function i return Imaginary;
+ function j return Imaginary renames i;
+
+Ada.Streams
+-----------
+
+:file: `a-stream.ads <source/a-stream.ads>`_
+
+::
+
+ 
+ type Seekable_Stream_Type is
+    abstract limited new Root_Stream_Type with private;
+ 
+ subtype Stream_Element_Positive_Count is Stream_Element_Count
+    range 1 .. Stream_Element_Count'Last;
+ 
+ procedure Set_Index (
+    Stream : in out Seekable_Stream_Type;
+    To : Stream_Element_Positive_Count) is abstract;
+ 
+ function Index (Stream : Seekable_Stream_Type)
+    return Stream_Element_Positive_Count is abstract;
+ function Size (Stream : Seekable_Stream_Type)
+    return Stream_Element_Count is abstract;
+ 
+
+Ada.Streams.Stream_IO
+---------------------
+
+:file: `a-ststio.ads <source/streams/a-ststio.ads>`_
+
+::
+
+ --  type Count is range 0 .. implementation-defined;
+ subtype Count is Stream_Element_Count;
+ subtype Positive_Count is Count range 1 .. Count'Last;
+ --  Index into file, in stream elements
+
+::
+
+ function Create (
+    Mode : File_Mode := Out_File;
+    Name : String := "";
+    Form : String := "")
+    return File_Type;
+
+::
+
+ function Open (
+    Mode : File_Mode;
+    Name : String;
+    Form : String := "")
+    return File_Type;
+
+Ada.Strings.Bounded
+-------------------
+
+:file: `a-strbou.ads <source/strings/a-strbou.ads>`_
+
+::
+
+ function Translate (
+    Source : Bounded_String;
+    Mapping : Strings.Maps.Character_Mapping;
+    Drop : Truncation := Error) -- additional
+    return Bounded_String
+    renames Maps.Translate;
+
+::
+
+ procedure Translate (
+    Source : in out Bounded_String;
+    Mapping : Strings.Maps.Character_Mapping;
+    Drop : Truncation := Error) -- additional
+    renames Maps.Translate;
+
+::
+
+ function Constant_Reference (
+    Source : not null access constant Bounded_String)
+    return Bounded.Instance.Slicing.Constant_Reference_Type
+    renames Instance.Constant_Reference;
+ function Constant_Reference (
+    Source : not null access constant Bounded_String;
+    First_Index : Positive;
+    Last_Index : Natural)
+    return Bounded.Instance.Slicing.Constant_Reference_Type
+    renames Instance.Constant_Reference;
+ function Reference (Source : not null access Bounded_String)
+    return Bounded.Instance.Slicing.Reference_Type
+    renames Instance.Reference;
+ function Reference (
+    Source : not null access Bounded_String;
+    First_Index : Positive;
+    Last_Index : Natural)
+    return Bounded.Instance.Slicing.Reference_Type
+    renames Instance.Reference;
+
+Ada.Strings.Fixed
+-----------------
+
+:file: `a-strfix.ads <source/strings/a-strfix.ads>`_
+
+| These functions search signle character in string.
+
+::
+
+ function Index (
+    Source : String;
+    Pattern : Character;
+    From : Positive;
+    Going : Direction := Forward)
+    return Natural
+    renames Functions.Index;
+ function Index (
+    Source : String;
+    Pattern : Character;
+    Going : Direction := Forward)
+    return Natural
+    renames Functions.Index;
+
+::
+
+ --  procedure Translate (
+ --    Source : in out String;
+ --    Mapping : Maps.Character_Mapping);
+ procedure Translate (
+    Source : in out String;
+    Mapping : Maps.Character_Mapping;
+    Drop : Truncation := Error; -- additional
+    Justify : Alignment := Left; -- additional
+    Pad : Character := Space) -- additional
+    renames Functions.Maps.Translate;
+
+::
+
+ --  procedure Translate (
+ --    Source : in out String;
+ --    Mapping : Maps.Character_Mapping_Function);
+ procedure Translate (
+    Source : in out String;
+    Mapping : not null access function (From : Character) return Character)
+    renames Functions.Maps.Translate_Per_Element;
+ procedure Translate (
+    Source : in out String;
+    Mapping : not null access function (From : Wide_Wide_Character)
+       return Wide_Wide_Character;
+    Drop : Truncation := Error; -- additional
+    Justify : Alignment := Left; -- additional
+    Pad : Character := Space) -- additional
+    renames Functions.Maps.Translate;
+
+::
+
+ --  function Trim (
+ --    Source : String;
+ --    Side : Trim_End)
+ --    return String;
+ function Trim (
+    Source : String;
+    Side : Trim_End;
+    Left : Character := Space; -- additional
+    Right : Character := Space) -- additional
+    return String
+    renames Functions.Trim;
+
+::
+
+ --  procedure Trim (
+ --    Source : in out String;
+ --    Side : Trim_End;
+ --    Justify : Alignment := Left;
+ --    Pad : Character := Space);
+ procedure Trim (
+    Source : in out String;
+    Side : Trim_End;
+    Left : Character := Space; -- additional
+    Right : Character := Space; -- additional
+    Justify : Alignment := Strings.Left;
+    Pad : Character := Space)
+    renames Functions.Trim;
+
+Ada.Strings.Maps
+----------------
+
+:file: `a-strmap.ads <source/strings/a-strmap.ads>`_
+
+::
+
+ --  Null_Set : constant Character_Set;
+ function Null_Set return Character_Set;
+
+::
+
+ function Is_Null (Set : Character_Set) return Boolean;
+
+::
+
+ type Wide_Character_Range is record
+    Low : Wide_Character;
+    High : Wide_Character;
+ end record;
+ type Wide_Character_Ranges is
+    array (Positive range <>) of Wide_Character_Range;
+ type Wide_Wide_Character_Range is record
+    Low : Wide_Wide_Character;
+    High : Wide_Wide_Character;
+ end record;
+ type Wide_Wide_Character_Ranges is
+    array (Positive range <>) of Wide_Wide_Character_Range;
+
+::
+
+ function Overloaded_To_Set (Ranges : Character_Ranges)
+    return Character_Set;
+ function Overloaded_To_Set (Ranges : Wide_Character_Ranges)
+    return Character_Set;
+ function Overloaded_To_Set (Ranges : Wide_Wide_Character_Ranges)
+    return Character_Set;
+
+::
+
+ function Overloaded_To_Set (Span : Character_Range)
+    return Character_Set;
+ function Overloaded_To_Set (Span : Wide_Character_Range)
+    return Character_Set;
+ function Overloaded_To_Set (Span : Wide_Wide_Character_Range)
+    return Character_Set;
+
+::
+
+ function Overloaded_To_Ranges (Set : Character_Set)
+    return Character_Ranges;
+ function Overloaded_To_Ranges (Set : Character_Set)
+    return Wide_Character_Ranges;
+ function Overloaded_To_Ranges (Set : Character_Set)
+    return Wide_Wide_Character_Ranges;
+
+::
+
+ function Overloaded_Is_In (
+    Element : Character;
+    Set : Character_Set)
+    return Boolean;
+ function Overloaded_Is_In (
+    Element : Wide_Character;
+    Set : Character_Set)
+    return Boolean;
+ function Overloaded_Is_In (
+    Element : Wide_Wide_Character;
+    Set : Character_Set)
+    return Boolean;
+
+::
+
+ subtype Wide_Character_Sequence is Wide_String;
+ subtype Wide_Wide_Character_Sequence is Wide_Wide_String;
+
+::
+
+ function Overloaded_To_Set (Sequence : Character_Sequence)
+    return Character_Set;
+ function Overloaded_To_Set (Sequence : Wide_Character_Sequence)
+    return Character_Set;
+ function Overloaded_To_Set (Sequence : Wide_Wide_Character_Sequence)
+    return Character_Set;
+
+::
+
+ function Overloaded_To_Set (Singleton : Character)
+    return Character_Set;
+ function Overloaded_To_Set (Singleton : Wide_Character)
+    return Character_Set;
+ function Overloaded_To_Set (Singleton : Wide_Wide_Character)
+    return Character_Set;
+
+::
+
+ function Overloaded_To_Sequence (Set : Character_Set)
+    return Character_Sequence;
+ function Overloaded_To_Sequence (Set : Character_Set)
+    return Wide_Character_Sequence;
+ function Overloaded_To_Sequence (Set : Character_Set)
+    return Wide_Wide_Character_Sequence;
+
+::
+
+ function Overloaded_Value (
+    Map : Character_Mapping;
+    Element : Character)
+    return Character;
+ function Overloaded_Value (
+    Map : Character_Mapping;
+    Element : Wide_Character)
+    return Wide_Character;
+ function Overloaded_Value (
+    Map : Character_Mapping;
+    Element : Wide_Wide_Character)
+    return Wide_Wide_Character;
+
+::
+
+ --  Identity : constant Character_Mapping;
+ function Identity return Character_Mapping;
+
+::
+
+ function Is_Identity (Map : Character_Mapping) return Boolean;
+
+::
+
+ function Overloaded_To_Mapping (From, To : Character_Sequence)
+    return Character_Mapping;
+ function Overloaded_To_Mapping (From, To : Wide_Character_Sequence)
+    return Character_Mapping;
+ function Overloaded_To_Mapping (From, To : Wide_Wide_Character_Sequence)
+    return Character_Mapping;
+
+::
+
+ function "=" (Left, Right : Character_Mapping) return Boolean;
+
+::
+
+ function Overloaded_To_Domain (Map : Character_Mapping)
+    return Character_Sequence;
+ function Overloaded_To_Domain (Map : Character_Mapping)
+    return Wide_Character_Sequence;
+ function Overloaded_To_Domain (Map : Character_Mapping)
+    return Wide_Wide_Character_Sequence;
+ function Overloaded_To_Range (Map : Character_Mapping)
+    return Character_Sequence;
+ function Overloaded_To_Range (Map : Character_Mapping)
+    return Wide_Character_Sequence;
+ function Overloaded_To_Range (Map : Character_Mapping)
+    return Wide_Wide_Character_Sequence;
+
+Ada.Strings.Maps.Constants
+--------------------------
+
+:file: `a-stmaco.ads <source/strings/a-stmaco.ads>`_
+
+| There are sets of unicode category.
+
+::
+
+ function Unassigned_Set return Character_Set;
+ function Uppercase_Letter_Set return Character_Set;
+ function Lowercase_Letter_Set return Character_Set;
+ function Titlecase_Letter_Set return Character_Set;
+ function Modifier_Letter_Set return Character_Set;
+ function Other_Letter_Set return Character_Set;
+ function Decimal_Number_Set return Character_Set;
+ function Letter_Number_Set return Character_Set;
+ function Other_Number_Set return Character_Set;
+ function Line_Separator_Set return Character_Set;
+ function Paragraph_Separator_Set return Character_Set;
+ function Control_Set return Character_Set;
+ function Format_Set return Character_Set;
+ function Private_Use_Set return Character_Set;
+ function Surrogate_Set return Character_Set;
+
+::
+
+ function Case_Folding_Map return Character_Mapping;
+
+Ada.Strings.UTF_Encoding
+------------------------
+
+:file: `a-stuten.ads <source/strings/a-stuten.ads>`_
+
+::
+
+ type Encoding_Scheme is (UTF_8, UTF_16BE, UTF_16LE,
+    UTF_32BE, UTF_32LE); -- additional
+
+::
+
+ subtype UTF_32_Wide_Wide_String is Wide_Wide_String;
+
+::
+
+ BOM_32BE : aliased constant String :=
+    Character'Val (16#00#)
+    & Character'Val (16#00#)
+    & Character'Val (16#FE#)
+    & Character'Val (16#FF#);
+
+::
+
+ BOM_32LE : aliased constant String :=
+    Character'Val (16#FF#)
+    & Character'Val (16#FE#)
+    & Character'Val (16#00#)
+    & Character'Val (16#00#);
+
+::
+
+ BOM_32 : constant Wide_Wide_String :=
+     (1 => Wide_Wide_Character'Val (16#0000FEFF#));
+
+::
+
+ UTF_16_Wide_String_Scheme : constant Encoding_Scheme
+    range UTF_16BE .. UTF_16LE;
+ UTF_32_Wide_Wide_String_Scheme : constant Encoding_Scheme
+    range UTF_32BE .. UTF_32LE;
+
+Ada.Strings.UTF_Encoding.Conversions
+------------------------------------
+
+:file: `a-suenco.ads <source/strings/a-suenco.ads>`_
+
+| This function convets from binary to 32
+
+::
+
+ function Convert (
+    Item : UTF_String;
+    Input_Scheme : Encoding_Scheme;
+    Output_BOM : Boolean := False)
+    return UTF_32_Wide_Wide_String;
+
+| This function convets from 8 to 32
+
+::
+
+ function Convert (
+    Item : UTF_8_String;
+    Output_BOM : Boolean := False)
+    return UTF_32_Wide_Wide_String;
+
+| This function convets from 16 to 32
+
+::
+
+ function Convert (
+    Item : UTF_16_Wide_String;
+    Output_BOM : Boolean := False)
+    return UTF_32_Wide_Wide_String;
+
+| This function convets from 32 to binary
+
+::
+
+ function Convert (
+    Item : UTF_32_Wide_Wide_String;
+    Output_Scheme : Encoding_Scheme;
+    Output_BOM : Boolean := False)
+    return UTF_String;
+
+| This function convets from 32 to 8
+
+::
+
+ function Convert (
+    Item : UTF_32_Wide_Wide_String;
+    Output_BOM : Boolean := False)
+    return UTF_8_String;
+
+| This function convets from 32 to 16
+
+::
+
+ function Convert (
+    Item : UTF_32_Wide_Wide_String;
+    Output_BOM : Boolean := False)
+    return UTF_16_Wide_String;
+
+Ada.Strings.UTF_Encoding.Strings
+--------------------------------
+
+:file: `a-suenst.ads <source/strings/a-suenst.ads>`_
+
+::
+
+ function Encode (
+    Item : String;
+    Output_BOM : Boolean := False)
+    return UTF_32_Wide_Wide_String
+    renames Conversions.Convert;
+
+::
+
+ function Decode (Item : UTF_32_Wide_Wide_String) return String;
+
+Ada.Strings.UTF_Encoding.Wide_Strings
+-------------------------------------
+
+:file: `a-suewst.ads <source/strings/a-suewst.ads>`_
+
+::
+
+ function Encode (
+    Item : Wide_String;
+    Output_BOM : Boolean := False)
+    return UTF_32_Wide_Wide_String
+    renames Conversions.Convert;
+
+::
+
+ function Decode (Item : UTF_32_Wide_Wide_String) return Wide_String;
+
+Ada.Strings.UTF_Encoding.Wide_Wide_Strings
+------------------------------------------
+
+:file: `a-suezst.ads <source/strings/a-suezst.ads>`_
+
+::
+
+ function Decode (Item : UTF_32_Wide_Wide_String) return Wide_Wide_String;
+
+Ada.Strings.Unbounded
+---------------------
+
+:file: `a-strunb.ads <source/strings/a-strunb.ads>`_
+
+::
+
+ function Trim (
+    Source : Unbounded_String;
+    Side : Trim_End;
+    Left : Character := Space; -- additional
+    Right : Character := Space) -- additional
+    return Unbounded_String
+    renames Unbounded_Strings.Functions.Trim;
+
+::
+
+ procedure Trim (
+    Source : in out Unbounded_String;
+    Side : Trim_End;
+    Left : Character := Space; -- additional
+    Right : Character := Space) -- additional
+    renames Unbounded_Strings.Functions.Trim;
+
+::
+
+ function Constant_Reference (
+    Source : not null access constant Unbounded_String)
+    return Unbounded_Strings.Slicing.Constant_Reference_Type
+    renames Unbounded_Strings.Constant_Reference;
+ function Constant_Reference (
+    Source : not null access constant Unbounded_String;
+    First_Index : Positive;
+    Last_Index : Natural)
+    return Unbounded_Strings.Slicing.Constant_Reference_Type
+    renames Unbounded_Strings.Constant_Reference;
+ function Reference (Source : not null access Unbounded_String)
+    return Unbounded_Strings.Slicing.Reference_Type
+    renames Unbounded_Strings.Reference;
+ function Reference (
+    Source : not null access Unbounded_String;
+    First_Index : Positive;
+    Last_Index : Natural)
+    return Unbounded_Strings.Slicing.Reference_Type
+    renames Unbounded_Strings.Reference;
+
+Ada.Strings.Wide_Bounded
+------------------------
+
+:file: `a-stwibo.ads <source/strings/a-stwibo.ads>`_
+
+::
+
+ function Translate (
+    Source : Bounded_Wide_String;
+    Mapping : Strings.Wide_Maps.Wide_Character_Mapping;
+    Drop : Truncation := Error) -- additional
+    return Bounded_Wide_String
+    renames Maps.Translate;
+
+::
+
+ procedure Translate (
+    Source : in out Bounded_Wide_String;
+    Mapping : Strings.Wide_Maps.Wide_Character_Mapping;
+    Drop : Truncation := Error) -- additional
+    renames Maps.Translate;
+
+::
+
+ --    function Translate (
+ --       Source : Bounded_Wide_String;
+ --       Mapping : Maps.Character_Mapping_Function)
+ --       return Bounded_Wide_String;
+ function Translate (
+    Source : Bounded_Wide_String;
+    Mapping : not null access function (From : Wide_Character)
+       return Wide_Character)
+    return Bounded_Wide_String
+    renames Maps.Translate_Per_Element;
+ function Translate (
+    Source : Bounded_Wide_String;
+    Mapping : not null access function (From : Wide_Wide_Character)
+       return Wide_Wide_Character;
+    Drop : Truncation := Error) -- additional
+    return Bounded_Wide_String
+    renames Maps.Translate;
+
+::
+
+ --    procedure Translate (
+ --       Source : in out Bounded_Wide_String;
+ --       Mapping : Maps.Character_Mapping_Function);
+ procedure Translate (
+    Source : in out Bounded_Wide_String;
+    Mapping : not null access function (From : Wide_Character)
+       return Wide_Character)
+    renames Maps.Translate_Per_Element;
+ procedure Translate (
+    Source : in out Bounded_Wide_String;
+    Mapping : not null access function (From : Wide_Wide_Character)
+       return Wide_Wide_Character;
+    Drop : Truncation := Error) -- additional
+    renames Maps.Translate;
+
+::
+
+ function Constant_Reference (
+    Source : not null access constant Bounded_Wide_String)
+    return Wide_Bounded.Instance.Slicing.Constant_Reference_Type
+    renames Instance.Constant_Reference;
+ function Constant_Reference (
+    Source : not null access constant Bounded_Wide_String;
+    First_Index : Positive;
+    Last_Index : Natural)
+    return Wide_Bounded.Instance.Slicing.Constant_Reference_Type
+    renames Instance.Constant_Reference;
+ function Reference (Source : not null access Bounded_Wide_String)
+    return Wide_Bounded.Instance.Slicing.Reference_Type
+    renames Instance.Reference;
+ function Reference (
+    Source : not null access Bounded_Wide_String;
+    First_Index : Positive;
+    Last_Index : Natural)
+    return Wide_Bounded.Instance.Slicing.Reference_Type
+    renames Instance.Reference;
+
+Ada.Strings.Wide_Fixed
+----------------------
+
+:file: `a-stwifi.ads <source/strings/a-stwifi.ads>`_
+
+| These functions search signle character in string.
+
+::
+
+ function Index (
+    Source : Wide_String;
+    Pattern : Wide_Character;
+    From : Positive;
+    Going : Direction := Forward)
+    return Natural
+    renames Wide_Functions.Index;
+ function Index (
+    Source : Wide_String;
+    Pattern : Wide_Character;
+    Going : Direction := Forward)
+    return Natural
+    renames Wide_Functions.Index;
+
+::
+
+ --  procedure Translate (
+ --    Source : in out Wide_String;
+ --    Mapping : Maps.Character_Mapping);
+ procedure Translate (
+    Source : in out Wide_String;
+    Mapping : Wide_Maps.Wide_Character_Mapping;
+    Drop : Truncation := Error; -- additional
+    Justify : Alignment := Left; -- additional
+    Pad : Wide_Character := Wide_Space) -- additional
+    renames Wide_Functions.Maps.Translate;
+
+::
+
+ --  function Translate (
+ --    Source : Wide_String;
+ --    Mapping : Maps.Character_Mapping_Function)
+ --    return Wide_String;
+ function Translate (
+    Source : Wide_String;
+    Mapping : not null access function (From : Wide_Character)
+       return Wide_Character)
+    return Wide_String
+    renames Wide_Functions.Maps.Translate_Per_Element;
+ function Translate (
+    Source : Wide_String;
+    Mapping : not null access function (From : Wide_Wide_Character)
+       return Wide_Wide_Character)
+    return Wide_String
+    renames Wide_Functions.Maps.Translate;
+
+::
+
+ --  procedure Translate (
+ --    Source : in out Wide_String;
+ --    Mapping : Maps.Character_Mapping_Function);
+ procedure Translate (
+    Source : in out Wide_String;
+    Mapping : not null access function (From : Wide_Character)
+       return Wide_Character)
+    renames Wide_Functions.Maps.Translate_Per_Element;
+ procedure Translate (
+    Source : in out Wide_String;
+    Mapping : not null access function (From : Wide_Wide_Character)
+       return Wide_Wide_Character;
+    Drop : Truncation := Error; -- additional
+    Justify : Alignment := Left; -- additional
+    Pad : Wide_Character := Wide_Space) -- additional
+    renames Wide_Functions.Maps.Translate;
+
+::
+
+ --  function Trim (
+ --    Source : Wide_String;
+ --    Side : Trim_End)
+ --    return Wide_String;
+ function Trim (
+    Source : Wide_String;
+    Side : Trim_End;
+    Left : Wide_Character := Wide_Space; -- additional
+    Right : Wide_Character := Wide_Space) -- additional
+    return Wide_String
+    renames Wide_Functions.Trim;
+
+::
+
+ --  procedure Trim (
+ --    Source : in out Wide_String;
+ --    Side : Trim_End;
+ --    Justify : Alignment := Left;
+ --    Pad : Character := Space);
+ procedure Trim (
+    Source : in out Wide_String;
+    Side : Trim_End;
+    Left : Wide_Character := Wide_Space; -- additional
+    Right : Wide_Character := Wide_Space; -- additional
+    Justify : Alignment := Strings.Left;
+    Pad : Wide_Character := Wide_Space)
+    renames Wide_Functions.Trim;
+
+Ada.Strings.Wide_Maps.Wide_Constants
+------------------------------------
+
+:file: `a-swmwco.ads <source/strings/a-swmwco.ads>`_
+
+| There are sets of unicode category.
+
+::
+
+ function Unassigned_Set return Wide_Character_Set;
+ function Uppercase_Letter_Set return Wide_Character_Set;
+ function Lowercase_Letter_Set return Wide_Character_Set;
+ function Titlecase_Letter_Set return Wide_Character_Set;
+ function Modifier_Letter_Set return Wide_Character_Set;
+ function Other_Letter_Set return Wide_Character_Set;
+ function Decimal_Number_Set return Wide_Character_Set;
+ function Letter_Number_Set return Wide_Character_Set;
+ function Other_Number_Set return Wide_Character_Set;
+ function Line_Separator_Set return Wide_Character_Set;
+ function Paragraph_Separator_Set return Wide_Character_Set;
+ function Control_Set return Wide_Character_Set;
+ function Format_Set return Wide_Character_Set;
+ function Private_Use_Set return Wide_Character_Set;
+ function Surrogate_Set return Wide_Character_Set;
+
+::
+
+ function Case_Folding_Map return Wide_Character_Mapping;
+
+Ada.Strings.Wide_Unbounded
+--------------------------
+
+:file: `a-stwiun.ads <source/strings/a-stwiun.ads>`_
+
+::
+
+ function Trim (
+    Source : Unbounded_Wide_String;
+    Side : Trim_End;
+    Left : Wide_Character := Wide_Space; -- additional
+    Right : Wide_Character := Wide_Space) -- additional
+    return Unbounded_Wide_String
+    renames Unbounded_Wide_Strings.Functions.Trim;
+
+::
+
+ procedure Trim (
+    Source : in out Unbounded_Wide_String;
+    Side : Trim_End;
+    Left : Wide_Character := Wide_Space; -- additional
+    Right : Wide_Character := Wide_Space) -- additional
+    renames Unbounded_Wide_Strings.Functions.Trim;
+
+::
+
+ function Constant_Reference (
+    Source : not null access constant Unbounded_Wide_String)
+    return Unbounded_Wide_Strings.Slicing.Constant_Reference_Type
+    renames Unbounded_Wide_Strings.Constant_Reference;
+ function Constant_Reference (
+    Source : not null access constant Unbounded_Wide_String;
+    First_Index : Positive;
+    Last_Index : Natural)
+    return Unbounded_Wide_Strings.Slicing.Constant_Reference_Type
+    renames Unbounded_Wide_Strings.Constant_Reference;
+ function Reference (Source : not null access Unbounded_Wide_String)
+    return Unbounded_Wide_Strings.Slicing.Reference_Type
+    renames Unbounded_Wide_Strings.Reference;
+ function Reference (
+    Source : not null access Unbounded_Wide_String;
+    First_Index : Positive;
+    Last_Index : Natural)
+    return Unbounded_Wide_Strings.Slicing.Reference_Type
+    renames Unbounded_Wide_Strings.Reference;
+
+Ada.Strings.Wide_Wide_Bounded
+-----------------------------
+
+:file: `a-stzbou.ads <source/strings/a-stzbou.ads>`_
+
+::
+
+ function Translate (
+    Source : Bounded_Wide_Wide_String;
+    Mapping : Strings.Wide_Wide_Maps.Wide_Wide_Character_Mapping;
+    Drop : Truncation := Error) -- additional
+    return Bounded_Wide_Wide_String
+    renames Maps.Translate;
+
+::
+
+ procedure Translate (
+    Source : in out Bounded_Wide_Wide_String;
+    Mapping : Strings.Wide_Wide_Maps.Wide_Wide_Character_Mapping;
+    Drop : Truncation := Error) -- additional
+    renames Maps.Translate;
+
+::
+
+ --    function Translate (
+ --       Source : Bounded_Wide_Wide_String;
+ --       Mapping : Maps.Character_Mapping_Function)
+ --       return Bounded_Wide_Wide_String;
+ function Translate (
+    Source : Bounded_Wide_Wide_String;
+    Mapping : not null access function (From : Wide_Wide_Character)
+       return Wide_Wide_Character;
+    Drop : Truncation := Error)
+    return Bounded_Wide_Wide_String
+    renames Maps.Translate;
+
+::
+
+ --    procedure Translate (
+ --       Source : in out Bounded_Wide_Wide_String;
+ --       Mapping : Maps.Character_Mapping_Function);
+ procedure Translate (
+    Source : in out Bounded_Wide_Wide_String;
+    Mapping : not null access function (From : Wide_Wide_Character)
+       return Wide_Wide_Character;
+    Drop : Truncation := Error)
+    renames Maps.Translate;
+
+::
+
+ function Constant_Reference (
+    Source : not null access constant Bounded_Wide_Wide_String)
+    return Wide_Wide_Bounded.Instance.Slicing.Constant_Reference_Type
+    renames Instance.Constant_Reference;
+ function Constant_Reference (
+    Source : not null access constant Bounded_Wide_Wide_String;
+    First_Index : Positive;
+    Last_Index : Natural)
+    return Wide_Wide_Bounded.Instance.Slicing.Constant_Reference_Type
+    renames Instance.Constant_Reference;
+ function Reference (Source : not null access Bounded_Wide_Wide_String)
+    return Wide_Wide_Bounded.Instance.Slicing.Reference_Type
+    renames Instance.Reference;
+ function Reference (
+    Source : not null access Bounded_Wide_Wide_String;
+    First_Index : Positive;
+    Last_Index : Natural)
+    return Wide_Wide_Bounded.Instance.Slicing.Reference_Type
+    renames Instance.Reference;
+
+Ada.Strings.Wide_Wide_Fixed
+---------------------------
+
+:file: `a-stzfix.ads <source/strings/a-stzfix.ads>`_
+
+| These functions search signle character in string.
+
+::
+
+ function Index (
+    Source : Wide_Wide_String;
+    Pattern : Wide_Wide_Character;
+    From : Positive;
+    Going : Direction := Forward)
+    return Natural
+    renames Wide_Wide_Functions.Index;
+ function Index (
+    Source : Wide_Wide_String;
+    Pattern : Wide_Wide_Character;
+    Going : Direction := Forward)
+    return Natural
+    renames Wide_Wide_Functions.Index;
+
+::
+
+ --  procedure Translate (
+ --    Source : in out Wide_Wide_String;
+ --    Mapping : Maps.Character_Mapping);
+ procedure Translate (
+    Source : in out Wide_Wide_String;
+    Mapping : Wide_Wide_Maps.Wide_Wide_Character_Mapping;
+    Drop : Truncation := Error; -- additional
+    Justify : Alignment := Left; -- additional
+    Pad : Wide_Wide_Character := Wide_Wide_Space) -- additional
+    renames Wide_Wide_Functions.Maps.Translate;
+
+::
+
+ --  function Translate (
+ --    Source : Wide_Wide_String;
+ --    Mapping : Maps.Character_Mapping_Function)
+ --    return Wide_Wide_String;
+ function Translate (
+    Source : Wide_Wide_String;
+    Mapping : not null access function (From : Wide_Wide_Character)
+       return Wide_Wide_Character)
+    return Wide_Wide_String
+    renames Wide_Wide_Functions.Maps.Translate;
+
+::
+
+ --  procedure Translate (
+ --    Source : in out Wide_Wide_String;
+ --    Mapping : Maps.Character_Mapping_Function);
+ procedure Translate (
+    Source : in out Wide_Wide_String;
+    Mapping : not null access function (From : Wide_Wide_Character)
+       return Wide_Wide_Character;
+    Drop : Truncation := Error; -- additional
+    Justify : Alignment := Left; -- additional
+    Pad : Wide_Wide_Character := Wide_Wide_Space) -- additional
+    renames Wide_Wide_Functions.Maps.Translate;
+
+::
+
+ --  function Trim (
+ --    Source : Wide_Wide_String;
+ --    Side : Trim_End)
+ --    return Wide_Wide_String;
+ function Trim (
+    Source : Wide_Wide_String;
+    Side : Trim_End;
+    Left : Wide_Wide_Character := Wide_Wide_Space; -- additional
+    Right : Wide_Wide_Character := Wide_Wide_Space) -- additional
+    return Wide_Wide_String
+    renames Wide_Wide_Functions.Trim;
+
+::
+
+ --  procedure Trim (
+ --    Source : in out Wide_Wide_String;
+ --    Side : Trim_End;
+ --    Justify : Alignment := Left;
+ --    Pad : Character := Space);
+ procedure Trim (
+    Source : in out Wide_Wide_String;
+    Side : Trim_End;
+    Left : Wide_Wide_Character := Wide_Wide_Space; -- additional
+    Right : Wide_Wide_Character := Wide_Wide_Space; -- additional
+    Justify : Alignment := Strings.Left;
+    Pad : Wide_Wide_Character := Wide_Wide_Space)
+    renames Wide_Wide_Functions.Trim;
+
+Ada.Strings.Wide_Wide_Maps.Wide_Wide_Constants
+----------------------------------------------
+
+:file: `a-szmzco.ads <source/strings/a-szmzco.ads>`_
+
+| There are sets of unicode category.
+
+::
+
+ function Unassigned_Set return Wide_Wide_Character_Set;
+ function Uppercase_Letter_Set return Wide_Wide_Character_Set;
+ function Lowercase_Letter_Set return Wide_Wide_Character_Set;
+ function Titlecase_Letter_Set return Wide_Wide_Character_Set;
+ function Modifier_Letter_Set return Wide_Wide_Character_Set;
+ function Other_Letter_Set return Wide_Wide_Character_Set;
+ function Decimal_Number_Set return Wide_Wide_Character_Set;
+ function Letter_Number_Set return Wide_Wide_Character_Set;
+ function Other_Number_Set return Wide_Wide_Character_Set;
+ function Line_Separator_Set return Wide_Wide_Character_Set;
+ function Paragraph_Separator_Set return Wide_Wide_Character_Set;
+ function Control_Set return Wide_Wide_Character_Set;
+ function Format_Set return Wide_Wide_Character_Set;
+ function Private_Use_Set return Wide_Wide_Character_Set;
+ function Surrogate_Set return Wide_Wide_Character_Set;
+
+::
+
+ function Case_Folding_Map return Wide_Wide_Character_Mapping;
+
+Ada.Strings.Wide_Wide_Unbounded
+-------------------------------
+
+:file: `a-stzunb.ads <source/strings/a-stzunb.ads>`_
+
+::
+
+ function Trim (
+    Source : Unbounded_Wide_Wide_String;
+    Side : Trim_End;
+    Left : Wide_Wide_Character := Wide_Wide_Space; -- additional
+    Right : Wide_Wide_Character := Wide_Wide_Space) -- additional
+    return Unbounded_Wide_Wide_String
+    renames Unbounded_Wide_Wide_Strings.Functions.Trim;
+
+::
+
+ procedure Trim (
+    Source : in out Unbounded_Wide_Wide_String;
+    Side : Trim_End;
+    Left : Wide_Wide_Character := Wide_Wide_Space; -- additional
+    Right : Wide_Wide_Character := Wide_Wide_Space) -- additional
+    renames Unbounded_Wide_Wide_Strings.Functions.Trim;
+
+::
+
+ function Constant_Reference (
+    Source : not null access constant Unbounded_Wide_Wide_String)
+    return Unbounded_Wide_Wide_Strings.Slicing.Constant_Reference_Type
+    renames Unbounded_Wide_Wide_Strings.Constant_Reference;
+ function Constant_Reference (
+    Source : not null access constant Unbounded_Wide_Wide_String;
+    First_Index : Positive;
+    Last_Index : Natural)
+    return Unbounded_Wide_Wide_Strings.Slicing.Constant_Reference_Type
+    renames Unbounded_Wide_Wide_Strings.Constant_Reference;
+ function Reference (Source : not null access Unbounded_Wide_Wide_String)
+    return Unbounded_Wide_Wide_Strings.Slicing.Reference_Type
+    renames Unbounded_Wide_Wide_Strings.Reference;
+ function Reference (
+    Source : not null access Unbounded_Wide_Wide_String;
+    First_Index : Positive;
+    Last_Index : Natural)
+    return Unbounded_Wide_Wide_Strings.Slicing.Reference_Type
+    renames Unbounded_Wide_Wide_Strings.Reference;
+
+Ada.Synchronous_Task_Control.EDF
+--------------------------------
+
+:file: `a-stcoed.ads <source/tasking/a-stcoed.ads>`_
+
+::
+
+ procedure Suspend_Until_True_And_Set_Deadline (
+    S : in out Suspension_Object;
+    TS : Real_Time.Time_Span;
+    State : out Boolean);
+
+Ada.Text_IO
+-----------
+
+:file: `a-textio.ads <source/streams/a-textio.ads>`_
+
+::
+
+ function Create (
+    Mode : File_Mode := Out_File;
+    Name : String := "";
+    Form : String := "")
+    return File_Type;
+
+::
+
+ function Open (
+    Mode : File_Mode;
+    Name : String;
+    Form : String := "")
+    return File_Type;
+
+::
+
+ function Is_Open (File : not null File_Access) return Boolean;
+
+::
+
+ procedure Set_Input (File : not null File_Access);
+ procedure Set_Output (File : not null File_Access);
+ procedure Set_Error (File : not null File_Access);
+
+Ada.Text_IO.Float_IO
+--------------------
+
+:file: `a-tiflio.ads <source/textio/a-tiflio.ads>`_
+
+| This function is used in Complex_IO.
+
+::
+
+ procedure Put (
+    To : out String;
+    Last : out Natural;
+    Item : Num;
+    Aft : Field := Default_Aft;
+    Exp : Field := Default_Exp);
+
+Ada.Text_IO.Text_Streams
+------------------------
+
+:file: `a-titest.ads <source/streams/a-titest.ads>`_
+
+::
+
+ procedure Open (
+    File : in out File_Type;
+    Stream : Stream_Access;
+    Mode : File_Mode;
+    Name : String := "";
+    Form : String := "");
+
+Ada.Wide_Text_IO
+----------------
+
+:file: `a-witeio.ads <source/streams/a-witeio.ads>`_
+
+::
+
+ --  type File_Type is limited private;
+ type File_Type is new Text_IO.File_Type;
+
+Ada.Wide_Text_IO.Editing
+------------------------
+
+:file: `a-wtedit.ads <source/textio/a-wtedit.ads>`_
+
+::
+
+ --  type Picture is private;
+ type Picture is new Text_IO.Editing.Picture;
+
+Ada.Wide_Wide_Text_IO
+---------------------
+
+:file: `a-ztexio.ads <source/streams/a-ztexio.ads>`_
+
+::
+
+ --  type File_Type is limited private;
+ type File_Type is new Text_IO.File_Type;
+
+Interfaces
+----------
+
+:file: `interfac.ads <source/interfac.ads>`_
+
+| Builtin-functions of gcc.
+
+Interfaces.C
+------------
+
+:file: `i-c.ads <source/interfaces/i686-apple-darwin9/i-c.ads>`_
+
+::
+
+ subtype wchar_Character is Wide_Wide_Character;
+ subtype wchar_String is Wide_Wide_String;
+ --  wchar_t does not correspond Wide_Character in all platform
+
+Interfaces.C.Pointers
+---------------------
+
+:file: `i-cpoint.ads <source/interfaces/i-cpoint.ads>`_
+
+::
+
+ for Pointer'Storage_Size use 0;
+
+::
+
+ function "-" (Left : Pointer; Right : not null access constant Element)
+    return ptrdiff_t;
+
+::
+
+ 
+ type Constant_Pointer is access constant Element;
+ for Constant_Pointer'Storage_Size use 0;
+ 
+ function "+" (Left : Constant_Pointer; Right : ptrdiff_t)
+    return Constant_Pointer;
+ function "+" (Left : ptrdiff_t; Right : Constant_Pointer)
+    return Constant_Pointer;
+ function "-" (Left : Constant_Pointer; Right : ptrdiff_t)
+    return Constant_Pointer;
+ function "-" (Left : Constant_Pointer;
+    Right : not null access constant Element)
+    return ptrdiff_t;
+ 
+ procedure Increment (Ref : in out Constant_Pointer);
+ procedure Decrement (Ref : in out Constant_Pointer);
+ 
+
+Interfaces.Fortran
+------------------
+
+:file: `i-fortra.ads <source/numerics/i-fortra.ads>`_
+
+::
+
+ --  i : Imaginary renames Single_Precision_Complex_Types.i;
+ --  j : Imaginary renames Single_Precision_Complex_Types.j;
+ function i return Imaginary renames Single_Precision_Complex_Types.i;
+ function j return Imaginary renames Single_Precision_Complex_Types.j;
+
+System.Storage_Elements
+-----------------------
+
+:file: `s-stoele.ads <source/s-stoele.ads>`_
+
+::
+
+ function Shift_Left (Left : Storage_Element; Right : Natural)
+    return Storage_Element;
+
+::
+
+ subtype Address_Image is String (1 .. Standard'Address_Size / 4);
+
+Additional packages
+*******************
+
+Ada.Characters.ASCII
+--------------------
+
+:file: `a-chaasc.ads <source/strings/a-chaasc.ads>`_
+
+| This is an alternative package of Standard.ASCII.
+
+Ada.Characters.ASCII.Handling
+-----------------------------
+
+:file: `a-chasha.ads <source/strings/a-chasha.ads>`_
+
+| There are functions handling only lower-half characters in 16#00# .. 16#7F#.
+
+Ada.Characters.Normalization
+----------------------------
+
+:file: `a-chanor.ads <source/strings/a-chanor.ads>`_
+
+| This package provides unicode normalization.
+
+Ada.Containers.Composites
+-------------------------
+
+:file: `a-concom.ads <source/containers/a-concom.ads>`_
+
+| There are tiny generic functions for ease to make comparator or more.
+
+Ada.Containers.Counted_Access_Holders
+-------------------------------------
+
+:file: `a-ccacho.ads <source/containers/a-ccacho.ads>`_
+
+| Reference counted access types.
+
+Ada.Containers.Counted_Access_Holders_Derivational_Conversions
+--------------------------------------------------------------
+
+:file: `a-ccahdc.ads <source/containers/a-ccahdc.ads>`_
+
+| It converts reference counted access types from derived to base.
+
+Ada.Containers.Generic_Arrays
+-----------------------------
+
+:file: `a-cogear.ads <source/containers/a-cogear.ads>`_
+
+| There are utility functions like Vectors for access-to-array types.
+
+Ada.Containers.Input_Iterators
+------------------------------
+
+:file: `a-coinit.ads <source/containers/a-coinit.ads>`_
+
+| This package makes iterators from End_Of_*/Get_* style functions.
+
+Ada.Containers.Intrusive_Counted_Access_Holders
+-----------------------------------------------
+
+:file: `a-cicaho.ads <source/containers/a-cicaho.ads>`_
+
+| Reference counted access types, using the counter a part of the target.
+
+Ada.Containers.Limited_Doubly_Linked_Lists
+------------------------------------------
+
+:file: `a-cldlli.ads <source/containers/a-cldlli.ads>`_
+
+Ada.Containers.Limited_Hashed_Maps
+----------------------------------
+
+:file: `a-clhama.ads <source/containers/a-clhama.ads>`_
+
+Ada.Containers.Limited_Hashed_Sets
+----------------------------------
+
+:file: `a-clhase.ads <source/containers/a-clhase.ads>`_
+
+Ada.Containers.Limited_Ordered_Maps
+-----------------------------------
+
+:file: `a-clorma.ads <source/containers/a-clorma.ads>`_
+
+Ada.Containers.Limited_Ordered_Sets
+-----------------------------------
+
+:file: `a-clorse.ads <source/containers/a-clorse.ads>`_
+
+Ada.Containers.Limited_Vectors
+------------------------------
+
+:file: `a-colive.ads <source/containers/a-colive.ads>`_
+
+Ada.Containers.Scoped_Access_Holders
+------------------------------------
+
+:file: `a-csacho.ads <source/containers/a-csacho.ads>`_
+
+| Access types with scope guard.
+
+Ada.Directories.Equal_File_Names
+--------------------------------
+
+:file: `a-defina.ads <source/directories/i686-apple-darwin9/a-defina.ads>`_
+
+| This function compare two file names by the method of the file system.
+| For example, it uses NFD and case-insensitive on HFS+.
+
+Ada.Directories.Less_File_Names
+-------------------------------
+
+:file: `a-dlfina.ads <source/directories/i686-apple-darwin9/a-dlfina.ads>`_
+
+| This function is "<" version of Ada.Directories.Equal_File_Names.
+
+Ada.Directories.Temporary
+-------------------------
+
+:file: `a-dirtem.ads <source/directories/i686-apple-darwin9/a-dirtem.ads>`_
+
+| There are functions to create temporary file or directory.
+
+Ada.Enumeration
+---------------
+
+:file: `a-enumer.ads <source/a-enumer.ads>`_
+
+| There are helper functions for enumeration types.
+
+Ada.Exceptions.Finally
+----------------------
+
+:file: `a-excfin.ads <source/a-excfin.ads>`_
+
+| This package provides scope guard.
+
+Ada.Float
+---------
+
+:file: `a-float.ads <source/a-float.ads>`_
+
+| There are helper functions for float-types.
+
+Ada.Formatting
+--------------
+
+:file: `a-format.ads <source/a-format.ads>`_
+
+| There are generic formatting functions more powerful than Ada.Text_IO.*_IO.
+
+Ada.Memory_Mapped_IO
+--------------------
+
+:file: `a-memaio.ads <source/streams/i686-apple-darwin9/a-memaio.ads>`_
+
+| This package provides memory-mapped I/O.
+
+Ada.Numerics.MT19937
+--------------------
+
+:file: `a-nummt1.ads <source/numerics/a-nummt1.ads>`_
+:reference: `MT19937`
+
+Ada.Permissions
+---------------
+
+:file: `a-permis.ads <source/a-permis.ads>`_
+
+| There is a function to get user information.
+
+Ada.Processes
+-------------
+
+:file: `a-proces.ads <source/streams/i686-apple-darwin9/a-proces.ads>`_
+
+| This package provides the way to execute new child process.
+
+Ada.Streams.Block_Transmission
+------------------------------
+
+:file: `a-stbltr.ads <source/a-stbltr.ads>`_
+
+| There are effective read/write/input/output operations for stream.
+
+Ada.Streams.Buffer_Storage_IO
+-----------------------------
+
+:file: `a-sbstio.ads <source/streams/a-sbstio.ads>`_
+
+| This package provides temporary stream on memory.
+
+Ada.Streams.Overlay_Storage_IO
+------------------------------
+
+:file: `a-sostio.ads <source/streams/a-sostio.ads>`_
+
+| This package provides overlay stream to access existing memory.
+
+Ada.Streams.Stream_IO.Pipes
+---------------------------
+
+:file: `a-ssiopi.ads <source/streams/i686-apple-darwin9/a-ssiopi.ads>`_
+
+| There is a function to create pipe.
+
+Ada.Streams.Stream_IO.Standards
+-------------------------------
+
+:file: `a-ssiost.ads <source/streams/a-ssiost.ads>`_
+
+| There are Stream_IO version file objects of Standard_Input, Standard_Output and Standard_Error.
+
+Ada.Strings.Functions
+---------------------
+
+:file: `a-strfun.ads <source/strings/a-strfun.ads>`_
+:instantiation: `Generic_Fixed`
+
+Ada.Strings.Functions.Maps
+--------------------------
+
+:file: `a-stfuma.ads <source/strings/a-stfuma.ads>`_
+:instantiation: `Generic_Maps`
+
+Ada.Strings.Generic_Bounded
+---------------------------
+
+:file: `a-stgebo.ads <source/strings/a-stgebo.ads>`_
+:reference: `Ada.Strings.Bounded`
+
+Ada.Strings.Generic_Fixed
+-------------------------
+
+:file: `a-stgefi.ads <source/strings/a-stgefi.ads>`_
+:reference: `Ada.Strings.Fixed`
+
+Ada.Strings.Generic_Hash
+------------------------
+
+:file: `a-stgeha.ads <source/strings/a-stgeha.ads>`_
+:reference: `Ada.Strings.Hash`
+
+Ada.Strings.Generic_Unbounded
+-----------------------------
+
+:file: `a-stgeun.ads <source/strings/a-stgeun.ads>`_
+:reference: `Ada.Strings.Unbounded`
+
+Ada.Strings.Unbounded_Strings
+-----------------------------
+
+:file: `a-stunst.ads <source/strings/a-stunst.ads>`_
+:instantiation: `Generic_Unbounded`
+
+Ada.Strings.Unbounded_Strings.Functions
+---------------------------------------
+
+:file: `a-sustfu.ads <source/strings/a-sustfu.ads>`_
+:instantiation: `Generic_Functions`
+
+Ada.Strings.Unbounded_Strings.Functions.Maps
+--------------------------------------------
+
+:file: `a-susfma.ads <source/strings/a-susfma.ads>`_
+:instantiation: `Generic_Maps`
+
+Ada.Strings.Unbounded_Wide_Strings
+----------------------------------
+
+:file: `a-suwist.ads <source/strings/a-suwist.ads>`_
+:instantiation: `Generic_Unbounded`
+
+Ada.Strings.Unbounded_Wide_Strings.Functions
+--------------------------------------------
+
+:file: `a-suwsfu.ads <source/strings/a-suwsfu.ads>`_
+:instantiation: `Generic_Functions`
+
+Ada.Strings.Unbounded_Wide_Strings.Functions.Maps
+-------------------------------------------------
+
+:file: `a-suwsfm.ads <source/strings/a-suwsfm.ads>`_
+:instantiation: `Generic_Maps`
+
+Ada.Strings.Unbounded_Wide_Wide_Strings
+---------------------------------------
+
+:file: `a-sunzst.ads <source/strings/a-sunzst.ads>`_
+:instantiation: `Generic_Unbounded`
+
+Ada.Strings.Unbounded_Wide_Wide_Strings.Functions
+-------------------------------------------------
+
+:file: `a-suzsfu.ads <source/strings/a-suzsfu.ads>`_
+:instantiation: `Generic_Functions`
+
+Ada.Strings.Unbounded_Wide_Wide_Strings.Functions.Maps
+------------------------------------------------------
+
+:file: `a-suzsfm.ads <source/strings/a-suzsfm.ads>`_
+:instantiation: `Generic_Maps`
+
+Ada.Strings.Wide_Functions
+--------------------------
+
+:file: `a-stwifu.ads <source/strings/a-stwifu.ads>`_
+:instantiation: `Generic_Fixed`
+
+Ada.Strings.Wide_Functions.Maps
+-------------------------------
+
+:file: `a-swfuma.ads <source/strings/a-swfuma.ads>`_
+:instantiation: `Generic_Maps`
+
+Ada.Strings.Wide_Wide_Functions
+-------------------------------
+
+:file: `a-stzfun.ads <source/strings/a-stzfun.ads>`_
+:instantiation: `Generic_Fixed`
+
+Ada.Strings.Wide_Wide_Functions.Maps
+------------------------------------
+
+:file: `a-szfuma.ads <source/strings/a-szfuma.ads>`_
+:instantiation: `Generic_Maps`
+
+Ada.Tags.Delegating
+-------------------
+
+:file: `a-tagdel.ads <source/a-tagdel.ads>`_
+
+| This package provides Delphi-like interface delegation.
+
+Ada.UCD
+-------
+
+:file: `a-ucd.ads <source/strings/a-ucd.ads>`_
+
+| This is the parent package of Unicode Character Database.
+
+Ada.UCD.Case_Folding
+--------------------
+
+:file: `a-uccafo.ads <source/strings/a-uccafo.ads>`_
+:reference: `CaseFolding.txt`
+
+Ada.UCD.Combining_Class
+-----------------------
+
+:file: `a-uccocl.ads <source/strings/a-uccocl.ads>`_
+:reference: `DerivedCombiningClass.txt`
+
+Ada.UCD.General_Category
+------------------------
+
+:file: `a-ucgeca.ads <source/strings/a-ucgeca.ads>`_
+:reference: `DerivedGeneralCategory.txt`
+
+Ada.UCD.Normalization
+---------------------
+
+:file: `a-ucdnor.ads <source/strings/a-ucdnor.ads>`_
+:reference: `UnicodeData.txt (6), CompositionExclusions.txt`
+
+Ada.UCD.Normalization.Unreversible
+----------------------------------
+
+:file: `a-ucnoun.ads <source/strings/a-ucnoun.ads>`_
+:reference: `UnicodeData.txt (6), CompositionExclusions.txt`
+
+Ada.UCD.Simple_Case_Mapping
+---------------------------
+
+:file: `a-uscama.ads <source/strings/a-uscama.ads>`_
+:reference: `UnicodeData.txt (13, 14)`
+
+Interfaces.C.Char_Pointers
+--------------------------
+
+:file: `i-cchpoi.ads <source/interfaces/i-cchpoi.ads>`_
+:instantiation: `Pointers`
+
+Interfaces.C.Generic_Strings
+----------------------------
+
+:file: `i-cgestr.ads <source/interfaces/i-cgestr.ads>`_
+:reference: `Interfaces.C.Strings`
+
+Interfaces.C.WChar_Pointers
+---------------------------
+
+:file: `i-cwcpoi.ads <source/interfaces/i-cwcpoi.ads>`_
+:instantiation: `Pointers`
+
+Interfaces.C.WStrings
+---------------------
+
+:file: `i-cwstri.ads <source/interfaces/i-cwstri.ads>`_
+:instantiation: `Generic_Strings`
+
+System.Address_To_Constant_Access_Conversions
+---------------------------------------------
+
+:file: `s-atcaco.ads <source/s-atcaco.ads>`_
+:reference: `AI05-0002-1`
+
+| This is an implementation of Robert I. Eachus's plan in AI05-0002-1.
+
+System.Address_To_Named_Access_Conversions
+------------------------------------------
+
+:file: `s-atnaco.ads <source/s-atnaco.ads>`_
+:reference: `AI05-0002-1`
+
+| This is an implementation of Robert I. Eachus's plan in AI05-0002-1.
+
+System.Arrays
+-------------
+
+:file: `s-arrays.ads <source/s-arrays.ads>`_
+
+| There are helpers for returning sliced pointer of array from function.
+
+System.Initialization
+---------------------
+
+:file: `s-initia.ads <source/s-initia.ads>`_
+:reference: `AI05-0001-1`
+
+| This is an implementation of Matthew Heaney's plan in AI05-0001-1.
