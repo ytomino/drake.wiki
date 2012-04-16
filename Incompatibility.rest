@@ -217,7 +217,7 @@ But I think... is RM A.3.3 really permit it?
 It's consistent from start to finish in the standard that ``Character``/``String`` is latin-1, ``Wide_Character``/``Wide_String`` is UCS-2 and ``Wide_Wide_Character``/``Wide_Wide_String`` is UCS-4.
 
 (RM 3.5.2 allows to make ``Character`` as EBCDIC by **enumeration_representation_clause**.
-It means ``Character'Val`` and ``Character'Pos`` takes a code as latin-1 as ever.)
+It means ``Character'Val`` and ``Character'Pos`` take a code as latin-1 as ever.)
 
 Perhaps, this is a correct declaration ::
 
@@ -256,25 +256,25 @@ Form in GNAT            Form in drake                      Locking mode
 
 * Encoding of file name
 
-=========================== ==================== ============================================
-Form in GNAT                Form in drake        Which encoding is Name parameter interpreted
-=========================== ==================== ============================================
-"encoding=8bits" or default (nothing)            The system locale
-"encoding=utf8"             (default and always) UTF-8
-=========================== ==================== ============================================
+=========================== ================== ============================================
+Form in GNAT                Form in drake      Which encoding is Name parameter interpreted
+=========================== ================== ============================================
+"encoding=8bits" or default nothing            The system locale
+"encoding=utf8"             default and always UTF-8
+=========================== ================== ============================================
 
 * Encoding of file contents
 
 ====================== ============= ========== =======================
 Form in GNAT           Form in drake In program In file
 ====================== ============= ========== =======================
-"wcem=n" or default    (default)     Binary     Binary
-"wcem=h"               (nothing)     16#ABCD#   16#1c# 'A' 'B' 'C' 'D'
-"wcem=u"               (nothing)     16#ABCD#   16#AB# 16#CD#
-"wcem=s"               (nothing)     JIS code   Shift JIS
-"wcem=e"               (nothing)     JIS code   EUC-JP
-"wcem=8"               (nothing)     UCS-2      UTF-8
-"wcem=b"               (nothing)     16#ABCD#   '[' 'A' 'B' 'C' 'D' ']'
+"wcem=n" or default    default       Binary     Binary
+"wcem=h"               nothing       16#ABCD#   16#1c# 'A' 'B' 'C' 'D'
+"wcem=u"               nothing       16#ABCD#   16#AB# 16#CD#
+"wcem=s"               nothing       JIS code   Shift JIS
+"wcem=e"               nothing       JIS code   EUC-JP
+"wcem=8"               nothing       UCS-2      UTF-8
+"wcem=b"               nothing       16#ABCD#   '[' 'A' 'B' 'C' 'D' ']'
 ====================== ============= ========== =======================
 
 I have a plan to make a parameter to switch to the system locale (``LANG`` variable or ``GetACP``), in the future.
