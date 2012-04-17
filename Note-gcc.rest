@@ -1,0 +1,72 @@
+==============
+Note about gcc
+==============
+
+This page is my memo about gcc.
+
+gcc emutls
+**********
+
+``pragma Thread_Local_Storage`` is implemented by gcc *emutls*.
+
+::
+
+ % nm /usr/local/lib/libgcc_s.1.dylib | grep emutls
+ 0000000000010490 T ___emutls_get_address
+ 0000000000010670 T ___emutls_register_common
+ 0000000000010440 t _emutls_destroy
+ 0000000000010410 t _emutls_init
+ 0000000000014178 s _emutls_key
+ 0000000000014100 d _emutls_mutex
+ 0000000000014170 s _emutls_size
+
+*emutls* is implemented after gcc-4.3.
+It seems no problem because drake supports after gcc-4.5.
+However, gcc-4.2 is the last version of GPLv2!
+gcc-4.2 is still installed in some (my main) platforms (MacOSX and FreeBSD).
+So, libgcc_s.so or .dylib of gcc-4.2 is used in these platforms.
+As a result, dyld reports an error that emutls functions are not found.
+
+printf in 64bit environment
+***************************
+
+The code in below may crashes in 64bit environment. ::
+
+ declare
+  procedure printf (s : String);
+  pragma Import (C, printf);
+ begin
+  printf ("Hello." & ASCII.NUL);
+ end;
+
+But The rewritten code in below is OK. ::
+
+ declare
+  Message : String := "Hello." & ASCII.NUL;
+  procedure printf (s : System.Address);
+  pragma Import (C, printf);
+ begin
+  System.Machine_Code.Asm ("xorl %%eax, %%eax", Volatile => True);
+  printf (Message'Address);
+ end;
+
+Why?
+
+Answer: A *varargs* function of C only in 64-bit environment requires that eax(rax) shows the number of floating-point parameters.
+The *varargs* function takes SSE registers as parameters according to eax.
+But, A *varargs* function could not be declared in Ada.
+So eax shows a junk value. It causes the crash!
+
+Additional note: The implicit conversion from array to pointer is effective in ``Import (C, ...)`` function.
+However, this conversion uses rax register!
+``'Address`` is OK if the compiler is in a good mood.
+
+After all, it's undefined behavior. We can NOT use printf in 64bit environment.
+
+__builtin_nanl in FreeBSD7
+**************************
+
+gcc-4.5 compiles __builtin_nanl to calling ``_nanl``. But FreeBSD7 does not have ``_nanl``.
+So ld reports an error.
+
+gcc-4.6 compiles __builtin_nanl to machine-code.
