@@ -1,7 +1,11 @@
+====
+Note
+====
+
 This page is my memo.
 
 gcc emutls
-==========
+**********
 
 ``pragma Thread_Local_Storage`` is implemented by gcc *emutls*.
 
