@@ -2,8 +2,8 @@
 Note about drake
 ================
 
-Non-tagged private types having tagged body
-===========================================
+Tagged types having non-tagged faces
+====================================
 
 Non-tagged private types declared as tagged in private part like below
 increase size of the executable file. ::
@@ -19,6 +19,8 @@ To tell the truth, ``P.T'Tag`` contains a reference of ``P.F``.
 So ``P.F`` will be always linked into your executable file.
 ``-ffunction-sections`` is helpless!
 
+__ 1_
+
 Avoidance 1 ::
  
  package P is
@@ -29,6 +31,8 @@ Avoidance 1 ::
  end P;
 
 class-wide procedure is not a primitive. So ``P.Tag`` does not contain a reference of it.
+
+__ 2_
 
 Avoidance 2 ::
  
@@ -41,7 +45,68 @@ Avoidance 2 ::
     private
        type T is tagged record ...
     end C;
-    type T is new C.T;
+    type T is new C.T; -- derived as non-tagged type
  end P;
 
 Move the declaration as tagged to another package. ``P.F`` is still a primitive, but not a primitive of tagged type now. ``P.F`` is not dispatched dynamically. ``P.T'Tag`` is frozen as ``P.C.T'Tag``.
+
+Done
+++++
+
+- Ada.Strings.Unbounded.Unbounded_String (1_)
+- Ada.Streams.Stream_IO.File_Type (2_)
+- Ada.Text_IO.File_Type (2_)
+
+よく使うやつ↑をやってしまったので↓は比較的どうでもいい。
+
+TO-DO
++++++
+
+- Ada.Directories.Search_Type # Ada2015?でIteratorが追加されたらtaggedになる？→1
+- Ada.Strings.Maps.Character_Set # →2
+- Ada.Strings.Maps.Character_Mapping # →2
+- Ada.Synchronous_Barriers.Synchronous_Barrier # スマートリンクしたいってほどプリミティブ関数の数がない
+- Ada.Synchronous_Task_Control.Suspension_Object # 同上
+
+- Ada.Memory_Mapped_IO.Mapping # File_Typeなんかと同じ→2
+- Ada.Streams.Buffer_Storage_IO.Buffer # File_Typeなんかと同じ→2
+- Ada.Streams.Overlaps_Storage_IO.Overlay # File_Typeなんかと同じ→2
+- Ada.Streams.Stream_IO.Sockets.Address_Information # taggedにしたくない→2
+
+Tagged Bounded/Unbounded_String types
+=====================================
+
+Motivation: I want to write ``Str.Length`` instead of ``Length (Str)``.
+
+- Ada.Strings.Bounded.Bounded_String -> non-tagged, but public record having ``Length`` element.
+- Ada.Strings.Unbounded.Unbounded_String -> already tagged
+
+User-defined indexing is added into Ada2012.
+So I wanto to write ``Str (I)`` instead of ``Element (Str, I)``, too.
+
+User-defined indexing requires a tagged type.
+How to make ``Bounded_String`` as tagged? ::
+ 
+ type Bounded_String (Capacity : Positive) is record -- same as Superbounded.Super_String in GNAT runtime
+    Length : Natural := 0;
+    Element : aliased String_Type (1 .. Capacity);
+ end record;
+ 
+ generic
+    Max : Positive;
+ package Generic_Bounded_Length is
+    
+    type Bounded_String is new Generic_Bounded.Bounded_String (Max);
+
+If tagged is added, it makes disallow for converting between instances having different lengths.
+
+Subtype? ::
+
+ generic
+    Max : Positive;
+ package Generic_Bounded_Length is
+    
+    subtype Bounded_String is Generic_Bounded.Bounded_String (Max);
+
+In this case, all functions in Generic_Bounded_Length will be not primitives.
+It breaks use of ``use all type`` also in Ada2012.
