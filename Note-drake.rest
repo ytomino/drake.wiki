@@ -1,0 +1,47 @@
+================
+Note about drake
+================
+
+Non-tagged private types having tagged body
+===========================================
+
+Non-tagged private types declared as tagged in private part like below
+increase size of the executable file. ::
+ 
+ package P is
+    type T is private; -- non-tagged
+    procedure F (X : T);
+ private
+    type T is tagged record ... -- tagged, or derived from any tagged type including Controlled
+ end P;
+
+To tell the truth, ``P.T'Tag`` contains a reference of ``P.F``.
+So ``P.F`` will be always linked into your executable file.
+``-ffunction-sections`` is helpless!
+
+Avoidance 1 ::
+ 
+ package P is
+    type T is tagged private; -- make as tagged
+    procedure F (X : T'Class); -- use class-wide
+ private
+    type T is tagged record ...
+ end P;
+
+class-wide procedure is not a primitive. So ``P.Tag`` does not contain a reference of it.
+
+Avoidance 2 ::
+ 
+ package P is
+    type T is private;
+    procedure F (X : T);
+ private
+    package C is
+       type T is private;
+    private
+       type T is tagged record ...
+    end C;
+    type T is new C.T;
+ end P;
+
+Move the declaration as tagged to another package. ``P.F`` is still a primitive, but not a primitive of tagged type now. ``P.F`` is not dispatched dynamically. ``P.T'Tag`` is frozen as ``P.C.T'Tag``.
