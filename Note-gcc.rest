@@ -33,21 +33,21 @@ printf in 64bit environment
 The code in below may crashes in 64bit environment. ::
 
  declare
-  procedure printf (s : String);
-  pragma Import (C, printf);
+    procedure printf (s : String);
+    pragma Import (C, printf);
  begin
-  printf ("Hello." & ASCII.NUL);
+    printf ("Hello." & ASCII.NUL);
  end;
 
 But The rewritten code in below is OK. ::
 
  declare
-  Message : String := "Hello." & ASCII.NUL;
-  procedure printf (s : System.Address);
-  pragma Import (C, printf);
+    Message : String := "Hello." & ASCII.NUL;
+    procedure printf (s : System.Address);
+    pragma Import (C, printf);
  begin
-  System.Machine_Code.Asm ("xorl %%eax, %%eax", Volatile => True);
-  printf (Message'Address);
+    System.Machine_Code.Asm ("xorl %%eax, %%eax", Volatile => True);
+    printf (Message'Address);
  end;
 
 Why?
