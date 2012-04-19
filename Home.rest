@@ -2,4 +2,7 @@ Welcome to the drake wiki!
 
 * [[Incompatibility]]
 * [[Extended]]
-* [[Note]]
+* Implementation Note
+  
+  - [[about gcc|Note-gcc]]
+  - [[about drake|Note-drake]]
