@@ -25,29 +25,63 @@ Therefore you can not open a file named with unicode!
 (``Wide_Wide_Open`` is not existing. Also, if ``Wide_Wide_Open`` is existing, normal ``Open`` will be garbage...)
 
 Next, you want to convert a line read from the file to upper case.
-``Ada.Characters.Handling.To_Upper`` converts all latin-1 alphabets including upper half characters.
-It means that ``To_Upper`` may break multi-byte characters of UTF-8.
-You can not use standard library and have to write new case conversion function.
+``Ada.Characters.Handling.To_Upper`` converts all latin-1 alphabets including upper half characters(``16#80#..16#ff#``).
+It means that ``To_Upper`` may break multi-byte characters in UTF-8.
+You can't use standard library and have to write new function for case conversion yourself.
 
 It's not possible to use almost all standard functions at all like this...
 if we keep the standard :-)
 
+*All* functions of drake treat ``String`` as UTF-8, ``Wide_String`` as UTF-16, and ``Wide_Wide_String`` as UTF-32. No exception.
+
+Conversely, you can't process latin-1 text in drake.
+
+ Note.
+ ``Form`` parameter will be used to specify UTF-8 file name in standard.
+ However, it's insufficient. Many functions does not have form parameter.
+ In addition, all functions in Ada.Characters and Ada.Strings,
+ and file name functions in Ada.Directories are still latin-1.
+ Probably, someone may break his file name or text data with these functions in the future.
+
+'Image and 'Value
++++++++++++++++++
+
 ``Character'Image`` returns no ASCII names (ex. ``"BPH"`` for ``16#82#``) but returns ``"Hex_82"``.
 ``Character'Value`` does not parse ASCII names.
 
-All functions of drake treat ``String`` as UTF-8, ``Wide_String`` as UTF-16, and ``Wide_Wide_String`` as UTF-32.
+Ada.Characters.Conversions
+++++++++++++++++++++++++++
 
-The upper half values of ``Ada.Characters.Latin_1`` are redefined as UTF-8 ``String`` instead of latin-1 ``Character``.
+The functions in ``Ada.Characters.Conversions`` convert UTF-8/16/32.
+They are same as ``Ada.Strings.UTF_Encoding``.
 
-``Ada.Strings.Maps.Character_Set`` and ``Character_Mapping`` are able to have all of UCS-4 characters.
-All functions taking these types in ``Ada.Strings.Fixed``, ``Ada.Strings.Bounded`` and ``Ada.Strings.Unbounded`` process by each code-points instead of each raw elements.
+Note, ``To_Wide_Character (Character'Val (16#c0#))``  returns not ``'À'`` but ``Substitute``.
+Because ``16#c0#`` in UTF-8 is a part of multi-byte character. It's not able to exist in ``Wide_Character``.
+
+Ada.Characters.Handling
++++++++++++++++++++++++
 
 ``Ada.Characters.Handling`` and ``Ada.Strings.Maps.Constants`` have full Unicode Character Database.
 
-The functions in ``Ada.Characters.Conversions`` convert UTF-8/16/32.
-(``Ada.Strings.UTF_Encoding`` is unnecessary)
+Ada.Characters.Latin_1
+++++++++++++++++++++++
+
+The upper half characters of latin-1 declared in ``Ada.Characters.Latin_1`` are redefined as UTF-8 ``String`` instead of latin-1 ``Character``.
+
+Ada.Strings.Maps
+++++++++++++++++
+
+``Ada.Strings.Maps.Character_Set`` and ``Character_Mapping`` are able to have all of UCS-4 characters.
+``Character_Set``, ``Wide_Character_Set`` and ``Wide_Wide_Character_Set`` are actually same type.
+All functions taking these types in ``Ada.Strings.Fixed``, ``Ada.Strings.Bounded`` and ``Ada.Strings.Unbounded`` process by each code-points instead of each raw elements.
+
+Ada.Wide_Text_IO/Wide_Wide_Text_IO
+++++++++++++++++++++++++++++++++++
 
 The functions in ``Ada.Wide_Text_IO``/``Wide_Wide_Text_IO`` convert between UTF-16 ``Wide_String`` (or UTF-32 ``Wide_Wide_String``) and UTF-8 in a file.
+
+Miscellany
+++++++++++
 
 Other Wide/Wide_Wide version functions (ex. ``Ada.Exceptions.Wide_Exception_Name``, ``Ada.Tags.Wide_Wide_Expanded_Name`` and etc...) returns UTF-16/32 converted from UTF-8 ``String``.
 
@@ -131,6 +165,31 @@ But it causes a little error on rare case. ::
     Z := X = Y; -- error !!
     -- A."=" (introduced by use A) conflicts with A_Impl_1."=" (introduced by use type A.T)
  end M;
+
+Activate a task before return
+-----------------------------
+
+ACATS c41306a requires below ::
+
+ function Make_The_Task return The_Task_Type is
+ begin
+    return Result_Task : The_Task_Type do
+       Result_Task.The_Entry; -- rendezvous before return
+    end return;
+ end Make_The_Task;
+
+But this test has been removed latest ACATS.
+Perhaps, because a task is activated at end of declaration part ::
+
+ declare
+    X : The_Task_Type := Make_The_Task;
+ begin -- <- X is activated in here!
+    ...
+ end;
+
+It causes dead-lock in almost compilers including GNAT, in fact.
+However, this behavior is convenience a little. It's supported in drake.
+A rendezvous move up its activation of the task.
 
 Unimplemented
 -------------
@@ -313,3 +372,11 @@ Other packages
 --------------
 
 Other many GNAT libraries are not supported.
+
+Attention for writing a string literal
+--------------------------------------
+
+Do not use ``prama Wide_Character_Encoding`` and/or -gnatw8.
+Save your source code as UTF-8, and compile it while keeping the binary form.
+
+Inevitably, we can't use unicode identifier since the compiler don't think source code as UTF-8.
