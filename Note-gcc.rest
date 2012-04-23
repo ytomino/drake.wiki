@@ -70,3 +70,38 @@ gcc-4.5 compiles __builtin_nanl to calling ``_nanl``. But FreeBSD7 does not have
 So ld reports an error.
 
 gcc-4.6 compiles __builtin_nanl to machine-code.
+
+_master
+*******
+
+An access type to class-wide of tagged limited type introduces ``_master`` variable and dynamic-elab. ::
+ 
+    system__storage_pools___master : constant integer :=
+      system__soft_links__current_master.all;
+    system__storage_pools__root_storage_pool_ptrM : integer renames
+      system__storage_pools___master;
+    type system__storage_pools__root_storage_pool_ptr is access all
+      system__storage_pools__root_storage_pool'class
+      with storage_size => 0;
+
+::
+ 
+ 	.globl _system__storage_pools___elabs
+ _system__storage_pools___elabs:
+ 	pushq	%rbp
+ 	movq	%rsp, %rbp
+ 	movq	_system__soft_links__current_master@GOTPCREL(%rip), %rax
+ 	movq	(%rax), %rax
+ 	call	*%rax
+ 	movl	%eax, _system__storage_pools___master(%rip)
+ 	popq	%rbp
+ 	ret
+
+These are necessity for tasks contained by a derived type of the origin tagged limited type.
+However, use of task component is a rare cases. These variable and elab usually lead nowhere.
+So I want to remove these.
+
+But ``for T'Storage_Size use 0;`` (or ``with Storage_Size => 0;``) is helpless to remove these.
+
+``sem_ch3.Expand_N_Full_Type_Declaration`` makes these *before* ``einfo.Set_No_Pool_Assigned`` is called.
+It's too earlier!
