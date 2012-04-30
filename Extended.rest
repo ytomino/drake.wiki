@@ -116,7 +116,7 @@ Ada.Characters.Conversions
     Substitute : Wide_Wide_Character := ' ') -- additional
     return Wide_Wide_String;
 
-| There are functions for code-point based decoding iteration.
+| There are subprograms for code-point based decoding iteration.
 
 ::
 
@@ -181,7 +181,7 @@ Ada.Characters.Conversions
     Value : out Wide_Wide_Character;
     Is_Illegal_Sequence : out Boolean);
 
-| There are encoding functions.
+| There are encoding subprograms.
 
 ::
 
@@ -895,6 +895,15 @@ Ada.Directories
 
 ::
 
+ --  type Search_Type is limited private;
+ type Search_Type is tagged limited private
+    with
+       Constant_Indexing => Constant_Reference,
+       Default_Iterator => Iterate,
+       Iterator_Element => Directory_Entry_Type;
+
+::
+
  procedure Start_Search (
     Search : in out Search_Type;
     Directory : String;
@@ -922,16 +931,19 @@ Ada.Directories
 
 ::
 
- type Iterator is limited private;
  type Cursor is private;
  function Has_Element (Position : Cursor) return Boolean;
- function Iterate (Container : Search_Type) return Iterator;
- function First (Object : Iterator) return Cursor;
- function Next (Object : Iterator; Position : Cursor) return Cursor;
  type Constant_Reference_Type (
-    Element : not null access constant Directory_Entry_Type) is null record;
- function Constant_Reference (Container : Search_Type; Position : Cursor)
+    Element : not null access constant Directory_Entry_Type) is null record
+    with Implicit_Dereference => Element;
+ function Constant_Reference (
+    Container : aliased Search_Type;
+    Position : Cursor)
     return Constant_Reference_Type;
+ package Search_Iterator_Interfaces is
+    new Iterator_Interfaces (Cursor, Has_Element);
+ function Iterate (Container : Search_Type)
+    return Search_Iterator_Interfaces.Forward_Iterator'Class;
 
 Ada.Directories.Hierarchical_File_Names
 ---------------------------------------
@@ -964,6 +976,8 @@ Ada.Directories.Information
 
 :file: `a-dirinf.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-dirinf.ads>`_
 
+| Read a target path of a symbolic link.
+
 ::
 
  function Read_Symbolic_Link (Name : String) return String;
@@ -979,16 +993,17 @@ Ada.Environment_Variables
 
 ::
 
- type Iterator is limited private;
  type Cursor is private;
  function Has_Element (Position : Cursor) return Boolean;
- function Iterate return Iterator;
- function First (Object : Iterator) return Cursor;
- function Next (Object : Iterator; Position : Cursor) return Cursor;
  function Name (Position : Cursor)
     return References.String.Slicing.Constant_Reference_Type;
  function Value (Position : Cursor)
     return References.String.Slicing.Constant_Reference_Type;
+ package Iterator_Interfaces is
+    new Ada.Iterator_Interfaces (Cursor, Has_Element);
+ type Iterator is new Iterator_Interfaces.Forward_Iterator
+    with private;
+ function Iterate return Iterator;
 
 Ada.Locales
 -----------
@@ -3381,6 +3396,8 @@ Ada.Synchronous_Task_Control.EDF
 
 :file: `a-stcoed.ads <https://github.com/ytomino/drake/blob/master/source/tasking/a-stcoed.ads>`_
 
+| If State is True, Set_True is called, otherwise it's timeout.
+
 ::
 
  procedure Suspend_Until_True_And_Set_Deadline (
@@ -3409,22 +3426,12 @@ Ada.Text_IO
     Form : String := "")
     return File_Type;
 
-::
-
- function Is_Open (File : not null File_Access) return Boolean;
-
-::
-
- procedure Set_Input (File : not null File_Access);
- procedure Set_Output (File : not null File_Access);
- procedure Set_Error (File : not null File_Access);
-
 Ada.Text_IO.Float_IO
 --------------------
 
 :file: `a-tiflio.ads <https://github.com/ytomino/drake/blob/master/source/textio/a-tiflio.ads>`_
 
-| This function is used in Complex_IO.
+| This subprogram is used in Complex_IO.
 
 ::
 
@@ -3434,6 +3441,74 @@ Ada.Text_IO.Float_IO
     Item : Num;
     Aft : Field := Default_Aft;
     Exp : Field := Default_Exp);
+
+Ada.Text_IO.Integer_IO
+----------------------
+
+:file: `a-tiinio.ads <https://github.com/ytomino/drake/blob/master/source/textio/a-tiinio.ads>`_
+
+::
+
+ Default_Padding : Character := ' ';
+
+::
+
+ procedure Put (
+    File : File_Type;
+    Item : Num;
+    Width : Field := Default_Width;
+    Base : Number_Base := Default_Base;
+    Padding : Character := Default_Padding); -- additional
+ procedure Put (
+    Item : Num;
+    Width : Field := Default_Width;
+    Base : Number_Base := Default_Base;
+    Padding : Character := Default_Padding); -- additional
+ procedure Put (
+    File : not null File_Access; -- alt
+    Item : Num;
+    Width : Field := Default_Width;
+    Base : Number_Base := Default_Base;
+    Padding : Character := Default_Padding);
+
+::
+
+ procedure Put (
+    To : out String;
+    Item : Num;
+    Base : Number_Base := Default_Base;
+    Padding : Character := Default_Padding); -- additional
+
+Ada.Text_IO.Modular_IO
+----------------------
+
+:file: `a-timoio.ads <https://github.com/ytomino/drake/blob/master/source/textio/a-timoio.ads>`_
+
+::
+
+ Default_Padding : Character := ' ';
+
+::
+
+ procedure Put (
+    File : File_Type;
+    Item : Num;
+    Width : Field := Default_Width;
+    Base : Number_Base := Default_Base;
+    Padding : Character := Default_Padding); -- additional
+ procedure Put (
+    Item : Num;
+    Width : Field := Default_Width;
+    Base : Number_Base := Default_Base;
+    Padding : Character := Default_Padding); -- additional
+
+::
+
+ procedure Put (
+    To : out String;
+    Item : Num;
+    Base : Number_Base := Default_Base;
+    Padding : Character := Default_Padding); -- additional
 
 Ada.Text_IO.Text_Streams
 ------------------------
@@ -3554,10 +3629,27 @@ System.Storage_Elements
 
  function Shift_Left (Left : Storage_Element; Right : Natural)
     return Storage_Element;
+ function Shift_Left (Left : Integer_Address; Right : Natural)
+    return Integer_Address;
+ function Shift_Right (Left : Storage_Element; Right : Natural)
+    return Storage_Element;
+ function Shift_Right (Left : Integer_Address; Right : Natural)
+    return Integer_Address;
 
 ::
 
  subtype Address_Image is String (1 .. Standard'Address_Size / 4);
+
+System.Storage_Pools.Subpools
+-----------------------------
+
+:file: `s-stposu.ads <https://github.com/ytomino/drake/blob/master/source/s-stposu.ads>`_
+
+| This is same as/called from Ada.Unchecked_Deallocate_Subpool.
+
+::
+
+ procedure Unchecked_Deallocate_Subpool (Subpool : in out Subpool_Handle);
 
 Additional packages
 *******************
@@ -3604,19 +3696,19 @@ Ada.Containers.Counted_Access_Holders_Derivational_Conversions
 
 | It converts reference counted access types from derived to base.
 
+Ada.Containers.Forward_Iterators
+--------------------------------
+
+:file: `a-cofoit.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-cofoit.ads>`_
+
+| This package makes a normal forward iterator from a non-rollbackable forward iterator (input iterator).
+
 Ada.Containers.Generic_Arrays
 -----------------------------
 
 :file: `a-cogear.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-cogear.ads>`_
 
-| There are utility functions like Vectors for access-to-array types.
-
-Ada.Containers.Input_Iterators
-------------------------------
-
-:file: `a-coinit.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-coinit.ads>`_
-
-| This package makes iterators from End_Of_*/Get_* style functions.
+| There are utilities like Vectors for access-to-array types.
 
 Ada.Containers.Intrusive_Counted_Access_Holders
 -----------------------------------------------
@@ -3682,14 +3774,14 @@ Ada.Directories.Temporary
 
 :file: `a-dirtem.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-dirtem.ads>`_
 
-| There are functions to create temporary file or directory.
+| There are subprograms to create temporary file or directory.
 
 Ada.Enumeration
 ---------------
 
 :file: `a-enumer.ads <https://github.com/ytomino/drake/blob/master/source/a-enumer.ads>`_
 
-| There are helper functions for enumeration types.
+| There are helper subprograms for enumeration types.
 
 Ada.Exceptions.Finally
 ----------------------
@@ -3703,7 +3795,7 @@ Ada.Float
 
 :file: `a-float.ads <https://github.com/ytomino/drake/blob/master/source/a-float.ads>`_
 
-| There are helper functions for float-types.
+| There are helper subprograms for float-types.
 
 Ada.Formatting
 --------------
@@ -3826,14 +3918,14 @@ Ada.Streams.Stream_IO.Pipes
 
 :file: `a-ssiopi.ads <https://github.com/ytomino/drake/blob/master/source/streams/univ-apple-darwin/a-ssiopi.ads>`_
 
-| There is a function to create pipe.
+| There is a subprogram to create pipe.
 
 Ada.Streams.Stream_IO.Sockets
 -----------------------------
 
 :file: `a-ssioso.ads <https://github.com/ytomino/drake/blob/master/source/streams/univ-apple-darwin/a-ssioso.ads>`_
 
-| There is a function to create socket.
+| There are subprograms to create socket.
 
 Ada.Streams.Stream_IO.Standards
 -------------------------------
@@ -3962,6 +4054,13 @@ Ada.Tags.Delegating
 :file: `a-tagdel.ads <https://github.com/ytomino/drake/blob/master/source/a-tagdel.ads>`_
 
 | This package provides Delphi-like interface delegation.
+
+Ada.Text_IO.Iterators
+---------------------
+
+:file: `a-teioit.ads <https://github.com/ytomino/drake/blob/master/source/textio/a-teioit.ads>`_
+
+| Iterators for Ada.Text_IO.File_Type.
 
 Ada.UCD
 -------
