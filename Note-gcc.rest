@@ -105,3 +105,24 @@ But ``for T'Storage_Size use 0;`` (or ``with Storage_Size => 0;``) is helpless t
 
 ``sem_ch3.Expand_N_Full_Type_Declaration`` makes these *before* ``einfo.Set_No_Pool_Assigned`` is called.
 It's too earlier!
+
+Bug of generic with package
+***************************
+
+See `<http://gcc.gnu.org/bugzilla/show_bug.cgi?id=47748>`_.
+
+This bug have effect on iterator-adapter like below ::
+ 
+ generic
+    with package Iterators is new Ada.Iterator_Interfaces (others => <>);
+ package Filter_Of_Iterator is
+
+It may cause mysterious errors.
+
+Substitute ::
+
+ generic
+    type Cursor is private;
+    with function Has_Element (Position : Cursor) return Boolean;
+    with package Iterators is new Ada.Iterator_Interfaces (Cursor, Has_Element);
+ package Filter_Of_Iterator is
