@@ -111,18 +111,7 @@ Bug of generic with package
 
 See `<http://gcc.gnu.org/bugzilla/show_bug.cgi?id=47748>`_.
 
-This bug have effect on iterator-adapter like below ::
- 
- generic
-    with package Iterators is new Ada.Iterator_Interfaces (others => <>);
- package Filter_Of_Iterator is
+This bug have effect on Ada.Strings.Generic_Bounded/Generic_Unbounded.
 
-It may cause mysterious errors.
-
-Substitute ::
-
- generic
-    type Cursor is private;
-    with function Has_Element (Position : Cursor) return Boolean;
-    with package Iterators is new Ada.Iterator_Interfaces (Cursor, Has_Element);
- package Filter_Of_Iterator is
+I want to make formals of Generic_Functions as ``with package Fixed_Functions is new Ada.Strings.Generic_Fixed (Character_Type, String_Type, others => <>)``, but it causes internal error.
+So I had to write each functions as formals.
