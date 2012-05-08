@@ -53,7 +53,8 @@ Move the declaration as tagged to another package. ``P.F`` is still a primitive,
 Done
 ++++
 
-- Ada.Strings.Unbounded.Unbounded_String (1_)
+- Ada.Directories.Search_Type (1_) # Ada2015?でIteratorが追加されたらtaggedになる？→先取り
+- Ada.Strings.Unbounded.Unbounded_String (1_) # 単に.Lengthって書きたかっただけ
 - Ada.Streams.Stream_IO.File_Type (2_)
 - Ada.Text_IO.File_Type (2_)
 
@@ -62,7 +63,6 @@ Done
 TO-DO
 +++++
 
-- Ada.Directories.Search_Type # Ada2015?でIteratorが追加されたらtaggedになる？→1
 - Ada.Strings.Maps.Character_Set # →2
 - Ada.Strings.Maps.Character_Mapping # →2
 - Ada.Synchronous_Barriers.Synchronous_Barrier # スマートリンクしたいってほどプリミティブ関数の数がない
