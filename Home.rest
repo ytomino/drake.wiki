@@ -6,3 +6,7 @@ Welcome to the drake wiki!
   
   - [[about gcc|Note-gcc]]
   - [[about drake|Note-drake]]
+
+* Downloads
+
+  - [[Pre-translated headers|Pre-translated-headers]]
