@@ -4,8 +4,9 @@ Welcome to the drake wiki!
 * [[Extended]]
 * Implementation Note
   
-  - [[about gcc|Note-gcc]]
-  - [[about drake|Note-drake]]
+  - [[Note of Darwin|Note-of-Darwin]]
+  - [[Note of gcc|Note-of-gcc]]
+  - [[Note of drake|Note-of-drake]]
 
 * Downloads
 
