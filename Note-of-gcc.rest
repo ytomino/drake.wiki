@@ -1,6 +1,6 @@
-==============
-Note about gcc
-==============
+===========
+Note of gcc
+===========
 
 This page is my memo about gcc.
 
