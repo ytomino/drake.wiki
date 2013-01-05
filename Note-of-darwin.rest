@@ -1,0 +1,17 @@
+==============
+Note of Darwin
+==============
+
+This page is my memo about Darwin.
+
+posix_spawn_file_actions_addinherit_np
+**************************************
+
+[[posix_spawn_file_actions_addinherit_np|http://developer.apple.com/library/Mac/#documentation/Darwin/Reference/ManPages/man3/posix_spawn_file_actions_addclose.3.html%23//apple_ref/doc/man/3/posix_spawn_file_actions_addinherit_np]] is added Darwin 10.7 (Lion).
+
+Buffered I/O
+************
+
+Refer [[バッファキャッシュとAIO（1）|http://www.oreilly.co.jp/community/blog/2010/08/buffer-cache-and-aio-part1.html]].
+
+A buffer size for Writing should be ``st_blksize`` returned by ``stat``.
