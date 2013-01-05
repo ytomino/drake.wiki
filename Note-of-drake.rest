@@ -1,6 +1,6 @@
-================
-Note about drake
-================
+=============
+Note of drake
+=============
 
 Tagged types having non-tagged faces
 ************************************
