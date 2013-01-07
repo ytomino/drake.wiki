@@ -2,6 +2,28 @@
 Note of drake
 =============
 
+ACATS
+*****
+
+drake is tried ACATS 3.0 for the purpose of finding bugs (but not to pass all tests).
+
+::
+
+ cd examples/acats
+ make # try all tests
+ make ONCE=xxxxxxx # try one test
+ make CONTINUE=xxxxxxx # try tests from xxxxxxx to last
+
+It records result into drake-result.txt, and succeeded tests are ignored on next try.
+
+Also, you can try ACATS 3.0 with original GNAT runtime.
+
+::
+
+ make RTSDIR= # try with original GNAT runtime
+
+It records result into gnat-result.txt.
+
 Tagged types having non-tagged faces
 ************************************
 
@@ -152,3 +174,29 @@ VectorやUnbounded_StringのMax_Lengthについて。
 
 これだけでは、本来まだ使えるはずのCapacityを使い切れないケースもまだまだあるはずですが、とりあえず ``"&"`` 演算子に関しては無駄がないはずです。
 
+Initialization/Finalization
+***************************
+
+gnatbind makes main that:
+
+1. __gnat_initialize
+
+    Register signal/exception handlers.
+
+2. adainit
+
+    1. set parameters
+    2. __gnat_install_handler (null)
+    3. set Finalize_Library_Objects
+    4. 'Elab_Spec and 'Elab_Body of each packages
+
+3. main procedure
+4. system__standard_library__adafinal (null)
+5. __gnat_finalize (null)
+6. registered termination handlers with atexit in C runtime
+
+    Wait and cleanup tasks.
+
+7. pragma Linker_Destructor
+
+    Call Finalize_Library_Objects.all to finalize library level controlled objects.
