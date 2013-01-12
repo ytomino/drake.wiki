@@ -301,7 +301,7 @@ Ada.Containers.Doubly_Linked_Lists
 ::
 
  function Iterate (Container : List; First, Last : Cursor)
-    return Iterator;
+    return List_Iterator_Interfaces.Reversible_Iterator'Class;
 
 Ada.Containers.Hashed_Maps
 --------------------------
@@ -426,7 +426,7 @@ Ada.Containers.Indefinite_Doubly_Linked_Lists
 ::
 
  function Iterate (Container : List; First, Last : Cursor)
-    return Iterator;
+    return List_Iterator_Interfaces.Reversible_Iterator'Class;
 
 Ada.Containers.Indefinite_Hashed_Maps
 -------------------------------------
@@ -648,7 +648,7 @@ Ada.Containers.Indefinite_Vectors
 ::
 
  function Iterate (Container : Vector; First, Last : Cursor)
-    return Iterator;
+    return Vector_Iterator_Interfaces.Reversible_Iterator'Class;
 
 Ada.Containers.Ordered_Maps
 ---------------------------
@@ -802,7 +802,7 @@ Ada.Containers.Vectors
 ::
 
  function Iterate (Container : Vector; First, Last : Cursor)
-    return Iterator;
+    return Vector_Iterator_Interfaces.Reversible_Iterator'Class;
 
 ::
 
@@ -811,17 +811,19 @@ Ada.Containers.Vectors
     Index_Type,
     Element_Type,
     Element_Array);
- function Constant_Reference (Container : not null access constant Vector)
+ function Constant_Reference (
+    Container : aliased Vector)
     return Slicing.Constant_Reference_Type;
  function Constant_Reference (
-    Container : not null access constant Vector;
+    Container : aliased Vector;
     First_Index : Index_Type;
     Last_Index : Extended_Index)
     return Slicing.Constant_Reference_Type;
- function Reference (Container : not null access Vector)
+ function Reference (
+    Container : aliased in out Vector)
     return Slicing.Reference_Type;
  function Reference (
-    Container : not null access Vector;
+    Container : aliased in out Vector;
     First_Index : Index_Type;
     Last_Index : Extended_Index)
     return Slicing.Reference_Type;
@@ -984,6 +986,14 @@ Ada.Directories.Information
  function Read_Symbolic_Link (Directory_Entry : Directory_Entry_Type)
     return String;
 
+| File system information.
+
+::
+
+ type File_System is limited private;
+ function Where (Name : String) return File_System;
+ function Format_Name (FS : File_System) return String;
+
 Ada.Environment_Variables
 -------------------------
 
@@ -1012,11 +1022,16 @@ Ada.Locales
 
 | These are for ISO 639-1.
 | Ada RM requires alpha-3 in spite of that almost all the operating systems use alpha-2.
+| And, predicates are added by AI12-0037-1.
 
 ::
 
- type ISO_639_Alpha_2 is array (1 .. 2) of Character range 'a' .. 'z';
- type ISO_639_Alpha_3 is array (1 .. 3) of Character range 'a' .. 'z';
+ type ISO_639_Alpha_2 is new String (1 .. 2)
+    with Dynamic_Predicate =>
+       (for all E of ISO_639_Alpha_2 => E in 'a' .. 'z');
+ type ISO_639_Alpha_3 is new String (1 .. 3)
+    with Dynamic_Predicate =>
+       (for all E of ISO_639_Alpha_3 => E in 'a' .. 'z');
  ISO_639_Alpha_2_Unknown : constant ISO_639_Alpha_2 := "un"; -- ???
  ISO_639_Alpha_3_Unknown : constant ISO_639_Alpha_3 := "und";
  function To_Alpha_2 (Item : ISO_639_Alpha_3) return ISO_639_Alpha_2;
@@ -1028,19 +1043,11 @@ Ada.Locales
 
 ::
 
- type ISO_3166_1_Alpha_2 is array (1 .. 2) of Character range 'A' .. 'Z';
+ type ISO_3166_1_Alpha_2 is new String (1 .. 2)
+    with Dynamic_Predicate =>
+       (for all E of ISO_3166_1_Alpha_2 => E in 'A' .. 'Z');
  ISO_3166_1_Alpha_2_Unknown : constant ISO_3166_1_Alpha_2 := "ZZ";
  function Country return ISO_3166_1_Alpha_2;
-
-| These functions are for ease to put.
-
-::
-
- subtype String_2 is String (1 .. 2);
- subtype String_3 is String (1 .. 3);
- function To_String (Item : ISO_639_Alpha_2) return String_2;
- function To_String (Item : ISO_639_Alpha_3) return String_3;
- function To_String (Item : ISO_3166_1_Alpha_2) return String_2;
 
 Ada.Numerics.Generic_Complex_Types
 ----------------------------------
@@ -3759,15 +3766,10 @@ Ada.Directories.Equal_File_Names
 
 :file: `a-defina.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-defina.ads>`_
 
-| This function compare two file names by the method of the file system.
-| For example, it uses NFD and case-insensitive on HFS+.
-
 Ada.Directories.Less_File_Names
 -------------------------------
 
 :file: `a-dlfina.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-dlfina.ads>`_
-
-| This function is "<" version of Ada.Directories.Equal_File_Names.
 
 Ada.Directories.Temporary
 -------------------------
