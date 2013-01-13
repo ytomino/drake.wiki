@@ -71,6 +71,17 @@ So ld reports an error.
 
 gcc-4.6 compiles __builtin_nanl to machine-code.
 
+Empty _elabs, _elabb and finalize_spec, finalize_body
+*****************************************************
+
+These are initialization/finalization routines of packages.
+
+But, sometimes gcc meaninglessly generates empty routines.
+These empty routines are too called from adainit/adafinal(finalize_library), make a exeutable file fat, and increase runtime cost.
+
+I want to remove these, and found source locations to fix.
+I should make a patch...
+
 _master
 *******
 
