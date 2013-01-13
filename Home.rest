@@ -1,7 +1,7 @@
 Welcome to the drake wiki!
 
-* [[Incompatibility]]
-* [[Extended]]
+* [[Incompatibility features|Incompatibility]]
+* [[Extended features|Extended]]
 * Implementation Note
   
   - [[Note of Darwin|Note-of-Darwin]]
