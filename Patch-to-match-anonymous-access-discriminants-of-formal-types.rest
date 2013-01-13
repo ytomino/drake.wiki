@@ -1,0 +1,45 @@
+Now, gcc-4.7 ejects below: ::
+
+ procedure testcase is
+    generic
+       type e is private;
+    package the_package_like_ada2012_vector is
+       type ref (element : not null access e) is null record;
+    end the_package_like_ada2012_vector;
+    generic
+       type e is private;
+       type ref (
+          element : not null access e -- no matching with any type !!
+          ) is private;
+    package the_package_use_ref is
+    end the_package_use_ref;
+    package inst1 is new the_package_like_ada2012_vector (integer);
+    package inst2 is new the_package_use_ref (integer, inst1.ref); -- error !!
+ begin
+    null;
+ end testcase;
+
+So Ada2012 style user-defined reference (and Reference/Constant_Reference) can not be used with generic!
+
+This patch fixes it.
+
+::
+
+ diff --git gcc/ada/sem_ch12.adb gcc/ada/sem_ch12.adb
+ index c463e57..dfc723a 100644
+ --- gcc/ada/sem_ch12.adb
+ +++ gcc/ada/sem_ch12.adb
+ @@ -11199,10 +11199,10 @@ package body Sem_Ch12 is
+                    if Ekind (Base_Type (Formal_Subt)) = E_Anonymous_Access_Type
+                      and then (Ekind (Base_Type (Etype (Actual_Discr)))) =
+                                  E_Anonymous_Access_Type
+ -                    and then
+ +                    and then Subtypes_Match (
+                        Get_Instance_Of
+ -                        (Designated_Type (Base_Type (Formal_Subt))) =
+ -                           Designated_Type (Base_Type (Etype (Actual_Discr)))
+ +                        (Designated_Type (Base_Type (Formal_Subt))),
+ +                           Designated_Type (Base_Type (Etype (Actual_Discr))))
+                    then
+                       null;
+  
