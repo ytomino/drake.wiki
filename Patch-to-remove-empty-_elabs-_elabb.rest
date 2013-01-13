@@ -1,5 +1,12 @@
-::
+Now, sometimes gcc-4.7 meaninglessly generates empty _elabs/_elabb for some packages having nothing to initialization.
+These empty routines are harmless, but make a executable file fat.
 
+This patch removes these.
+
+There is same problem about empty finalize_spec/finalize_body, but I have not made a patch yet.
+Build_Finalizer in exp_07.adb is the subject.
+
+::
 
  diff --git gcc/ada/bindgen.adb gcc/ada/bindgen.adb
  index a4b7d39..33af4bf 100644
