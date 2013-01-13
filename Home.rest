@@ -6,6 +6,10 @@ Welcome to the drake wiki!
   
   - [[Note of Darwin|Note-of-Darwin]]
   - [[Note of gcc|Note-of-gcc]]
+
+    + [[Patch to remove empty _elabs _elabb]]
+    + [[Patch to match anonymous access discriminants of formal types]]
+
   - [[Note of drake|Note-of-drake]]
 
 * Downloads
