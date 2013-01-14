@@ -75,25 +75,24 @@ Move the declaration as tagged to another package. ``P.F`` is still a primitive,
 Done
 ++++
 
-- Ada.Directories.Search_Type (1_) # Ada2015?でIteratorが追加されたらtaggedになる？→先取り
-- Ada.Strings.Unbounded.Unbounded_String (1_) # 単に.Lengthって書きたかっただけ
+- Ada.Directories.Search_Type (1_) # be tagged if its iterator is introduced by Ada2015?
+- Ada.Strings.Unbounded.Unbounded_String (1_) # for writing S.Length
 - Ada.Streams.Stream_IO.File_Type (2_)
-- Ada.Text_IO.File_Type (2_)
-
-よく使うやつ↑をやってしまったので↓は比較的どうでもいい。
-
-TO-DO
-+++++
-
 - Ada.Strings.Maps.Character_Set # →2
 - Ada.Strings.Maps.Character_Mapping # →2
-- Ada.Synchronous_Barriers.Synchronous_Barrier # スマートリンクしたいってほどプリミティブ関数の数がない
-- Ada.Synchronous_Task_Control.Suspension_Object # 同上
+- Ada.Text_IO.File_Type (2_)
 
-- Ada.Memory_Mapped_IO.Mapping # File_Typeなんかと同じ→2
-- Ada.Streams.Buffer_Storage_IO.Buffer # File_Typeなんかと同じ→2
-- Ada.Streams.Overlaps_Storage_IO.Overlay # File_Typeなんかと同じ→2
-- Ada.Streams.Stream_IO.Sockets.Address_Information # taggedにしたくない→2
+- Ada.Memory_Mapped_IO.Mapping (2_)
+- Ada.Streams.Stream_IO.Sockets.End_Point (2_)
+
+Each Type which the number of its primitives is fewer
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+- Ada.Synchronous_Barriers.Synchronous_Barrier
+- Ada.Synchronous_Task_Control.Suspension_Object
+
+- Ada.Streams.Buffer_Storage_IO.Buffer
+- Ada.Streams.Overlaps_Storage_IO.Overlay
 
 Tagged Bounded/Unbounded_String types
 *************************************
