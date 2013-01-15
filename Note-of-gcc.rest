@@ -27,6 +27,23 @@ gcc-4.2 is still installed in some (my main) platforms (MacOSX and FreeBSD).
 So, libgcc_s.so or .dylib of gcc-4.2 is used in these platforms.
 As a result, dyld reports an error that emutls functions are not found.
 
+__builtin_clz
+*************
+
+| ``__builtin_clz(x) = bsr(x) xor 31`` (in 32bit)
+
+Of course, ``x xor 31 = 31 - x``, but gcc does not optimize ``31 - __builtin_clz(x)`` to ``bsr(x)``, but generates ``31 - (bsr(x) xor 31)``. It's wordy.
+
+So we should write ``__builtin_clz(x) xor 31`` instead of ``31 - __builtin_clz(x)``.
+
+__builtin_nanl in FreeBSD7
+**************************
+
+gcc-4.5 compiles __builtin_nanl to calling ``_nanl``. But FreeBSD7 does not have ``_nanl``.
+So ld reports an error.
+
+gcc-4.6 compiles __builtin_nanl to machine-code.
+
 printf in 64bit environment
 ***************************
 
@@ -62,14 +79,6 @@ However, this conversion uses rax register!
 ``'Address`` is OK if the compiler is in a good mood.
 
 After all, it's undefined behavior. We can NOT use printf in 64bit environment.
-
-__builtin_nanl in FreeBSD7
-**************************
-
-gcc-4.5 compiles __builtin_nanl to calling ``_nanl``. But FreeBSD7 does not have ``_nanl``.
-So ld reports an error.
-
-gcc-4.6 compiles __builtin_nanl to machine-code.
 
 Empty _elabs, _elabb and finalize_spec, finalize_body
 *****************************************************
