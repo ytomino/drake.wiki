@@ -199,3 +199,68 @@ gnatbind makes main that:
 7. pragma Linker_Destructor
 
     Call Finalize_Library_Objects.all to finalize library level controlled objects.
+
+Secondary stack
+***************
+
+Secondary stack of drake is allocated by memory page with ``mmap``.
+(It's allocated with ``malloc`` in GNAT runtime. Unthinkable!)
+
+The structure is: ::
+
+ TLS
+  ↓
+  ↓    →→→→→→→→→→→→→→→→→→→→→
+  ↓    ↑                   ↓
+ |prev|used|size|...used...|...unused...|
+  ↓         ↓                           ↑
+  ↓         →→→→→→→→→→→→→→→→→→→→→→→→→→→→→
+  ↓
+ null
+
+Allocation
+++++++++++
+
+If the top space has enough unused space, it will be filled. ::
+
+ TLS
+  ↓
+  ↓    →→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→ (the used pointer will move)
+  ↓    ↑                                  ↓
+ |prev|used|size|...used...|...used now...|
+  ↓         ↓                             ↑
+  ↓         →→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→
+  ↓
+ null
+
+If next page could be allocated, the top space will be expanded. ::
+
+ TLS
+  ↓
+  ↓    →→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→
+  ↓    ↑                                  ↓
+ |prev|used|size|...used...|...used now...|...unused...| (the top space will grow)
+  ↓         ↓                                          ↑
+  ↓         →→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→→
+  ↓
+ null
+
+If next page coluld not be allocated, new area will be linked. ::
+
+ TLS
+  ↓
+ |prev|used|size|...used now...|...unused...| (new space will be top)
+  ↓
+ |prev|used|size|...used...| (the old top space failed to grow)
+  ↓
+ null
+
+If the top space is empty (``SS_Release`` leaves one empty space) and the previous page has enough unused space, the top space will be unmapped. ::
+
+ TLS
+  ↓
+  ↓  |prev|used|size|...empty...| (the empty space will be unmapped.)
+  ↓
+ |prev|used|size|...used...|...used now...| (the previous space will revert to be top)
+  ↓
+ null
