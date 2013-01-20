@@ -1,0 +1,11 @@
+Note of FreeBSD7
+================
+
+sigaltstack in FreeBSD7
+***********************
+
+sigaltstackからの_Unwind_RaiseExceptionが機能しない
+
+……むしろzcxの仕組みを考えたらDarwinやLinuxで機能するほうが謎なんですけど。
+
+スタックフレームを無理やりつながってる風にしたら機能するようにならないかなあ？(試してない
