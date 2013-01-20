@@ -5,6 +5,7 @@ Welcome to the drake wiki!
 * Implementation Note
   
   - [[Note of Darwin|Note-of-Darwin]]
+  - [[Note of FreeBSD7|Note-of-freebsd7]]
   - [[Note of gcc|Note-of-gcc]]
 
     + [[Patch to remove empty _elabs _elabb]]
