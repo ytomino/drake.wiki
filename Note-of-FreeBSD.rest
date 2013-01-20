@@ -4,8 +4,19 @@ Note of FreeBSD
 sigaltstack in FreeBSD7
 ***********************
 
-sigaltstackからの_Unwind_RaiseExceptionが機能しない
+sigaltstackからの_Unwind_RaiseExceptionが機能しない。
+personality functionにすら来ずに、単に失敗してそのまま_Unwind_ForcedUnwindだのlast chance handlerだのに突入して終了。
 
-……むしろzcxの仕組みを考えたらDarwinやLinuxで機能するほうが謎なんですけど。
+gdbでバックトレースを見ると、Darwinではsigaltstackからのbtで元のフレームが見える。FreeBSD7では見えない。
+というわけでスタックフレームを無理やりつながってる風にしたら例外で巻き戻せるようにならないかなあ？(試してない
 
-スタックフレームを無理やりつながってる風にしたら機能するようにならないかなあ？(試してない
+こんなの？ ::
+
+ void **current_ebp = __builtin_frame_address(0);
+ void **signaled_ebp = ((ucontext_t *)uap)->ss->ebp;
+ void **signaled_eip = ((ucontext_t *)uap)->ss->eip;
+ *current_ebp = signaled_ebp;
+ *(current_ebp + 1) = signaled_eip;
+
+……と思ったらuap(sigactionのハンドラの第3引数)は0でした！残念！
+他にシグナル発生元を辿る方法は無いでしょうか？
