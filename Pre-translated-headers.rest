@@ -4,3 +4,20 @@
   <./import-i686-apple-darwin9.tar.bz2>`_
 - `for FreeBSD 7 (x86, 32bit)
   <./import-i686-pc-freebsd7.tar.bz2>`_
+
+Command line examples for translating
+*************************************
+
+For current environment (in this case, the target and the host is darwin10 = Snow Leopard)::
+
+ headmaster -p -D import -t ada -gcc=x86_64-apple-darwin10-gcc drake/source/import.h
+
+For old environment (in this case, the target is MacOSX10.5 = Leaopard)::
+
+ headmaster -p -D import-i686-apple-darwin9 -t ada \
+   -gcc='i686-apple-darwin10-gcc-4.2.1 -m32 -isysroot /Developer/SDKs/MacOSX10.5.sdk -mmacosx-version-min=10.5' \
+   drake/source/import.h
+
+For cross compilation (in this case, the target is FreeBSD7)::
+
+ headmaster -p -D import-i686-pc-freebsd7 -t ada -gcc=i686-pc-freebsd7-gcc drake/source/import.h
