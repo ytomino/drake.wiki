@@ -1,5 +1,5 @@
-Note of FreeBSD7
-================
+Note of FreeBSD
+===============
 
 sigaltstack in FreeBSD7
 ***********************
