@@ -1,0 +1,33 @@
+With Aunit
+==========
+
+[[Aunit|http://libre.adacore.com/tools/aunit/]] is the testing framework for GNAT.
+
+GNATライブラリの一部が使われているので、代替を用意してやります。
+
+https://gist.github.com/4649592
+
+それを使ってAunitをビルド。 ::
+
+ DRAKE_RTSDIR=#drakeを配置したパス
+ DRAKE2GNAT=#代替ソース(上記gist)のパス
+ DESTDIR=#Aunitの配置先、デフォルトですとgccと同じ位置にインストールしようとしますので必ず指定
+ 
+ make -C aunit-gpl-2012-src all install GPRBUILD=gnatmake INSTALL="$DESTDIR" \
+     RTS_CONF="--RTS=$DRAKE_RTSDIR -aI$DRAKE2GNAT"
+
+代替もコンパイルして、libaunit.aに含めてしまいましょう。 ::
+
+ gnatmake -gnatc -gnatp $DRAKE2GNAT/*.ad?
+ 
+ ar -r $DESTDIR/lib/aunit/native-full/libaunit.a *.o
+ ranlib $DESTDIR/lib/aunit/native-full/libaunit.a
+
+使う側からaunit.gprを指定するだけで代替ソースも見つかるように、aunitのソースと同じ位置に配置。 ::
+
+ cp $DRAKE2GNAT/*.ad? $DESTDIR/include/aunit/framework/
+
+これでAunitが使えるようになりました。
+
+あとは普通に使うだけです。
+.gprファイルを使う時は、 ``-aP`` スイッチを使うか環境変数 ``ADA_PROJECT_PATH`` に ``$DESTDIR/lib/gnat`` を含めればいいです。
