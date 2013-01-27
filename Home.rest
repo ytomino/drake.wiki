@@ -1,5 +1,9 @@
 Welcome to the drake wiki!
 
+* Downloads
+
+  - [[Pre-translated headers|Pre-translated-headers]]
+
 * [[Incompatibility features|Incompatibility]]
 * [[Extended features|Extended]]
 * Implementation Note
@@ -12,10 +16,6 @@ Welcome to the drake wiki!
     + [[Patch to match anonymous access discriminants of formal types]]
 
   - [[Note of drake|Note-of-drake]]
-
-* Downloads
-
-  - [[Pre-translated headers|Pre-translated-headers]]
 
 * Using drake with other Ada libraries
 
