@@ -1,0 +1,79 @@
+Note of Windows
+===============
+
+wmain
+*****
+
+drakeは基本的にW版APIを使う方針です。であれば全体をUnicodeアプリケーションにしたいのは当然です。
+
+i686-w64-mingw32-gccはリンク時に ``-mwindows`` オプションを付けるとUnicode版スタートアップ関数を使ってくれます。
+そのままですと ``wmain`` が無いので、s-wmain.ads/adbとして用意しました。
+
+``wmain`` に渡されるW版のargc, argv, envpは、 ``__drake_wargc``, ``__drake_wargv``, ``__drake_wenvp`` に保存するようにしてます。
+この場合 ``__gnat_argc``, ``__gnat_argv``, ``__gnat_envp`` は0(Null_Address)になります。
+
+無理に ``-municode`` を使う必要もなくて、その場合は普通にAnsi版スタートアップが走ります。
+
+sjlj or zcx
+***********
+
+mingwをターゲットとして、何もオプションを付けずにgccをビルドすると例外処理はsjljになります。
+``--disable-sjlj-exceptions`` を付けるとzcxになります。
+
+とりあえずdrakeのmakefileではWin32 = sjljを仮定してます。
+zcxなgccと一緒に使いたければ ``EH=zcx`` で多分いけると思いますが試してません。
+
+Win32 SEH自体がsjlj風ですので、Win32ではsjljのほうが相性いい気もするんですよね……。
+
+ちなみにsystem.adsの ``ZCX_By_Default`` は、「GNAT独自の例外処理ではなくてgccの例外処理を使うよ」という意味で、必ずしもzcxを意味しません。
+GNATは例外処理を、独自の例外処理、gccのzcx、gccのsjlj、gccのWin64 SEHから選べます。
+
+ビルド済みgccの例外処理を知るには ``gcc -v`` してconfigure時のオプションを見るぐらいしか無いのでしょうか？
+
+SetUnhandledExceptionFilter
+***************************
+
+UnhandledExceptionFilterをシグナルハンドラのようなものと思って、そこから例外を投げて復帰しようとしてもうまくいかない。色々後始末された後っぽい。
+そもそもSetUnhandledExceptionFilterは最近のWindowsでは禁止されているみたいな話がGNATのseh_init.cに書いてあって(DEP絡み？)、使わないほうが良さげ。
+
+例外チェイン
+**********
+
+というわけでTIB(``fs:[0]``)にチェインを作る普通の形式を使うわけです。
+
+(GNATではインラインアセンブラを使ってますが) ``NtCurrentTeb`` APIで読み書きできます。
+100% Adaを守るための些細な努力です。関数呼び出しよりインラインアセンブラのほうが効率いいに決まってます。
+
+gccはWin32 SEHを直接サポートしませんので(Win64 SEHはgcc 4.8からサポートされる)、 ``main`` で明示的に仕掛けたハンドラで全体を処理することになります。
+本来 ``main`` まで戻されるはずですが ``Unwind_SjLj_RaiseException`` によってgcc側の例外チェインを探索しなおして、戻るべき場所に戻れますので問題ないです。
+
+そうして一回例外を処理してしまうと ``fs:[0]`` が元に戻ってます。Windows的には ``main`` まで戻ったつもりですので当たり前です。
+なので仕掛け直してやります。
+(GNATランタイムはこれを忘れており、Win32の例外を1回は処理出来ますが、2回目を受け取ると例のWindowsのダイアログが出ます。)
+
+どこで仕掛け直すかという話ですが、例外ハンドラ中で仕掛け直すと、当たり前ですがWindowsによる巻き戻し処理を混乱させてしまい、アクセス違反を引き起こしてしまいます。
+``Unwind_SjLj_RaiseException`` の後、ということで ``__gnat_end_handler`` が妥当でしょう。
+
+(どうでもいいけどGNATの例外ハンドラは ``EXCEPTION_SINGLE_STEP`` のようなものまで ``Program_Error`` に変換してるのですけどいいんでしょうかこれ？)
+drakeではよくわからない例外コードは ``return ExceptionContinueSearch;`` してWindowsのデフォルトの処理に任せてます。
+
+FormatMessage
+*************
+
+Win32の例外コードに対応する文字列は ``FormatMessage`` APIでntdll.dllから取ってこれます。
+しかしこのAPIにはバグがあり、ポインタ値を変換するところで　``"0x`` までで止まって、中途半端な結果を返してしまいます。
+
+どうもntdll.dllのリソースには ``"The instruction at %p referenced memory at %p."`` みたいな文字列が入っているのですが、この ``%p`` を ``FormatMessage`` は変換できないようです。
+``FORMAT_MESSAGE_IGNORE_INSERTS`` を指定しても動作は変わりません。
+
+なんで、文字列が ``"0x`` で止まってたら作りなおしてやります。
+
+で、この結果の文字列、日本語Windowsでは日本語です。言語IDに0を指定しても日本語です。
+
+処理としては、``FormatMessage`` が返してきたUTF-16をUTF-8にして例外のエラーメッセージとして投げています。
+drakeではStringはUTF-8ということにしてますのでこれでいいです。
+標準準拠なら ``Ada.Exception.Wide_Exception_Message`` という関数は **無い** ので、どうあがいてもLatin-1に無い文字はエラーメッセージに使えません。
+(GNATが ``FormatMessage`` を使わずに例外に対応する文字列を固定で持っているのはLatin-1を守るため……とは素直に思えない)
+
+例外を受け取らなかった場合、UTF-8文字列がコンソールに流れて各関数の返り値など全部調べて正常であれー？？ってなりますので、ちゃんとUTF-8をActive Code PageのMBCSに直してから出力しましょう……。
+(あれー？？ってなったので ``__drake_error_put`` は対応済み、Text_IOも対応予定)
