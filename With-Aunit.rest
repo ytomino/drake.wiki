@@ -27,6 +27,10 @@ https://gist.github.com/4649592
 
  cp $DRAKE2GNAT/*.ad? $AUNIT_DESTDIR/include/aunit/framework/
 
+.aliも。 ::
+
+ cp $DRAKE2GNAT/*.ali $AUNIT_DESTDIR/drake/lib/aunit/native-full/
+
 これでAunitが使えるようになりました。
 
 あとは普通に使うだけです。
