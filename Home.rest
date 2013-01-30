@@ -10,6 +10,7 @@ Welcome to the drake wiki!
   
   - [[Note of Darwin|Note-of-Darwin]]
   - [[Note of FreeBSD|Note-of-FreeBSD]]
+  - [[Note of Windows|Note-of-Windows]]
   - [[Note of gcc|Note-of-gcc]]
 
     + [[Patch to remove empty _elabs _elabb]]
