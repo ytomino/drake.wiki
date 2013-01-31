@@ -1,3 +1,4 @@
+=================
 Extended features
 =================
 
@@ -1010,7 +1011,7 @@ Ada.Directories.Information
 Ada.Environment_Variables
 -------------------------
 
-:file: `a-envvar.ads <https://github.com/ytomino/drake/blob/master/source/univ-apple-darwin/a-envvar.ads>`_
+:file: `a-envvar.ads <https://github.com/ytomino/drake/blob/master/source/environment/univ-apple-darwin/a-envvar.ads>`_
 
 | There is an iterator for AI12-0009-1 (?)
 
@@ -1028,10 +1029,25 @@ Ada.Environment_Variables
     with private;
  function Iterate return Iterator;
 
+Ada.Exceptions
+--------------
+
+:file: `a-except.ads <https://github.com/ytomino/drake/blob/master/source/a-except.ads>`_
+
+| Raise_Exception_From_Here raises a new occurrence of the identified exception with source location.
+
+::
+
+ procedure Raise_Exception_From_Here (
+    E : Exception_Id;
+    File : String := Ada.Debug.File;
+    Line : Integer := Ada.Debug.Line;
+    Message : String := "");
+
 Ada.Locales
 -----------
 
-:file: `a-locale.ads <https://github.com/ytomino/drake/blob/master/source/a-locale.ads>`_
+:file: `a-locale.ads <https://github.com/ytomino/drake/blob/master/source/environment/a-locale.ads>`_
 
 | These are language code for ISO 639-1.
 | Ada RM requires alpha-3 in spite of that almost all the operating systems use alpha-2.
@@ -3606,7 +3622,7 @@ Interfaces.C
  subtype wchar_String is Wide_Wide_String;
  package wchar_String_Slicing
     renames Ada.References.Wide_Wide_String.Slicing;
- --  wchar_t does not correspond Wide_Character in all platform
+ --  wchar_t does not correspond to Wide_Character in all platform
 
 Interfaces.C.Pointers
 ---------------------
@@ -3672,7 +3688,7 @@ System.Storage_Elements
 
 ::
 
- subtype Address_Image is String (1 .. Standard'Address_Size / 4);
+ subtype Address_Image is String (1 .. (Standard'Address_Size + 3) / 4);
 
 System.Storage_Pools.Subpools
 -----------------------------
@@ -3837,6 +3853,7 @@ Ada.Formatting
 :file: `a-format.ads <https://github.com/ytomino/drake/blob/master/source/a-format.ads>`_
 
 | There are generic formatting functions more powerful than Ada.Text_IO.*_IO.
+| This package also provides the root type of Type_Set.
 
 Ada.IO_Modes
 ------------
@@ -3887,7 +3904,7 @@ Ada.Numerics.SFMT.Random
 Ada.Permissions
 ---------------
 
-:file: `a-permis.ads <https://github.com/ytomino/drake/blob/master/source/a-permis.ads>`_
+:file: `a-permis.ads <https://github.com/ytomino/drake/blob/master/source/directories/a-permis.ads>`_
 
 | There is a function to get user information.
 
