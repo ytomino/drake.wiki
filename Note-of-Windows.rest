@@ -77,3 +77,10 @@ drakeではStringはUTF-8ということにしてますのでこれでいいで�
 
 例外を受け取らなかった場合、UTF-8文字列がコンソールに流れて各関数の返り値など全部調べて正常であれー？？ってなりますので、ちゃんとUTF-8をActive Code PageのMBCSに直してから出力しましょう……。
 (あれー？？ってなったので ``__drake_error_put`` は対応済み、Text_IOも対応予定)
+
+ugly mingw runtime
+******************
+
+crt/merr.c, crt/pseudo-reloc.c ← 必ずリンクされるようになってるとこからfprintf呼ぶんじゃねー！！
+
+crt/pesect.c ← "GetModuleHandleA"はunicodeアプリの時はWを呼んでほしいなあと思ってソースを見たら、ロジックそのものが酷かった。っていうかmsvcrt.dllは(上記merr.cとpseudo-reloc.cのせいで)必ずリンクされてる筈なのでわざわざ調べなくてもGetModuleHandle一発でいいはず。
