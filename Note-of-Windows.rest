@@ -84,3 +84,13 @@ ugly mingw runtime
 crt/merr.c, crt/pseudo-reloc.c ← 必ずリンクされるようになってるとこからfprintf呼ぶんじゃねー！！
 
 crt/pesect.c ← "GetModuleHandleA"はunicodeアプリの時はWを呼んでほしいなあと思ってソースを見たら、ロジックそのものが酷かった。っていうかmsvcrt.dllは(上記merr.cとpseudo-reloc.cのせいで)必ずリンクされてる筈なのでわざわざ調べなくてもGetModuleHandle一発でいいはず。
+
+Compare filenames on NTFS
+*************************
+
+Name_Case_Equivalence added into Ada.Directories in Ada 2012 is naïve.
+At the real operating systems, the rules of case insensitive to compare file names are very complex.
+
+See [[http://blogs.msdn.com/b/michkap/archive/2005/10/17/481600.aspx]]
+
+Also, reference [[Darwin and HFS+|Note-of-Darwin]].
