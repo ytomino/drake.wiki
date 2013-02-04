@@ -47,3 +47,5 @@ Normalization
 
 - [[vfs_utfconvdata.h|http://www.opensource.apple.com/source/xnu/xnu-1504.15.3/bsd/vfs/vfs_utfconvdata.h]]
 - [[vfs_utfconv.c|http://www.opensource.apple.com/source/xnu/xnu-1504.15.3/bsd/vfs/vfs_utfconv.c]]
+
+Also, reference [[Windows and NTFS|Note-of-Windows]].
