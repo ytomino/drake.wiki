@@ -15,3 +15,35 @@ Buffered I/O
 Refer [[バッファキャッシュとAIO（1）|http://www.oreilly.co.jp/community/blog/2010/08/buffer-cache-and-aio-part1.html]].
 
 A buffer size that's suitable for writing should be ``st_blksize`` returned by ``stat``.
+
+Compare filenames on HFS+
+*************************
+
+Name_Case_Equivalence added into Ada.Directories in Ada 2012 is naïve.
+At the real operating systems, the rules of case insensitive to compare file names are very complex.
+
+Case insensitive
+++++++++++++++++
+
+XNU (kernel)
+
+- [[UCStringCompareData.h|http://www.opensource.apple.com/source/xnu/xnu-1504.15.3/bsd/hfs/hfscommon/Unicode/UCStringCompareData.h]]
+- [[UnicodeWrappers.c|http://www.opensource.apple.com/source/xnu/xnu-1504.15.3/bsd/hfs/hfscommon/Unicode/UnicodeWrappers.c]]
+
+BootX (obsolete boot loader)
+
+- [[CaseTables.h|http://www.opensource.apple.com/source/BootX/BootX-81/bootx.tproj/fs.subproj/CaseTables.h]]
+- [[HFSCompare.c|http://www.opensource.apple.com/source/BootX/BootX-81/bootx.tproj/fs.subproj/HFSCompare.c]]
+
+Compressed version seems in libsaio
+
+- [[hfs_CaseTables.h|http://www.opensource.apple.com/source/boot/boot-132/i386/libsaio/hfs_CaseTables.h]]
+- [[hfs_compare.c|http://www.opensource.apple.com/source/boot/boot-132/i386/libsaio/hfs_compare.c]]
+
+Contents of these three version are same though compression forms are difference.
+
+Normalization
++++++++++++++
+
+- [[vfs_utfconvdata.h|http://www.opensource.apple.com/source/xnu/xnu-1504.15.3/bsd/vfs/vfs_utfconvdata.h]]
+- [[vfs_utfconv.c|http://www.opensource.apple.com/source/xnu/xnu-1504.15.3/bsd/vfs/vfs_utfconv.c]]
