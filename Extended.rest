@@ -847,7 +847,7 @@ Ada.Containers.Vectors
 Ada.Directories
 ---------------
 
-:file: `a-direct.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-direct.ads>`_
+:file: `a-direct.ads <https://github.com/ytomino/drake/blob/master/source/directories/a-direct.ads>`_
 
 | These functions fail if Overwrite = False and New_Name already exists.
 
@@ -964,7 +964,7 @@ Ada.Directories
 Ada.Directories.Hierarchical_File_Names
 ---------------------------------------
 
-:file: `a-dhfina.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-dhfina.ads>`_
+:file: `a-dhfina.ads <https://github.com/ytomino/drake/blob/master/source/directories/a-dhfina.ads>`_
 
 | There are procedure version.
 
@@ -1000,18 +1000,10 @@ Ada.Directories.Information
  function Read_Symbolic_Link (Directory_Entry : Directory_Entry_Type)
     return String;
 
-| File system information.
-
-::
-
- type File_System is limited private;
- function Where (Name : String) return File_System;
- function Format_Name (FS : File_System) return String;
-
 Ada.Environment_Variables
 -------------------------
 
-:file: `a-envvar.ads <https://github.com/ytomino/drake/blob/master/source/environment/univ-apple-darwin/a-envvar.ads>`_
+:file: `a-envvar.ads <https://github.com/ytomino/drake/blob/master/source/environment/a-envvar.ads>`_
 
 | There is an iterator for AI12-0009-1 (?)
 
@@ -1019,15 +1011,11 @@ Ada.Environment_Variables
 
  type Cursor is private;
  function Has_Element (Position : Cursor) return Boolean;
- function Name (Position : Cursor)
-    return References.String.Slicing.Constant_Reference_Type;
- function Value (Position : Cursor)
-    return References.String.Slicing.Constant_Reference_Type;
+ function Name (Position : Cursor) return String;
+ function Value (Position : Cursor) return String;
  package Iterator_Interfaces is
     new Ada.Iterator_Interfaces (Cursor, Has_Element);
- type Iterator is new Iterator_Interfaces.Forward_Iterator
-    with private;
- function Iterate return Iterator;
+ function Iterate return Iterator_Interfaces.Forward_Iterator'Class;
 
 Ada.Exceptions
 --------------
@@ -1041,8 +1029,13 @@ Ada.Exceptions
  procedure Raise_Exception_From_Here (
     E : Exception_Id;
     File : String := Ada.Debug.File;
+    Line : Integer := Ada.Debug.Line);
+ procedure Raise_Exception_From_Here (
+    E : Exception_Id;
+    File : String := Ada.Debug.File;
     Line : Integer := Ada.Debug.Line;
-    Message : String := "");
+    Message : String)
+    renames Raise_Exception_From_Here_With;
 
 Ada.Locales
 -----------
@@ -3807,7 +3800,7 @@ Ada.Containers.Scoped_Access_Holders
 Ada.Directories.Equal_File_Names
 --------------------------------
 
-:file: `a-defina.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-defina.ads>`_
+:file: `a-defina.ads <https://github.com/ytomino/drake/blob/master/source/directories/a-defina.ads>`_
 
 | This function compare two file names by the method of the file system.
 | For example, it uses NFD and case-insensitive on HFS+.
@@ -3815,7 +3808,7 @@ Ada.Directories.Equal_File_Names
 Ada.Directories.Less_File_Names
 -------------------------------
 
-:file: `a-dlfina.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-dlfina.ads>`_
+:file: `a-dlfina.ads <https://github.com/ytomino/drake/blob/master/source/directories/a-dlfina.ads>`_
 
 | This function is "<" version of Ada.Directories.Equal_File_Names.
 
@@ -3825,6 +3818,13 @@ Ada.Directories.Temporary
 :file: `a-dirtem.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-dirtem.ads>`_
 
 | There are subprograms to create temporary file or directory.
+
+Ada.Directories.Volumes
+-----------------------
+
+:file: `a-dirvol.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-dirvol.ads>`_
+
+| File system information.
 
 Ada.Enumeration
 ---------------
