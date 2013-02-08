@@ -1000,6 +1000,14 @@ Ada.Directories.Information
  function Read_Symbolic_Link (Directory_Entry : Directory_Entry_Type)
     return String;
 
+| Unique file identifier.
+
+::
+
+ type File_Id is mod 2 ** 64; -- 64bit inode
+ function Identity (Name : String) return File_Id;
+ function Identity (Directory_Entry : Directory_Entry_Type) return File_Id;
+
 Ada.Environment_Variables
 -------------------------
 
