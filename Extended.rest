@@ -233,9 +233,13 @@ Ada.Containers
 
 :file: `a-contai.ads <https://github.com/ytomino/drake/blob/master/source/a-contai.ads>`_
 
+| It's convenience to make a hash function.
+
 ::
 
  function Rotate_Left (Left : Hash_Type; Right : Natural) return Hash_Type;
+
+| Count_Type is essentially same as Natural.
 
 ::
 
@@ -875,6 +879,17 @@ Ada.Directories
     Target_Name : String;
     Overwrite : Boolean := True);
 
+| It's specified that Containing_Directory raises Use_Error when Name is a simple name.
+| If the additional parameter Raise_On_Error = False, Containing_Directory returns null string when Name is a simple name.
+
+::
+
+ function Containing_Directory (
+    Name : String;
+    Raise_On_Error : Boolean := True) -- additional
+    return String
+    renames Hierarchical_File_Names.Containing_Directory;
+
 | There are procedure version.
 
 ::
@@ -882,19 +897,23 @@ Ada.Directories
  procedure Simple_Name (
     Name : String;
     First : out Positive;
-    Last : out Natural);
+    Last : out Natural)
+    renames Hierarchical_File_Names.Simple_Name;
  procedure Containing_Directory (
     Name : String;
     First : out Positive;
-    Last : out Natural);
+    Last : out Natural)
+    renames Hierarchical_File_Names.Containing_Directory;
  procedure Extension (
     Name : String;
     First : out Positive;
-    Last : out Natural);
+    Last : out Natural)
+    renames Hierarchical_File_Names.Extension;
  procedure Base_Name (
     Name : String;
     First : out Positive;
-    Last : out Natural);
+    Last : out Natural)
+    renames Hierarchical_File_Names.Base_Name;
 
 | File_Size is essentially same as Stream_Element_Count.
 
@@ -908,6 +927,8 @@ Ada.Directories
 ::
 
  procedure Set_Modification_Time (Name : String; Time : Calendar.Time);
+
+| Search_Type has its iterator. See below.
 
 ::
 
@@ -925,6 +946,8 @@ Ada.Directories
     Directory : String;
     Pattern : String := "*"; -- additional default
     Filter : Filter_Type := (others => True));
+
+| This function version Start_Search enables to write "for E of Start_Search (...) loop".
 
 ::
 
@@ -966,6 +989,16 @@ Ada.Directories.Hierarchical_File_Names
 
 :file: `a-dhfina.ads <https://github.com/ytomino/drake/blob/master/source/directories/a-dhfina.ads>`_
 
+| See Ada.Directories.Containing_Directory.
+
+::
+
+ function Containing_Directory (
+    Name : String;
+    Raise_On_Error : Boolean := True) -- additional
+    return String
+    renames Directories.Containing_Directory;
+
 | There are procedure version.
 
 ::
@@ -973,11 +1006,13 @@ Ada.Directories.Hierarchical_File_Names
  procedure Initial_Directory (
     Name : String;
     First : out Positive;
-    Last : out Natural);
+    Last : out Natural)
+    renames Ada.Hierarchical_File_Names.Initial_Directory;
  procedure Relative_Name (
     Name : String;
     First : out Positive;
-    Last : out Natural);
+    Last : out Natural)
+    renames Ada.Hierarchical_File_Names.Relative_Name;
 
 | This function returns the relative name from the base directory.
 | For example: Relative_Name ("A", "B") = "../A", Relative_Name (Name, Initial_Directory (Name)) = Relative_Name (Name)
@@ -985,7 +1020,8 @@ Ada.Directories.Hierarchical_File_Names
 ::
 
  function Relative_Name (Name : String; From : String)
-    return String;
+    return String
+    renames Ada.Hierarchical_File_Names.Relative_Name;
 
 Ada.Directories.Information
 ---------------------------
@@ -1037,13 +1073,14 @@ Ada.Exceptions
  procedure Raise_Exception_From_Here (
     E : Exception_Id;
     File : String := Ada.Debug.File;
-    Line : Integer := Ada.Debug.Line);
+    Line : Integer := Ada.Debug.Line)
+    renames Implementation.Raise_Exception_From_Here;
  procedure Raise_Exception_From_Here (
     E : Exception_Id;
     File : String := Ada.Debug.File;
     Line : Integer := Ada.Debug.Line;
     Message : String)
-    renames Raise_Exception_From_Here_With;
+    renames Implementation.Raise_Exception_From_Here_With;
 
 Ada.Locales
 -----------
@@ -1800,6 +1837,8 @@ Ada.Strings.UTF_Encoding
 
 :file: `a-stuten.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stuten.ads>`_
 
+| UTF-32 support is added.
+
 ::
 
  type Encoding_Scheme is (UTF_8, UTF_16BE, UTF_16LE,
@@ -1936,6 +1975,13 @@ Ada.Strings.UTF_Encoding.Wide_Wide_Strings
 ------------------------------------------
 
 :file: `a-suezst.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suezst.ads>`_
+
+::
+
+ function Encode (
+    Item : Wide_Wide_String;
+    Output_BOM : Boolean := False)
+    return UTF_32_Wide_Wide_String;
 
 ::
 
@@ -3636,6 +3682,7 @@ Interfaces.C.Pointers
 
 ::
 
+ --  function "-" (Left : Pointer; Right : Pointer) return ptrdiff_t;
  function "-" (Left : Pointer; Right : not null access constant Element)
     return ptrdiff_t;
 
@@ -3862,6 +3909,13 @@ Ada.Formatting
 
 | There are generic formatting functions more powerful than Ada.Text_IO.*_IO.
 | This package also provides the root type of Type_Set.
+
+Ada.Hierarchical_File_Names
+---------------------------
+
+:file: `a-hifina.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-hifina.ads>`_
+
+| This package is "Pure" version of Ada.Directories.Hierarchical_File_Names.
 
 Ada.IO_Modes
 ------------
