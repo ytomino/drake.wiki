@@ -1,6 +1,8 @@
 Note of FreeBSD
 ===============
 
+This page is my memo about FreeBSD.
+
 sigaltstack in FreeBSD7
 ***********************
 
