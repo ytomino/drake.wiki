@@ -1,6 +1,8 @@
 Note of Windows
 ===============
 
+This page is my memo about Windows.
+
 wmain
 *****
 
