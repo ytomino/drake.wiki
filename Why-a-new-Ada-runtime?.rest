@@ -1,0 +1,134 @@
+======================
+Why a new Ada runtime?
+======================
+
+セールストーク。
+
+More compact executable file
+****************************
+
+ヘッダーファイル変換により100% Adaを達成。
+これは単なる満足ではなくて(もちろん満足の度合いのほうが大きいが)、Cランタイムを呼ぶためのレイヤーをCで書く必要がないということを意味します。
+徹底した軽量化と合わせて、GNATランタイムと比べて実行ファイルサイズが30%〜減少。
+
+Compare binary sizes with gcc-4.7.2 and Snow Leopard ::
+
+ % cat hello.adb 
+ with Ada.Text_IO;
+ procedure Hello is
+ begin
+    Ada.Text_IO.Put_Line ("Hello.");
+ end Hello;
+ 
+ % gnatmake -O3 -gnatn hello.adb -largs -dead_strip # compile with GNAT runtime
+ % ls -l hello                                     
+ -rwxr-xr-x  1 yt  staff  154848  2 14 08:21 hello
+ % strip hello # delete symbol info
+ % ls -l hello
+ -rwxr-xr-x  1 yt  staff  75224  2 14 08:17 hello
+ 
+ % gnatmake --RTS=./DRAKE_RTS -O3 -gnatn hello.adb -largs -dead_strip # compile with drake runtime
+ % ls -l hello                                                      
+ -rwxr-xr-x  1 yt  staff  102440  2 14 08:22 hello
+ % strip hello # delete symbol info
+ % ls -l hello                                                      
+ -rwxr-xr-x  1 yt  staff  50280  2 14 08:18 hello
+
+More suitable for operating systems
+***********************************
+
+GNATランタイムはOS無し環境も含めて幅広く対応しているため、逆に個々のOS対応は甘い、というかFloristみたいな補助ライブラリ無しで実用できるレベルにはないです。
+Drakeでは対応OSを絞り、各環境に用意されたAPIをフルに活用する……できたらいいな。
+
+Expanding secondary stack (Darwin/FreeBSD/Linux)
+++++++++++++++++++++++++++++++++++++++++++++++++
+
+セカンダリスタックはmmapで確保しているためネイティブスタック同様に「伸びる」ことができます。
+(Windowsでは未実装)
+
+HFS+ normalization (Darwin)
++++++++++++++++++++++++++++
+
+HFS+専用の正規化テーブル(iconvで言うutf8-mac)を持っており、HFS+上のファイル名を正しく扱えます。
+
+Startup from wmain (Windows)
+++++++++++++++++++++++++++++
+
+逆にこれはWindowsでの機能。
+wmainからのスタートアップに対応、 ``wchar_t **argv`` を受け取り、Ada.Command_Lineから参照できます。
+
+Ada.Directories.Information and Hierarchical_File_Names
++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+これらはGNATランタイムでは未実装です。実装しました。
+Windowsでは ``'\'`` と ``'/'`` の両方をセパレータ扱いします。
+
+64bit file index
+++++++++++++++++
+
+ファイルポインタは全環境で64ビットです。
+
+More "regular"(?) encoding handling
+***********************************
+
+GNATランタイムではエンコーディングの扱いがでたらめです。
+Ada.Stringは規格通りにLatin-1、かと思えばLatin-9なんかも混じってますし、wcemはJIS系のコードから独自のエスケープ形式まで何をどうしたいのかちょっとわからん混乱具合です。
+ファイル名も、一部関数はFormパラメータでUTF-8ファイル名を指定できますが、全てというわけではなく、関数によっては素通しかつLatin-1でチェックが入るため、例えばディレクトリにあるファイル一覧をAda.Directories.Searchで列挙しただけで、非Latin-1なファイル名があるとエラーになります。酷いと思います。
+この挙動も酷いのですが、統一されてないのが一番酷いです。
+
+DrakeではString=UTF-8、Wide_String=UTF-16、Wide_Wide_String=UTF-32として統一し、それ以外のエンコーディングとのやりとりは、ライブラリ内で都度変換します。
+例えばWindowsではW系のAPIを使い出力はDBCSで行いますが、こういうのも内部で変換してますので、アプリケーションからはString=UTF-8だけ意識してれば済むようになってます。
+
+UTF-8 String
+************
+
+前述のようにDrakeではStringをUTF-8として扱います。これはStringをLatin-1としているAdaの標準規格におもいっきり違反してます。
+しかし、標準規格ではファイル名をStringで表現するので、順守すると非Latin-1なファイル名を扱う手段がないことになり、GNATランタイムの混乱にもつながってますので、これぐらいバッサリやったほうが実用的なんじゃないかなあ、と勝手に思ってます。
+勿論規格違反であり、勝手な言い分です。
+
+UTF-8 Ada.Strings
++++++++++++++++++
+
+Ada.Strings以下も、StringをUTF-8として処理しますので、この辺はACATSのテストを通りませんです。
+
+あとUCSのテーブルを抱えてて、normalizationとかcase foldingとか色々実装してます。
+
+Reference-counted containers
+****************************
+
+Ada.Containers以下のコンテナはだいたい全て参照カウンタで変数間で共有できます。
+のであんまりコピーを気にしなくていいです。
+
+More optimization for gcc
+*************************
+
+GNATはgcc以外のバックエンドにも対応しているため、逆にgccへの最適化は甘い。
+Drakeではgccのビルトイン関数をフル活用し、例外処理もgccのzcxに最適化している。(一応Windows用にsjljにも対応済み)
+
+More pure functions
++++++++++++++++++++
+
+GNATの拡張pragmaである ``pragma Pure_Function;`` をGNATランタイム以上にあちこち付けているため、最適化後の関数呼び出しの数が減ります。
+
+More fast-math
+++++++++++++++
+
+浮動小数点数の関数はgccのビルトイン関数を呼ぶように作ってますので、 ``-O3 -ffast-math -gnatn`` でコンパイルすれば、Ada.Numerics.Elementary_Functions.Sin等の呼び出しは機械語レベルでインライン展開されます。
+
+MT19937 and SFMT
+****************
+
+乱数アルゴリズムのMT19937とSFMTを、Adaに移植してAda.Numerics以下に持ってます。
+SFMTのほうはSSE版も用意してます。
+
+non-GPL license
+***************
+
+といってもgccのunwind部分とGNATランタイムからそのまま持ってきている部分はGPLv3 with runtime library exceptionにせざるを得ません……。あとDarwinのソースから持ってきた部分はApple Public Source Licenseですね。
+これらのファイルは先頭にその旨コメントを入れてます。
+というわけで、私がライセンスを決定できるのはそれ以外の部分になるのですが、とりあえずGPLにするつもりはないです。
+
+Enjoy isolated runtime!
+***********************
+
+作ってての感想なのですが、ランタイムだけ何度でも気軽に再ビルドできるってのは弄ってて楽しいです。
