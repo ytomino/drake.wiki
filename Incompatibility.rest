@@ -135,7 +135,7 @@ It causes dead-lock like below: ::
     Open (File_2, Mode => In_File, Name => "a"); -- dead lock !!
  end M;
 
-It's able to use shared-lock instead of exclusive-lock. ::
+It's able to switch not to use the file locking. ::
 
  Create (..., Form => "shared=yes");
 
@@ -306,12 +306,20 @@ nothing                           "lm=cr"       CR
 
 * Locking mode
 
-======================= ================================== ========================
-Form in GNAT            Form in drake                      Locking mode
-======================= ================================== ========================
-"shared=yes" or default "shared=yes" or default of In_File Shared-locking mode
-"shared=no"             "shared=no" or default of Out_File Exclusive-locking mode
-======================= ================================== ========================
+======================= ===================================== ======================================
+Form in GNAT            Form in drake                         Locking mode
+======================= ===================================== ======================================
+default                 nothing                               Use_Error when reopening same file
+"shared=yes"            nothing                               sharing FILE * for same file
+"shared=no"             nothing                               creating another FILE * for same file
+nothing                 "shared=read" or default of In_File   trying to acquire O_SHLOCK
+nothing                 "shared=write" or default of Out_File trying to acquire O_EXLOCK
+nothing                 "shared=yes"                          no locking
+nothing                 "shared=no"                           selecting default by Mode parameter
+======================= ===================================== ======================================
+
+The file locking of GNAT runtime is closed in GNAT runtime. It's no effect on other processes.
+While, it of drake tries to acquire the lock of operating-system level.
 
 * Encoding of file name
 
@@ -376,7 +384,7 @@ Other many GNAT libraries are not supported.
 Attention for writing a string literal
 --------------------------------------
 
-Do not use ``prama Wide_Character_Encoding`` and/or -gnatw8.
-Save your source code as UTF-8, and compile it while keeping the binary form.
+Do not use ``prama Wide_Character_Encoding`` and/or -gnatW8.
+Save your source code as UTF-8, and compile it while keeping the binary form by default -gnatWb.
 
 Inevitably, we can't use unicode identifier since the compiler don't think source code as UTF-8.
