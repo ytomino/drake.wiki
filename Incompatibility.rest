@@ -330,27 +330,44 @@ Form in GNAT                Form in drake      Which encoding is Name parameter 
 "encoding=utf8"             default and always UTF-8
 =========================== ================== ============================================
 
+Filenames is always UTF-8 in drake.
+
 * Encoding of file contents
 
-====================== ============= ========== =======================
-Form in GNAT           Form in drake In program In file
-====================== ============= ========== =======================
-"wcem=n" or default    default       Binary     Binary
-"wcem=h"               nothing       16#ABCD#   16#1c# 'A' 'B' 'C' 'D'
-"wcem=u"               nothing       16#ABCD#   16#AB# 16#CD#
-"wcem=s"               nothing       JIS code   Shift JIS
-"wcem=e"               nothing       JIS code   EUC-JP
-"wcem=8"               nothing       UCS-2      UTF-8
-"wcem=b"               nothing       16#ABCD#   '[' 'A' 'B' 'C' 'D' ']'
-====================== ============= ========== =======================
+====================== ============ =======================
+Form in GNAT           Wide_Text_IO In external file
+====================== ============ =======================
+"wcem=n" or default    Binary       Binary
+"wcem=h"               16#ABCD#     16#1c# 'A' 'B' 'C' 'D'
+"wcem=u"               16#ABCD#     16#AB# 16#CD#
+"wcem=s"               JIS code     Shift JIS
+"wcem=e"               JIS code     EUC-JP
+"wcem=8"               UCS-2        UTF-8
+"wcem=b"               16#ABCD#     '[' 'A' 'B' 'C' 'D' ']'
+====================== ============ =======================
 
-I have a plan to make a parameter to switch to the system locale (``LANG`` variable or ``GetACP``), in the future.
+The "wcem" (Wide Character Encoding Method) of GNAT is very confused.
 
-=================== ========== =================
-Form in drake       In program In file
-=================== ========== =================
-"encode=system" ??? UCS-4      The system locale
-=================== ========== =================
+Against, it assumes Text_IO get/put UTF-8, Wide_Text_IO get/put UTF-16, Wide_Wide_Text_IO get/put UTF-32 in drake.
+
+In Windows, generally, text files are encoded as DBCS related with user's locale settings.
+Text_IO converts DBCS to UTF-8 on reading, and converts UTF-8 to DBCS on writing.
+
+========================== ======= ============ ================= ================
+Form in drake (Windows)    Text_IO Wide_Text_IO Wide_Wide_Text_IO In external file
+========================== ======= ============ ================= ================
+default                    UTF-8   UTF-16       UTF-32            Active Code Page
+"encode=utf-8" or "wcem=8" UTF-8   UTF-16       UTF-32            UTF-8
+========================== ======= ============ ================= ================
+
+In other platforms (Darwin, FreeBSD, Linux), UTF-8 is already popular.
+All text files are assumed that are encoded as UTF-8. Any conversion is unimplemented in these platforms.
+
+=========================== ======= ============ ================= ================
+Form in drake (non-Windows) Text_IO Wide_Text_IO Wide_Wide_Text_IO In external file
+=========================== ======= ============ ================= ================
+default                     UTF-8   UTF-16       UTF-32            UTF-8
+=========================== ======= ============ ================= ================
 
 Interface to FILE *
 -------------------
