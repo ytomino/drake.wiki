@@ -1,9 +1,9 @@
 Incompatibility features
 ========================
 
-There is the list of ACATS violations, see drake-expected.txt_.
+There is the list of ACATS violations, see status in drake-expected.txt_.
 
-.. _drake-expected.txt: https://github.com/ytomino/drake/blob/master/demo/acats/drake-expected.txt
+.. _drake-expected.txt: https://github.com/ytomino/drake/blob/master/examples/acats/drake-expected.txt
 
 .. contents::
 
