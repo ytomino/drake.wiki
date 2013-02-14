@@ -2,7 +2,7 @@
 Why a new Ada runtime?
 ======================
 
-セールストーク。
+.. contents::
 
 More compact executable file
 ****************************
@@ -144,9 +144,7 @@ Arne Andersson tree
 non-GPL license (not yet decided)
 *********************************
 
-といってもgccのunwind部分とGNATランタイムからそのまま持ってきている部分はGPLv3 with runtime library exceptionにせざるを得ません……。あとDarwinのソースから持ってきた部分はApple Public Source Licenseですね。
-これらのファイルは先頭にその旨コメントを入れてます。
-というわけで、私がライセンスを決定できるのはそれ以外の部分になるのですが、とりあえずGPLにするつもりはないです。
+See [[note of license|Note-of-License]].
 
 Enjoy isolated runtime!
 ***********************
