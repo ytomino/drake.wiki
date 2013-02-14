@@ -1,0 +1,25 @@
+Note of License
+===============
+
+Translated headers by automatic have same license of original header files.
+
+- Darwin headers are *Apple Public Source License Version 2.0*.
+- FreeBSD headers are *BSD License*.
+- Linux headers are *GPLv2*.
+- Windows headers are parts of mingw-w64, those are *Public Domain*.
+
+And, drake has some additional translated headers by hand.
+
+- `c-unwind_pe.ads/adb <https://github.com/ytomino/drake/blob/master/source/zcx/c-unwind_pe.ads>`_ is translated from `unwind-pe.h <http://gcc.gnu.org/svn/gcc/trunk/libgcc/unwind-pe.h>`_ that's a part of libgcc.
+
+  - This file is licensed under *GPLv3 with GCC Runtime Library Exception*.
+
+- `c-hfs_casetables.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/c-hfs_casetables.ads>`_ is translated from `hfs_CaseTables.h <http://www.opensource.apple.com/source/boot/boot-132/i386/libsaio/hfs_CaseTables.h>`_.
+- `c-vfs_utfconvdata.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/c-vfs_utfconvdata.ads>`_ is translated from `vfs_utfconvdata.h <http://www.opensource.apple.com/source/xnu/xnu-1504.15.3/bsd/vfs/vfs_utfconvdata.h>`_.
+
+  - These two files are licensed under *Apple Public Source License Version 2.0*.
+
+All other files are my writing.
+I have not yet decided to use which license.
+
+(I like BSD License, otherwise, zlib license or NYSL.)
