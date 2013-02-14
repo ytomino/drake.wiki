@@ -34,8 +34,8 @@ Compare binary sizes with gcc-4.7.2 and Snow Leopard ::
  % ls -l hello                                                      
  -rwxr-xr-x  1 yt  staff  50280  2 14 08:18 hello
 
-More suitable for operating systems
-***********************************
+More suitable for operating systems and real world applications
+***************************************************************
 
 GNATランタイムはOS無し環境も含めて幅広く対応しているため、逆に個々のOS対応は甘い、というかFloristみたいな補助ライブラリ無しで実用できるレベルにはないです。
 Drakeでは対応OSを絞り、各環境に用意されたAPIをフルに活用する……できたらいいな。
@@ -77,10 +77,10 @@ Ada.Stringは規格通りにLatin-1、かと思えばLatin-9なんかも混じ�
 この挙動も酷いのですが、統一されてないのが一番酷いです。
 
 DrakeではString=UTF-8、Wide_String=UTF-16、Wide_Wide_String=UTF-32として統一し、それ以外のエンコーディングとのやりとりは、ライブラリ内で都度変換します。
-例えばWindowsではW系のAPIを使い出力はDBCSで行いますが、こういうのも内部で変換してますので、アプリケーションからはString=UTF-8だけ意識してれば済むようになってます。
+アプリケーションからはString=UTF-8だけ意識してれば済むようになってます。
 
 UTF-8 String
-************
+++++++++++++
 
 前述のようにDrakeではStringをUTF-8として扱います。これはStringをLatin-1としているAdaの標準規格におもいっきり違反してます。
 しかし、標準規格ではファイル名をStringで表現するので、順守すると非Latin-1なファイル名を扱う手段がないことになり、GNATランタイムの混乱にもつながってますので、これぐらいバッサリやったほうが実用的なんじゃないかなあ、と勝手に思ってます。
@@ -93,11 +93,10 @@ Ada.Strings以下も、StringをUTF-8として処理しますので、この辺�
 
 あとUCSのテーブルを抱えてて、normalizationとかcase foldingとか色々実装してます。
 
-Reference-counted containers
-****************************
+Correct file names and contents handling (Windows)
+++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Ada.Containers以下のコンテナはだいたい全て参照カウンタで変数間で共有できます。
-のであんまりコピーを気にしなくていいです。
+ファイル名はW系APIでUTF-16としてアクセスします。中身はAda.Text_IOがDBCSとの変換を行います。
 
 More optimization for gcc
 *************************
@@ -113,16 +112,37 @@ GNATの拡張pragmaである ``pragma Pure_Function;`` をGNATランタイム以
 More fast-math
 ++++++++++++++
 
-浮動小数点数の関数はgccのビルトイン関数を呼ぶように作ってますので、 ``-O3 -ffast-math -gnatn`` でコンパイルすれば、Ada.Numerics.Elementary_Functions.Sin等の呼び出しは機械語レベルでインライン展開されます。
+浮動小数点数の関数はgccのビルトイン関数を呼ぶように作ってますので、 ``-O3 -ffast-math -gnatn`` でコンパイルすれば、Ada.Numerics.Elementary_Functions.Sin等の呼び出しは機械語レベルでインライン展開され、引数が定数であれば畳み込まれます。
 
 MT19937 and SFMT
-****************
+++++++++++++++++
 
 乱数アルゴリズムのMT19937とSFMTを、Adaに移植してAda.Numerics以下に持ってます。
 SFMTのほうはSSE版も用意してます。
 
-non-GPL license
-***************
+(GNATランタイムはMT19937です)
+
+Reimplemented containers
+************************
+
+Reference-counted containers
+++++++++++++++++++++++++++++
+
+Ada.Containers以下のコンテナはだいたい全て参照カウンタで変数間で共有できます。
+のであんまりコピーを気にしなくていいです。
+
+In-place merge sort
++++++++++++++++++++
+
+配列のソートはin-place merge sortです。(GNATランタイムはヒープソート)
+
+Arne Andersson tree
++++++++++++++++++++
+
+二分木はAA木です。(GNATランタイムは赤黒木)
+
+non-GPL license (not yet decided)
+*********************************
 
 といってもgccのunwind部分とGNATランタイムからそのまま持ってきている部分はGPLv3 with runtime library exceptionにせざるを得ません……。あとDarwinのソースから持ってきた部分はApple Public Source Licenseですね。
 これらのファイルは先頭にその旨コメントを入れてます。
