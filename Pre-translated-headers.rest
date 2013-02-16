@@ -4,6 +4,8 @@ Pre-translated headers
 Downloads pre-translated headers
 ********************************
 
+- **experimental** `for MacOSX 10.7 (x86, 64bit)
+  <./import-x86_64-apple-darwin11.tar.bz2>`_
 - `for MacOSX 10.6 (x86, 64bit)
   <./import-x86_64-apple-darwin10.tar.bz2>`_
 - `for MacOSX 10.5 (x86, 32bit)
