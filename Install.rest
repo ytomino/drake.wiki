@@ -10,8 +10,8 @@ Install
    Or install [[headmaster|https://github.com/ytomino/headmaster]] to translate headers at build time.
    But it's harder.
    
-   Currently, headmaster does not support headers of Lion/Mountain Lion.
-   If your OS is Lion or Mountain Lion, please use pre-translated headers for Snow Leopard.
+   Currently, headmaster does not support headers of Mountain Lion.
+   If your OS is Mountain Lion, please use pre-translated headers for Snow Leopard or Lion.
 
    Drake may work at 64bit FreeBSD/Linux, or another BSD, if lucky.
    I have not tried these environment.
