@@ -3766,6 +3766,13 @@ Ada.Characters.ASCII.Handling
 
 | There are functions handling only lower-half characters in 16#00# .. 16#7F#.
 
+Ada.Characters.East_Asian_Width
+-------------------------------
+
+:file: `a-ceaswi.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-ceaswi.ads>`_
+
+| Unicode property "east asian width".
+
 Ada.Characters.Normalization
 ----------------------------
 
@@ -4040,10 +4047,10 @@ Ada.Streams.Stream_IO.Sockets
 
 | There are subprograms to create socket.
 
-Ada.Streams.Stream_IO.Standards
--------------------------------
+Ada.Streams.Stream_IO.Standard_Files
+------------------------------------
 
-:file: `a-ssiost.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-ssiost.ads>`_
+:file: `a-ssisfi.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-ssisfi.ads>`_
 
 | There are Stream_IO version file objects of Standard_Input, Standard_Output and Standard_Error.
 
@@ -4193,6 +4200,12 @@ Ada.UCD.Combining_Class
 
 :file: `a-uccocl.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-uccocl.ads>`_
 :reference: `DerivedCombiningClass.txt`
+
+Ada.UCD.East_Asian_Width
+------------------------
+
+:file: `a-ueaswi.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-ueaswi.ads>`_
+:reference: `DerivedEastAsianWidth.txt`
 
 Ada.UCD.General_Category
 ------------------------
