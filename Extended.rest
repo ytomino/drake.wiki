@@ -1074,13 +1074,24 @@ Ada.Exceptions
     E : Exception_Id;
     File : String := Ada.Debug.File;
     Line : Integer := Ada.Debug.Line)
-    renames Implementation.Raise_Exception_From_Here;
+    renames Implementation_Raise_Exception_From_Here;
  procedure Raise_Exception_From_Here (
     E : Exception_Id;
     File : String := Ada.Debug.File;
     Line : Integer := Ada.Debug.Line;
     Message : String)
-    renames Implementation.Raise_Exception_From_Here_With;
+    renames Implementation_Raise_Exception_From_Here_With;
+
+Ada.Interrupts
+--------------
+
+:file: `a-interr.ads <https://github.com/ytomino/drake/blob/master/source/tasking/a-interr.ads>`_
+
+| Raise a interrupt from/to itself.
+
+::
+
+ procedure Raise_Interrupt (Interrupt : Interrupt_Id);
 
 Ada.Locales
 -----------
