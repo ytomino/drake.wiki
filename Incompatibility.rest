@@ -353,12 +353,12 @@ Against, it assumes Text_IO get/put UTF-8, Wide_Text_IO get/put UTF-16, Wide_Wid
 In Windows, generally, text files are encoded as DBCS related with user's locale settings.
 Text_IO converts DBCS to UTF-8 on reading, and converts UTF-8 to DBCS on writing.
 
-========================== ======= ============ ================= ================
-Form in drake (Windows)    Text_IO Wide_Text_IO Wide_Wide_Text_IO In external file
-========================== ======= ============ ================= ================
-default                    UTF-8   UTF-16       UTF-32            Active Code Page
-"encode=utf-8" or "wcem=8" UTF-8   UTF-16       UTF-32            UTF-8
-========================== ======= ============ ================= ================
+============================ ======= ============ ================= ================
+Form in drake (Windows)      Text_IO Wide_Text_IO Wide_Wide_Text_IO In external file
+============================ ======= ============ ================= ================
+default                      UTF-8   UTF-16       UTF-32            Active Code Page
+"external=utf-8" or "wcem=8" UTF-8   UTF-16       UTF-32            UTF-8
+============================ ======= ============ ================= ================
 
 In other platforms (Darwin, FreeBSD, Linux), UTF-8 is already popular.
 All text files are assumed that are encoded as UTF-8. Any conversion is unimplemented in these platforms.
@@ -403,6 +403,16 @@ So, there is no way to access to ``FILE *``.
 If you want to use ``Text_IO.File_Type`` as a stream, please use ``Ada.Text_IO.Text_Streams`` package.
 If you want to do low-level operation, please see ``Inside`` packages.
 (Attention please. The packages named ``Inside`` are for implementation. I may change these more easily.)
+
+Environment Variables
+---------------------
+
+GNAT runtime defines/refers some environment variables.
+For example, ``GNAT$EXTENDED_FILE_SPECIFICATIONS``, ``GNAT_FILE_NAME_CASE_SENSITIVE``, ``GNAT_CODE_PAGE``, ``EH_DEBUG``, ``GNAT_MEMORY_LIMIT``, ``GNAT_STACK_LIMIT``, etc...
+
+(These are disagreeable because they make parent process to be able to control our programs unexpectedly.)
+
+These environment variables are no effect for drake.
 
 Other packages
 --------------
