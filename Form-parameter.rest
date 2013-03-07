@@ -25,7 +25,7 @@ Form (when In_File)                       Locking mode
 "shared=yes"                              no locking / enable others to read/write
 ========================================= =================================================================
 
-When ``Out_File`` or ``Append_File``,
+When ``Out_File`` or ``Append_File`` (or ``Inout_File`` of ``Ada.Direct_IO``),
 
 ========================================= =================================================================
 Form (when Out_File or Append_File)       Locking mode
@@ -34,6 +34,22 @@ Form (when Out_File or Append_File)       Locking mode
 "shared=write", "shared=no" or default    trying to acquire O_EXLOCK / disable others for reading/writing
 "shared=yes"                              no locking / enable others to read/write
 ========================================= =================================================================
+
+Ada.Direct_IO
+*************
+
+shared (locking mode)
++++++++++++++++++++++
+
+Same as ``Ada.Streams.Stream_IO``.
+
+Ada.Sequential_IO
+*****************
+
+shared (locking mode)
++++++++++++++++++++++
+
+Same as ``Ada.Streams.Stream_IO``.
 
 Ada.Text_IO
 ***********
@@ -66,8 +82,8 @@ Form (in Windows)  What does New_Line put
 "lm=cr"            CR
 ================== =================================
 
-encode (encoding of file contents)
-++++++++++++++++++++++++++++++++++
+external (encoding of file contents)
+++++++++++++++++++++++++++++++++++++
 
 In POSIX, it assumes file contents are encoded as UTF-8.
 
@@ -79,12 +95,12 @@ default                     UTF-8   UTF-16       UTF-32            UTF-8
 
 In Windows,
 
-========================== ======= ============ ================= ================
-Form (in Windows)          Text_IO Wide_Text_IO Wide_Wide_Text_IO In external file
-========================== ======= ============ ================= ================
-"encode=dbcs" or default   UTF-8   UTF-16       UTF-32            Active Code Page
-"encode=utf-8" or "wcem=8" UTF-8   UTF-16       UTF-32            UTF-8
-========================== ======= ============ ================= ================
+============================ ======= ============ ================= ================
+Form (in Windows)            Text_IO Wide_Text_IO Wide_Wide_Text_IO In external file
+============================ ======= ============ ================= ================
+"external=dbcs" or default   UTF-8   UTF-16       UTF-32            Active Code Page
+"external=utf-8" or "wcem=8" UTF-8   UTF-16       UTF-32            UTF-8
+============================ ======= ============ ================= ================
 
 SUB (handling 1A)
 +++++++++++++++++
@@ -97,3 +113,8 @@ Form                  Handling 1A
 "sub=none" or default 1A as normal character
 "sub=eof"             1A as end of file
 ===================== =======================
+
+Ada.Directories
+***************
+
+``Form`` parameter has no effect.
