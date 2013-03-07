@@ -330,7 +330,7 @@ Form in GNAT                Form in drake      Which encoding is Name parameter 
 "encoding=utf8"             default and always UTF-8
 =========================== ================== ============================================
 
-Filenames is always UTF-8 in drake.
+Filenames are always UTF-8 in drake.
 
 * Encoding of file contents
 
@@ -369,16 +369,14 @@ Form in drake (non-Windows) Text_IO Wide_Text_IO Wide_Wide_Text_IO In external f
 default                     UTF-8   UTF-16       UTF-32            UTF-8
 =========================== ======= ============ ================= ================
 
-Filenames is always UTF-8 in drake.
-
 * Handling 1A
 
-============ ================== ======================
+============ ================== =======================
 Form in GNAT Form in drake      Handling 1A
-============ ================== ======================
-nothing      default            1A as normal character
+============ ================== =======================
+default      default            1A as normal character
 nothing      "sub=eof"          1A as end of file
-============ ================== ======================
+============ ================== =======================
 
 Sometimes, 1A (``ASCII.SUB``) means *end of file* in text files.
 
