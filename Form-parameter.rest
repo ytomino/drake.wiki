@@ -1,0 +1,99 @@
+Form parameter
+==============
+
+.. contents::
+
+Format of Form parameter
+************************
+
+The format is ``"keyword1=value1,keyword2=value2,..."``.
+All characters are lower case.
+
+Ada.Streams.Stream_IO
+*********************
+
+shared (locking mode)
++++++++++++++++++++++
+
+When ``In_File``,
+
+========================================= =================================================================
+Form (when In_File)                       Locking mode
+========================================= =================================================================
+"shared=read", "shared=no" or default     trying to acquire O_SHLOCK / disable others for writing
+"shared=write"                            trying to acquire O_EXLOCK / disable others for reading/writing
+"shared=yes"                              no locking / enable others to read/write
+========================================= =================================================================
+
+When ``Out_File`` or ``Append_File``,
+
+========================================= =================================================================
+Form (when Out_File or Append_File)       Locking mode
+========================================= =================================================================
+"shared=read"                             trying to acquire O_SHLOCK / disable others for writing
+"shared=write", "shared=no" or default    trying to acquire O_EXLOCK / disable others for reading/writing
+"shared=yes"                              no locking / enable others to read/write
+========================================= =================================================================
+
+Ada.Text_IO
+***********
+
+shared (locking mode)
++++++++++++++++++++++
+
+Same as ``Ada.Streams.Stream_IO``.
+
+lm (new-line mark)
+++++++++++++++++++
+
+In POSIX,
+
+================== =================================
+Form (in POSIX)    What does New_Line put
+================== =================================
+"lm=lf" or default LF
+"lm=m"             CR & LF
+"lm=cr"            CR
+================== =================================
+
+In Windows,
+
+================== =================================
+Form (in Windows)  What does New_Line put
+================== =================================
+"lm=lf"            LF
+"lm=m" or default  CR & LF
+"lm=cr"            CR
+================== =================================
+
+encode (encoding of file contents)
+++++++++++++++++++++++++++++++++++
+
+In POSIX, it assumes file contents are encoded as UTF-8.
+
+=========================== ======= ============ ================= ================
+Form (in POSIX)             Text_IO Wide_Text_IO Wide_Wide_Text_IO In external file
+=========================== ======= ============ ================= ================
+default                     UTF-8   UTF-16       UTF-32            UTF-8
+=========================== ======= ============ ================= ================
+
+In Windows,
+
+========================== ======= ============ ================= ================
+Form (in Windows)          Text_IO Wide_Text_IO Wide_Wide_Text_IO In external file
+========================== ======= ============ ================= ================
+"encode=dbcs" or default   UTF-8   UTF-16       UTF-32            Active Code Page
+"encode=utf-8" or "wcem=8" UTF-8   UTF-16       UTF-32            UTF-8
+========================== ======= ============ ================= ================
+
+SUB (handling 1A)
++++++++++++++++++
+
+Sometimes, 1A (``ASCII.SUB``) means *end of file* in text files.
+
+===================== =======================
+Form                  Handling 1A
+===================== =======================
+"sub=none" or default 1A as normal character
+"sub=eof"             1A as end of file
+===================== =======================
