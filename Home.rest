@@ -7,6 +7,9 @@ Welcome to the drake wiki!
 * [[Install]]
 * [[Incompatibility features|Incompatibility]]
 * [[Extended features|Extended]]
+
+  - [[Form parameter]]
+
 * [[Why a new Ada runtime?]]
 * Implementation Note
   
