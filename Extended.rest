@@ -4193,6 +4193,13 @@ Ada.Text_IO.Iterators
 
 | Iterators for Ada.Text_IO.File_Type.
 
+Ada.Text_IO.Terminal
+--------------------
+
+:file: `a-teiote.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-teiote.ads>`_
+
+| Additional terminal handling subprograms.
+
 Ada.UCD
 -------
 
