@@ -1,6 +1,6 @@
-When ``Ada.Tags.Unregister_Tag`` is declared as ``is null``, ``finalize__spec`` may be generated and empty.
+When ``Ada.Tags.Unregister_Tag`` is declared as ``is null``, ``finalize__spec`` may be generated and be empty.
 
-This dirty patch removes ``finalize__spec`` in this case.
+This dirty patch removes the empty ``finalize__spec`` in this case.
 
 To be honest, I want a stronger version of ``Is_Empty_List`` to probe the statement list will be expanded to   empty by inlining.
 
