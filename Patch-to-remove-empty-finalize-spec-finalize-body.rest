@@ -1,0 +1,38 @@
+When ``Ada.Tags.Unregister_Tag`` is declared as ``is null``, ``finalize__spec`` may be generated and empty.
+
+This dirty patch removes ``finalize__spec`` in this case.
+
+To be honest, I want a stronger version of ``Is_Empty_List`` to probe the statement list will be expanded to   empty by inlining.
+
+::
+
+ diff --git a/gcc/ada/exp_ch7.adb b/gcc/ada/exp_ch7.adb
+ index 7289282..b3d56cd 100644
+ --- a/gcc/ada/exp_ch7.adb
+ +++ b/gcc/ada/exp_ch7.adb
+ @@ -2792,6 +2792,12 @@ package body Exp_Ch7 is
+           --  Generate:
+           --    Ada.Tags.Unregister_Tag (<Typ>P);
+  
+ +         if not RTE_Available (RE_Unregister_Tag)
+ +            or else Is_Null_Procedure (RTE (RE_Unregister_Tag))
+ +         then
+ +            return;
+ +         end if;
+ +
+           Append_To (Tagged_Type_Stmts,
+             Make_Procedure_Call_Statement (Loc,
+               Name                   =>
+ @@ -2945,6 +2951,12 @@ package body Exp_Ch7 is
+           end if;
+        end if;
+  
+ +      if Has_Tagged_Types
+ +         and then Is_Empty_List (Tagged_Type_Stmts)
+ +      then
+ +         Has_Tagged_Types := False;
+ +      end if;
+ +
+        --  Step 3: Finalizer creation
+  
+        if Acts_As_Clean or Has_Ctrl_Objs or Has_Tagged_Types then
