@@ -3,9 +3,6 @@ These empty routines are harmless, but make a executable file fat.
 
 This patch removes these.
 
-There is same problem about empty finalize_spec/finalize_body, but I have not made a patch yet.
-Build_Finalizer in exp_07.adb is the subject.
-
 ::
 
  diff --git gcc/ada/bindgen.adb gcc/ada/bindgen.adb
