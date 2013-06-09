@@ -17,9 +17,9 @@ Install
    I have not tried these environment.
 
    Drake may not work at 64bit Windows at all.
-   Because SEH(Structured Exception Handling) of 64bit Windows is quite different from 32bit SEH,
-   and 64bit SEH is supported in gcc-4.8 (or later).
-   Currently, drake supports from gcc-4.5 until gcc-4.7.
+   Because SEH(Structured Exception Handling) of 64bit Windows is quite different from 32bit SEH.
+   64bit SEH is supported in gcc-4.8 (or later).
+   I have not tried it.
 
 2. Build drake
 **************
@@ -39,6 +39,28 @@ The makefile has some options.
 
 ``WITHL=1`` tells gcc [[-flto|http://gcc.gnu.org/onlinedocs/gcc-4.7.2/gcc/Optimize-Options.html#index-flto-859]] in an effort to link time optimization.
 
+Build examples
+++++++++++++++
+
+If ``examples/import-(triplet)`` directory exists, it will be used. ::
+
+ $ cd ~/Downloads/drake/examples
+ $ mkdir import-i686-apple-darwin9
+ $ tar xjf -C import-i686-apple-darwin9 ~/Downloads/import-i686-apple-darwin9.tar.bz2 # if your OS is Leopard
+ $ make
+
+Or specify ``IMPORTDIR`` variable. ::
+
+ $ cd ~/Downloads/drake/examples
+ $ make IMPORTDIR=~/Downloads/import-i686-apple-darwin9 # already unarchived
+
+If headmaster is installed, header files will be translated extempore. It's simpler, but spends more time. ::
+
+ $ cd ~/Downloads/drake/examples
+ $ make
+
+All object files of drake runtime and examples will be built in ``examples/build`` directory.
+
 Cross compile
 +++++++++++++
 
@@ -52,3 +74,16 @@ And then, add ``TARGET`` variable to make drake. For example ::
    RTSDIR=$PWD/rts-drake-freebsd # destination path
 
 In this case, ``i686-pc-freebsd7-gcc`` and ``i686-pc-freebsd7-ar`` will be used.
+
+Compile 32bit binary in 64bit OS (and vice versa)
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Use ``-m32`` or ``-m64`` option of gcc.
+
+Build source ::
+
+ $ make GCC="gcc -m32" ...
+
+Build examples ::
+
+ $ make GCC="gcc -m32" GNATMAKE="gnatmake -m32" ... 
