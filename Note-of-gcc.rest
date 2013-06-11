@@ -4,6 +4,8 @@ Note of gcc
 
 This page is my memo about gcc.
 
+.. contents ::
+
 gcc emutls
 **********
 
@@ -208,3 +210,59 @@ So, As finally resolution, make new raising procedure like ::
  end Raise_Exception_From_Here;
 
 Calling this procedure instead of ``raise E;`` makes object code to compact.
+
+Language specific improvements of Ada frontend
+**********************************************
+
+Version-information of Ada frontend is missing in [[the changes page(s) of gcc|http://gcc.gnu.org/gcc-4.8/changes.html]].
+
+What's new in gcc-4.6
++++++++++++++++++++++
+
+- Ada 2012 function expressions (like ``function Zero return Integer is (0);``)
+- Ada 2012 use all type is accepted, but it has no effect.
+- Ada 2012 aspect syntax is accepted, but there are no useful aspects.
+- Ada 2012 generalized loop (like ``for E of Array``), but only with arrays.
+- Ada 2012 *in* (like ``E in X1 | Y1``), if/case expressions and quantified expressions
+- Ada 2012, no null statement is required after labels or pragma.
+- Tagged types have the abstract flag of itself.
+- gcc-4.6 compiles some builtin functions (like sin, cosh, nan or etc) to machine-code. The runtime library is not need.
+- gcc-4.6 checks prototype declarations of builtin functions now. (But this check is excess. Some right declarations are warned.)
+- A exception contains a column of source code.
+- bug fixed:
+  
+  - built-in place functions having no arguments are fixed.
+
+What's new in gcc-4.7
++++++++++++++++++++++
+
+- Ada 2012 use all type is implemented a little, very very limited (only in initializing expressions).
+- Ada 2012 aliased arguments
+- More Ada 2012 aspects 'Default_Iterator, 'Constant_Indexing, 'Variable_Indexing and 'Implicit_Dereference.
+- Ada 2012 user-defined indexing, but 'Variable_Indexing is always used for variable view. (RM requires to use 'Constant_Indexing for right-hand side expressions.)
+- Ada 2012 subpool
+- Controlled objects do not have linked pointers now. (It's a big change for runtime! gcc-4.7 has many bugs related to this change.)
+- Protected objects use read-write lock instead of mutex, if available.
+- Any exceptions raised from other languages are mapped to ``System.Exceptions.Foreign_Exception``.
+- MKS system ???
+- bug fixed:
+  
+  - The bug of pragma Inline_Always in gcc-4.6 is fixed.
+
+What's new in gcc-4.8
++++++++++++++++++++++
+
+- -Og
+- More Ada 2012 aspects 'Overlaps_Storage, 'Import, 'Convention and etc.
+- [[pragma Loop_Optimize|http://gcc.gnu.org/onlinedocs/gnat_rm/Pragma-Loop_005fOptimize.html]] lets us to use auto-vectorize with Ada frontend.
+- pragma No_Inline
+- pragma Overflow_Checks
+- pragma Warnings controls some warnings reported by gcc backend.
+- System.Address does not require alignment, now.
+- pragma Lock_Free swithces protected objects from mutex (or read-write lock) to compare-and-swap. New unit System.Atomic_Primitives is used for this purpose.
+- Tasks do not have the names of theirs entries, now.
+- bug fixed:
+  
+  - User-defined indexing with two and more arguments functions.
+  - The crash is fixed when overloading of ``String``, ``Wide_String`` and ``Wide_Wide_String``.
+  - Discriminants are improved.
