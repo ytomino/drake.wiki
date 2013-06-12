@@ -22,7 +22,7 @@ Welcome to the drake wiki!
     + [[Patch to remove empty finalize_spec finalize_body]]
     + [[Patch to match anonymous access discriminants of formal types]]
 
-  - [[Note of drake|Note-of-drake]]
+  - [[Drake Notes|drake-notes]]
   - [[Note of license|Note-of-License]]
 
 * Using drake with other Ada libraries
