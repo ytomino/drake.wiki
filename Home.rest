@@ -29,6 +29,4 @@ Welcome to the drake wiki!
 
   - [[With Aunit]]
 
-* Acknowledgement
-  
-  Thanks [[@AdaDoom3|https://github.com/AdaDoom3]] for editing this wiki!
+* [[Acknowledgement]]
