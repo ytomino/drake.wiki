@@ -3,3 +3,5 @@ Acknowledgement
 ===============
 
 Thanks [[@AdaDoom3|https://github.com/AdaDoom3]] for editing this wiki!
+
+Thanks for making such a great project ;)
