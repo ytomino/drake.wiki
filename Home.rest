@@ -28,3 +28,7 @@ Welcome to the drake wiki!
 * Using drake with other Ada libraries
 
   - [[With Aunit]]
+
+* Acknowledgement
+  
+  Thanks [[@AdaDoom3|https://github.com/AdaDoom3]] for editing this wiki!
