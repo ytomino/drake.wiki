@@ -11,7 +11,7 @@ Welcome to the drake wiki!
   - [[Form parameter]]
 
 * [[Why a new Ada runtime?]]
-* Implementation Note
+* Implementation Notes
   
   - [[Note of Darwin|Note-of-Darwin]]
   - [[Note of FreeBSD|Note-of-FreeBSD]]
@@ -22,8 +22,8 @@ Welcome to the drake wiki!
     + [[Patch to remove empty finalize_spec finalize_body]]
     + [[Patch to match anonymous access discriminants of formal types]]
 
-  - [[Drake Notes|drake-notes]]
-  - [[Note of license|Note-of-License]]
+  - [[Drake Notes|Drake-Notes]]
+  - [[License Notes|Note-of-License]]
 
 * Using drake with other Ada libraries
 
