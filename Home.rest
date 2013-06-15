@@ -23,7 +23,7 @@ Welcome to the drake wiki!
     + [[Patch to match anonymous access discriminants of formal types]]
 
   - [[Drake Notes|Drake-Notes]]
-  - [[License Notes|License-Notes]]
+  - [[License|License]]
 
 * Using drake with other Ada libraries
 
