@@ -1,5 +1,5 @@
-License Notes
-=============
+License
+=======
 
 Translated headers by automatic have same license of original header files.
 
