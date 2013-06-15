@@ -150,7 +150,7 @@ Arne Andersson tree
 non-GPL license (not yet decided)
 *********************************
 
-See [[note of license|Note-of-License]].
+See [[License]].
 
 Enjoy isolated runtime!
 ***********************
