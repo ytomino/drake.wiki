@@ -1,10 +1,15 @@
 Install
 =======
 
+.. contents::
+
 1. Download files
 *****************
 
 - Clone this repository.
+   
+   And checkout the branch for the version of your gcc.
+
 - Download [[pre-translated headers|Pre-translated-headers]] for your environment.
    
    Or install [[headmaster|https://github.com/ytomino/headmaster]] to translate headers at build time.
