@@ -2,6 +2,8 @@
 Drake Notes
 ===========
 
+This page is my memo about implementing Drake.
+
 ACATS
 *****
 
@@ -76,8 +78,8 @@ Done
 - Ada.Directories.Search_Type (1_) # should be tagged if its iterator is introduced by Ada2015?
 - Ada.Strings.Unbounded.Unbounded_String (1_) # for writing S.Length
 - Ada.Streams.Stream_IO.File_Type (2_)
-- Ada.Strings.Maps.Character_Set # →2
-- Ada.Strings.Maps.Character_Mapping # →2
+- Ada.Strings.Maps.Character_Set (2_)
+- Ada.Strings.Maps.Character_Mapping (2_)
 - Ada.Text_IO.File_Type (2_)
 
 - Ada.Memory_Mapped_IO.Mapping (2_)
