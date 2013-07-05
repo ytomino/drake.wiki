@@ -13,10 +13,11 @@ Welcome to the drake wiki!
 * [[Why a new Ada runtime?]]
 * Implementation Notes
   
-  - [[Note of Darwin|Note-of-Darwin]]
-  - [[Note of FreeBSD|Note-of-FreeBSD]]
-  - [[Note of Windows|Note-of-Windows]]
-  - [[Note of gcc|Note-of-gcc]]
+  - [[Darwin Notes|Darwin-Notes]]
+  - [[FreeBSD Notes|FreeBSD-Notes]]
+  - [[Linux Notes|Linux-Notes]]
+  - [[Windows Notes|Windows-Notes]]
+  - [[gcc Notes|gcc-Notes]]
 
     + [[Patch to remove empty _elabs _elabb]]
     + [[Patch to remove empty finalize_spec finalize_body]]
