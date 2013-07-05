@@ -1,6 +1,6 @@
-==============
-Note of Darwin
-==============
+============
+Darwin Notes
+============
 
 This page is my memo about Darwin.
 
