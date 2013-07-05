@@ -1,5 +1,6 @@
-Note of FreeBSD
-===============
+=============
+FreeBSD Notes
+=============
 
 This page is my memo about FreeBSD.
 
