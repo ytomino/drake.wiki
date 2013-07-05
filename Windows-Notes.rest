@@ -1,5 +1,6 @@
-Note of Windows
-===============
+=============
+Windows Notes
+=============
 
 This page is my memo about Windows.
 
@@ -96,3 +97,11 @@ At the real operating systems, the rules of case insensitive to compare file nam
 See [[http://blogs.msdn.com/b/michkap/archive/2005/10/17/481600.aspx]]
 
 Also, reference [[Darwin and HFS+|Note-of-Darwin]].
+
+Windows 8.1 Preview and VirtualBox
+**********************************
+
+I failed to install the 64bit version of Windows 8.1 Preview into VirtualBox...
+
+I have installed the 32bit version.
+But I want and could not try Win64 SEH.
