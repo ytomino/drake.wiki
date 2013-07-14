@@ -1,4 +1,3 @@
-
 =================
 Extended features
 =================
@@ -4314,47 +4313,47 @@ System.Initialization
 System.Native_Encoding
 ----------------------
 
-:file: `s-natenc.ads <https://github.com/ytomino/drake/blob/master/source/environment/univ-apple-darwin/s-natenc.ads>`_
+:file: `s-natenc.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-natenc.ads>`_
 
 | Platform-depended text encoding.
 
 System.Native_Encoding.Encoding_Streams
 ---------------------------------------
 
-:file: `s-neenst.ads <https://github.com/ytomino/drake/blob/master/source/environment/univ-apple-darwin/s-neenst.ads>`_
+:file: `s-neenst.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-neenst.ads>`_
 
 | This is a stream wrapper encoding from/to another stream.
 
 System.Native_Encoding.Generic_Strings
 --------------------------------------
 
-:file: `s-negest.ads <https://github.com/ytomino/drake/blob/master/source/environment/univ-apple-darwin/s-negest.ads>`_
+:file: `s-negest.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-negest.ads>`_
 
 | Subprograms encode/decode text between string types and Ada.Streams.Stream_Element_Array.
 
 System.Native_Encoding.Names
 ----------------------------
 
-:file: `s-naenna.ads <https://github.com/ytomino/drake/blob/master/source/environment/univ-apple-darwin/s-naenna.ads>`_
+:file: `s-naenna.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-naenna.ads>`_
 
 | Constants for schemes of platform-depended text encoding.
 
 System.Native_Encoding.Strings
 ------------------------------
 
-:file: `s-naenst.ads <https://github.com/ytomino/drake/blob/master/source/environment/univ-apple-darwin/s-naenst.ads>`_
+:file: `s-naenst.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-naenst.ads>`_
 :instantiation: `Generic_Strings`
 
 System.Native_Encoding.Wide_Strings
 -----------------------------------
 
-:file: `s-newist.ads <https://github.com/ytomino/drake/blob/master/source/environment/univ-apple-darwin/s-newist.ads>`_
+:file: `s-newist.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-newist.ads>`_
 :instantiation: `Generic_Strings`
 
 System.Native_Encoding.Wide_Wide_Strings
 ----------------------------------------
 
-:file: `s-nenzst.ads <https://github.com/ytomino/drake/blob/master/source/environment/univ-apple-darwin/s-nenzst.ads>`_
+:file: `s-nenzst.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-nenzst.ads>`_
 :instantiation: `Generic_Strings`
 
 System.Storage_Pools.Zones
