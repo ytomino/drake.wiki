@@ -94,6 +94,11 @@ Types where the number of its primitives is fewer
 - Ada.Streams.Buffer_Storage_IO.Buffer
 - Ada.Streams.Overlaps_Storage_IO.Overlay
 
+Not yet
++++++++
+
+- System.Native_Encoding.Encoding_Streams.Encoding
+
 Tagged Bounded/Unbounded_String types
 *************************************
 
