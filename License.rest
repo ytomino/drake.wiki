@@ -19,6 +19,10 @@ And, drake has some additional translated headers by hand.
 
   - These two files are licensed under *Apple Public Source License Version 2.0*.
 
+- `c-icucore.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/c-icucore.ads>`_ is translated from `icu4c <http://icu-project.org/apiref/icu4c/>`_.
+  
+  - This file is licensed under *MIT License*.
+
 All other files are my writing.
 I have not yet decided to use which license.
 
