@@ -6,29 +6,6 @@ This page is my memo about gcc.
 
 .. contents ::
 
-gcc emutls
-**********
-
-``pragma Thread_Local_Storage`` is implemented by gcc *emutls*.
-
-::
-
- % nm /usr/local/lib/libgcc_s.1.dylib | grep emutls
- 0000000000010490 T ___emutls_get_address
- 0000000000010670 T ___emutls_register_common
- 0000000000010440 t _emutls_destroy
- 0000000000010410 t _emutls_init
- 0000000000014178 s _emutls_key
- 0000000000014100 d _emutls_mutex
- 0000000000014170 s _emutls_size
-
-*emutls* is implemented after gcc-4.3.
-It seems no problem because drake supports after gcc-4.5.
-However, gcc-4.2 is the last version of GPLv2!
-gcc-4.2 is still installed in some (my main) platforms (MacOSX and FreeBSD).
-So, libgcc_s.so or .dylib of gcc-4.2 is used in these platforms.
-As a result, dyld reports an error that emutls functions are not found.
-
 __builtin_clz
 *************
 
@@ -37,61 +14,6 @@ __builtin_clz
 Of course, ``x xor 31 = 31 - x``, but gcc does not optimize ``31 - __builtin_clz(x)`` to ``bsr(x)``, but generates ``31 - (bsr(x) xor 31)``. It's wordy.
 
 So we should write ``__builtin_clz(x) xor 31`` instead of ``31 - __builtin_clz(x)``.
-
-__builtin_nanl in FreeBSD7
-**************************
-
-gcc-4.5 compiles __builtin_nanl to calling ``_nanl``. But FreeBSD7 does not have ``_nanl``.
-So ld reports an error.
-
-gcc-4.6 compiles __builtin_nanl to machine-code.
-
-printf in 64bit environment
-***************************
-
-The code in below may crashes in 64bit environment. ::
-
- declare
-    procedure printf (s : String);
-    pragma Import (C, printf);
- begin
-    printf ("Hello." & ASCII.NUL);
- end;
-
-But The rewritten code in below is OK. ::
-
- declare
-    Message : String := "Hello." & ASCII.NUL;
-    procedure printf (s : System.Address);
-    pragma Import (C, printf);
- begin
-    System.Machine_Code.Asm ("xorl %%eax, %%eax", Volatile => True);
-    printf (Message'Address);
- end;
-
-Why?
-
-Answer: A *varargs* function of C only in 64-bit environment requires that eax(rax) shows the number of floating-point parameters.
-The *varargs* function takes SSE registers as parameters according to eax.
-But, A *varargs* function could not be declared in Ada.
-So eax shows a junk value. It causes the crash!
-
-Additional note: The implicit conversion from array to pointer is effective in ``Import (C, ...)`` function.
-However, this conversion uses rax register!
-``'Address`` is OK if the compiler is in a good mood.
-
-After all, it's undefined behavior. We can NOT use printf in 64bit environment.
-
-Empty _elabs, _elabb and finalize_spec, finalize_body
-*****************************************************
-
-These are initialization/finalization routines of packages.
-
-But, sometimes gcc meaninglessly generates empty routines.
-These empty routines are too called from adainit/adafinal(finalize_library), make a exeutable file fat, and increase runtime cost.
-
-I want to remove these, and found source locations to fix.
-I should make a patch...
 
 _master
 *******
@@ -127,16 +49,6 @@ But ``for T'Storage_Size use 0;`` (or ``with Storage_Size => 0;``) is helpless t
 
 ``sem_ch3.Expand_N_Full_Type_Declaration`` makes these *before* ``einfo.Set_No_Pool_Assigned`` is called.
 It's too earlier!
-
-Bug of generic with package
-***************************
-
-See `<http://gcc.gnu.org/bugzilla/show_bug.cgi?id=47748>`_.
-
-This bug have effect on Ada.Strings.Generic_Bounded/Generic_Unbounded.
-
-I want to make formals of Generic_Functions as like ``with package Fixed_Functions is new Ada.Strings.Generic_Fixed (Character_Type, String_Type, others => <>)``, but it causes internal error.
-So I had to write each functions as formals.
 
 raising some kinds of exceptions without messages
 *************************************************
@@ -247,6 +159,7 @@ What's new in gcc-4.7
 - MKS system ???
 - bug fixed:
   
+  - `<http://gcc.gnu.org/bugzilla/show_bug.cgi?id=47748>`_ is fixed.
   - The bug of pragma Inline_Always in gcc-4.6 is fixed.
 
 What's new in gcc-4.8
@@ -266,3 +179,145 @@ What's new in gcc-4.8
   - User-defined indexing with two and more arguments functions.
   - The crash is fixed when overloading of ``String``, ``Wide_String`` and ``Wide_Wide_String``.
   - Discriminants are improved.
+
+Unresolved problems
+*******************
+
+I want help to report them! (My English is poor as you see)
+
+Name-lookup bugs
+++++++++++++++++
+
+GNAT has many bugs of name-lookup related to generics or renames.
+
+An instance of them is here: http://gcc.gnu.org/bugzilla/show_bug.cgi?id=48039
+
+Prototype checking for intrinsic functions is too strong from gcc-4.6
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+AdaCore introduced prototype checking for intrinsic functions like below from gcc-4.6.
+But it's too strong, warns against right declarations. ::
+  
+  function isinff (x : Standard.Float) return Integer;
+  pragma Import (Intrinsic, isinff, "__builtin_isinff"); -- ok
+  
+  function isinf (x : Long_Float) return Integer;
+  pragma Import (Intrinsic, isinf, "__builtin_isinf"); -- it's right, but warned!
+
+  function isinfl (x : Long_Long_Float) return Integer;
+  pragma Import (Intrinsic, isinfl, "__builtin_isinfl"); -- ok
+
+Because ``double``-version builtin functions are declared as not ``DOUBLE`` but ``VAR`` in [[builtins.def|http://gcc.gnu.org/svn/gcc/trunk/gcc/builtins.def]].
+But the checker of Ada frontend does not take ``VAR`` correctly.
+
+Build-in-place bug from gcc-4.7
++++++++++++++++++++++++++++++++
+
+AdaCore introduced new finalization-master mechanism and many bugs related to it from gcc-4.7.
+
+An instance of them is here: https://gist.github.com/ytomino/4239744
+
+Class-wide precondition bug (misunderstanding)
+++++++++++++++++++++++++++++++++++++++++++++++
+
+See [[https://groups.google.com/d/msg/comp.lang.ada/3wVf_dRpdX0/xKfxZDya7YUJ]].
+
+Preventive measures: We have not to use ``Pre'Class`` aspect.
+
+Ancestor part could not be aggregate
+++++++++++++++++++++++++++++++++++++
+
+The parser could not parse ``(Parent_Type'(...) with ...)``.
+
+It means that a calling of a build-in-place function could not be an ancestor part.
+
+Preventive measures: Make an additional initialization-procedure.
+
+Formal types having discriminants could not match any types
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+We can not use Ada2012-style user-defined references with generics!
+
+I found the source location to fix.
+See [[Patch to match anonymous access discriminants of formal types]].
+
+Empty _elabs, _elabb and finalize_spec, finalize_body
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+These are initialization/finalization routines of packages.
+
+But, sometimes gcc meaninglessly generates empty routines.
+These empty routines are too called from adainit/adafinal(finalize_library), make a exeutable file fat, and increase runtime cost.
+
+I want to remove these, and found the source locations to fix.
+See [[Patch to remove empty _elabs _elabb]], [[Patch to remove empty finalize_spec finalize_body]].
+
+ABI compatibility issues
+************************
+
+gcc emutls
+++++++++++
+
+``pragma Thread_Local_Storage`` is implemented by gcc *emutls*.
+
+::
+
+ % nm /usr/local/lib/libgcc_s.1.dylib | grep emutls
+ 0000000000010490 T ___emutls_get_address
+ 0000000000010670 T ___emutls_register_common
+ 0000000000010440 t _emutls_destroy
+ 0000000000010410 t _emutls_init
+ 0000000000014178 s _emutls_key
+ 0000000000014100 d _emutls_mutex
+ 0000000000014170 s _emutls_size
+
+*emutls* is implemented after gcc-4.3.
+It seems no problem because drake supports after gcc-4.5.
+However, gcc-4.2 is the last version of GPLv2!
+gcc-4.2 is still installed in some (my main) platforms (MacOSX and FreeBSD).
+So, libgcc_s.so or .dylib of gcc-4.2 is used in these platforms.
+As a result, dyld reports an error that emutls functions are not found.
+
+__builtin_nanl in FreeBSD7
+++++++++++++++++++++++++++
+
+gcc-4.5 compiles __builtin_nanl to calling ``_nanl``. But FreeBSD7 does not have ``_nanl``.
+So ld reports an error.
+
+gcc-4.6 compiles __builtin_nanl to machine-code.
+
+printf in 64bit environment
++++++++++++++++++++++++++++
+
+The code in below may crashes in 64bit environment. ::
+
+ declare
+    procedure printf (s : String);
+    pragma Import (C, printf);
+ begin
+    printf ("Hello." & ASCII.NUL);
+ end;
+
+But The rewritten code in below is OK. ::
+
+ declare
+    Message : String := "Hello." & ASCII.NUL;
+    procedure printf (s : System.Address);
+    pragma Import (C, printf);
+ begin
+    System.Machine_Code.Asm ("xorl %%eax, %%eax", Volatile => True);
+    printf (Message'Address);
+ end;
+
+Why?
+
+Answer: A *varargs* function of C only in 64-bit environment requires that eax(rax) shows the number of floating-point parameters.
+The *varargs* function takes SSE registers as parameters according to eax.
+But, A *varargs* function could not be declared in Ada.
+So eax shows a junk value. It causes the crash!
+
+Additional note: The implicit conversion from array to pointer is effective in ``Import (C, ...)`` function.
+However, this conversion uses rax register!
+``'Address`` is OK if the compiler is in a good mood.
+
+After all, it's undefined behavior. We can NOT use printf in 64bit environment.
