@@ -19,6 +19,81 @@ Reduce global declarations of access to class-wide types
 Global access to class-wide types make finalization-masters separately.
 They also make implicit initialization/finalization subprograms.
 
+Tagged types having non-tagged faces
+************************************
+
+Non-tagged private types declared as tagged in the private section, like below,
+increase the size of executable file. ::
+ 
+ package P is
+    type T is private; -- non-tagged
+    procedure F (X : T);
+ private
+    type T is tagged record ... -- tagged, or derived from any tagged type including Controlled
+ end P;
+
+``P.T'Tag`` contains a reference of ``P.F``,
+so ``P.F`` will be always linked into the executable.
+``-ffunction-sections`` would be helpless!
+
+__ 1_
+
+Avoidance 1 ::
+ 
+ package P is
+    type T is tagged private; -- make as tagged
+    procedure F (X : T'Class); -- use class-wide
+ private
+    type T is tagged record ...
+ end P;
+
+Unfortunately, class-wide procedures are not primitive, so ``P.Tag`` does not contain a reference of it.
+
+__ 2_
+
+Avoidance 2 - Move the declaration as tagged to another package::
+ 
+ package P is
+    type T is private;
+    procedure F (X : T);
+ private
+    package C is
+       type T is private;
+    private
+       type T is tagged record ...
+    end C;
+    type T is new C.T; -- derived as non-tagged type
+ end P;
+
+``P.F`` would still be a primitive, but not a primitive tagged type, and ``P.F`` would not be dispatched dynamically. ``P.T'Tag`` would get frozen as ``P.C.T'Tag``.
+
+Done
+++++
+
+- Ada.Directories.Search_Type (1_) # should be tagged if its iterator is introduced by Ada2015?
+- Ada.Strings.Unbounded.Unbounded_String (1_) # for writing S.Length
+- Ada.Streams.Stream_IO.File_Type (2_)
+- Ada.Strings.Maps.Character_Set (2_)
+- Ada.Strings.Maps.Character_Mapping (2_)
+- Ada.Text_IO.File_Type (2_)
+
+- Ada.Memory_Mapped_IO.Mapping (2_)
+- Ada.Streams.Stream_IO.Sockets.End_Point (2_)
+
+Types where the number of its primitives is fewer
++++++++++++++++++++++++++++++++++++++++++++++++++
+
+- Ada.Synchronous_Barriers.Synchronous_Barrier
+- Ada.Synchronous_Task_Control.Suspension_Object
+
+- Ada.Streams.Buffer_Storage_IO.Buffer
+- Ada.Streams.Overlaps_Storage_IO.Overlay
+
+Not yet
++++++++
+
+- System.Native_Encoding.Encoding_Streams.Encoding
+
 Raising some kinds of exceptions without messages
 *************************************************
 
