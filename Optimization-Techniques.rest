@@ -7,6 +7,16 @@ Optimization Techniques
 Declarations
 ************
 
+pragma Discard_Names
+^^^^^^^^^^^^^^^^^^^^
+
+Apply ``pragma Discard_Names`` for all private enumeration types.
+
+pragma Suppress_Initialization
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Apply ``pragma Suppress_Initialization`` for all private record or array types having non-tagged and/or non-controlled elements and that any initialization is not required.
+
 Reduce global declarations of access to class-wide types
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
