@@ -95,6 +95,15 @@ Avoidance 2 - Move the declaration as tagged to another package::
 
 - System.Native_Encoding.Encoding_Streams.Encoding
 
+Add explicit constraints for aliased array constants
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+gcc compiles ``A : aliased constant String := "ABC";`` to binary data ``"ABC"`` with constraint numbers 1 and 3 into an object file.
+Because the constraint is required if a value of unconstrained ``access constant String`` type points this constant.
+
+Add explicit constraints like ``A : aliased constant String (1 .. 3) := "ABC";``, then, the constraint numbers are removed from the object file.
+(And, unconstrained access types would not be able to point this constant.)
+
 Statements/Expressions
 **********************
 
