@@ -6,123 +6,6 @@ This page is my memo about gcc.
 
 .. contents ::
 
-__builtin_clz
-*************
-
-| ``__builtin_clz(x) = bsr(x) xor 31`` (in 32bit)
-
-Of course, ``x xor 31 = 31 - x``, but gcc does not optimize ``31 - __builtin_clz(x)`` to ``bsr(x)``, but generates ``31 - (bsr(x) xor 31)``. It's wordy.
-
-So we should write ``__builtin_clz(x) xor 31`` instead of ``31 - __builtin_clz(x)``.
-
-_master
-*******
-
-An access type to class-wide of tagged limited type introduces ``_master`` variable and dynamic-elab. ::
- 
-    system__storage_pools___master : constant integer :=
-      system__soft_links__current_master.all;
-    system__storage_pools__root_storage_pool_ptrM : integer renames
-      system__storage_pools___master;
-    type system__storage_pools__root_storage_pool_ptr is access all
-      system__storage_pools__root_storage_pool'class
-      with storage_size => 0;
-
-::
- 
- 	.globl _system__storage_pools___elabs
- _system__storage_pools___elabs:
- 	pushq	%rbp
- 	movq	%rsp, %rbp
- 	movq	_system__soft_links__current_master@GOTPCREL(%rip), %rax
- 	movq	(%rax), %rax
- 	call	*%rax
- 	movl	%eax, _system__storage_pools___master(%rip)
- 	popq	%rbp
- 	ret
-
-These are necessity for tasks contained by a derived type of the origin tagged limited type.
-However, use of task component is a rare cases. These variable and elab usually lead nowhere.
-So I want to remove these.
-
-But ``for T'Storage_Size use 0;`` (or ``with Storage_Size => 0;``) is helpless to remove these.
-
-``sem_ch3.Expand_N_Full_Type_Declaration`` makes these *before* ``einfo.Set_No_Pool_Assigned`` is called.
-It's too earlier!
-
-raising some kinds of exceptions without messages
-*************************************************
-
-| ``raise Constraint_Error;`` to ``__gnat_rcheck_04 (File, Line)``
-| ``raise Program_Error;`` to ``__gnat_rcheck_21 (File, Line)``
-| ``raise Storage_Error;`` to ``__gnat_rcheck_32 (File, Line)``
-| ``raise E;`` (E is another exception) to ``Ada.Exceptions.Raise_Exception (E'Identity, File & ":" & Line);``
-
-and, gcc merges plural (un-aliased) string literals to one string literal.
-So, raising above three exceptions may be compact, but raising another exception may be fat.
-(above three use shared "filename", others use "filename:10", "filename:15", "filename:20" ...)
-
-``pragma Suppress_Exception_Locations;`` makes to ``Ada.Exceptions.Raise_Exception (E'Identity, "");``.
-The source location will be lost.
-I want compact object code with keeping source location.
-
-As resolution, call the procedure in the body of ``Ada.Exception`` has ::
-
- procedure Raise_With_Location_And_Msg
-   (E : Exception_Id;
-    F : System.Address;
-    L : Integer;
-    C : Integer := 0;
-    M : System.Address := System.Null_Address);
-
-For example ::
-
- Raise_With_Location_And_Msg (
-   E'Identity,
-   (GNAT.Source_Info.File (1) & ASCII.NUL)'Address,
-   GNAT.Source_Info.Line,
-   0,
-   (Message & ASCII.NUL)'Address);
-
-Resolution? Please look the output of ``gcc -s``.
-
-``(GNAT.Source_Info.File (1) & ASCII.NUL)'Address`` may be compiled to ::
-
- 	.const
- LC1:
- 	.ascii "a-tags.adb\0"
-
-And literals for ``__gnat__rcheck_XX`` may be translated to ::
-
- 	.const
- LC2:
- 	.ascii "a-tags.adb"
- 	.space 1
-
-These two literals are different literals for gcc backend!
-
-By the way, the package contains calling ``__gnat__rcheck_XX`` and string constant of just ``GNAT.Source_Info.File`` ::
-
- package SAMPLE is
-    FILENAME : constant String := GNAT.Source_Info.File;
-    function X return Boolean is (raise Constraint_Error);
- end SAMPLE;
-
-In this case, two string literals may be merged. (``.space 1`` works fine.)
-
-So, As finally resolution, make new raising procedure like ::
-
- procedure Raise_Exception_From_Here (
-    E : Exception_Id;
-    File : String; := GNAT.Source_Info.File;
-    Line : Integer := GNAT.Source_Info.Line;
-    Message : String := "") is
- begin
-    Raise_Exception (E, File & ":" & Trim (Integer'Image (Line)) & ": " & Message);
- end Raise_Exception_From_Here;
-
-Calling this procedure instead of ``raise E;`` makes object code to compact.
-
 Language specific improvements of Ada frontend
 **********************************************
 
@@ -321,3 +204,41 @@ However, this conversion uses rax register!
 ``'Address`` is OK if the compiler is in a good mood.
 
 After all, it's undefined behavior. We can NOT use printf in 64bit environment.
+
+Now analyzing
+*************
+
+_master
++++++++
+
+An access type to class-wide of tagged limited type introduces ``_master`` variable and dynamic-elab. ::
+ 
+    system__storage_pools___master : constant integer :=
+      system__soft_links__current_master.all;
+    system__storage_pools__root_storage_pool_ptrM : integer renames
+      system__storage_pools___master;
+    type system__storage_pools__root_storage_pool_ptr is access all
+      system__storage_pools__root_storage_pool'class
+      with storage_size => 0;
+
+::
+ 
+ 	.globl _system__storage_pools___elabs
+ _system__storage_pools___elabs:
+ 	pushq	%rbp
+ 	movq	%rsp, %rbp
+ 	movq	_system__soft_links__current_master@GOTPCREL(%rip), %rax
+ 	movq	(%rax), %rax
+ 	call	*%rax
+ 	movl	%eax, _system__storage_pools___master(%rip)
+ 	popq	%rbp
+ 	ret
+
+These are necessity for tasks contained by a derived type of the origin tagged limited type.
+However, use of task component is a rare cases. These variable and elab usually lead nowhere.
+So I want to remove these.
+
+But ``for T'Storage_Size use 0;`` (or ``with Storage_Size => 0;``) is helpless to remove these.
+
+``sem_ch3.Expand_N_Full_Type_Declaration`` makes these *before* ``einfo.Set_No_Pool_Assigned`` is called.
+It's too earlier!
