@@ -1226,7 +1226,7 @@ Ada.Strings.Bounded
 
  --    Null_Bounded_String : constant Bounded_String;
  function Null_Bounded_String return Bounded_String
-    renames Instance.Null_Bounded_String;
+    renames Bounded.Null_Bounded_String;
 
 ::
 
@@ -2222,7 +2222,7 @@ Ada.Strings.Wide_Bounded
 
  --    Null_Wide_Bounded_String : constant Bounded_Wide_String;
  function Null_Bounded_Wide_String return Bounded_Wide_String
-    renames Instance.Null_Bounded_String;
+    renames Bounded.Null_Bounded_String;
 
 ::
 
@@ -2920,7 +2920,7 @@ Ada.Strings.Wide_Wide_Bounded
 
  --    Null_Wide_Wide_Bounded_String : constant Bounded_Wide_Wide_String;
  function Null_Bounded_Wide_Wide_String return Bounded_Wide_Wide_String
-    renames Instance.Null_Bounded_String;
+    renames Bounded.Null_Bounded_String;
 
 ::
 
@@ -4086,6 +4086,60 @@ Ada.Streams.Stream_IO.Standard_Files
 :file: `a-ssisfi.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-ssisfi.ads>`_
 
 | There are Stream_IO version file objects of Standard_Input, Standard_Output and Standard_Error.
+
+Ada.Strings.Bounded_Strings
+---------------------------
+
+:file: `a-stbost.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stbost.ads>`_
+:instantiation: `Generic_Bounded`
+
+Ada.Strings.Bounded_Strings.Functions
+-------------------------------------
+
+:file: `a-sbstfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbstfu.ads>`_
+:instantiation: `Generic_Functions`
+
+Ada.Strings.Bounded_Strings.Functions.Maps
+------------------------------------------
+
+:file: `a-sbsfma.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbsfma.ads>`_
+:instantiation: `Generic_Maps`
+
+Ada.Strings.Bounded_Wide_Strings
+--------------------------------
+
+:file: `a-sbwist.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbwist.ads>`_
+:instantiation: `Generic_Bounded`
+
+Ada.Strings.Bounded_Wide_Strings.Functions
+------------------------------------------
+
+:file: `a-sbwsfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbwsfu.ads>`_
+:instantiation: `Generic_Functions`
+
+Ada.Strings.Bounded_Wide_Strings.Functions.Maps
+-----------------------------------------------
+
+:file: `a-sbwsfm.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbwsfm.ads>`_
+:instantiation: `Generic_Maps`
+
+Ada.Strings.Bounded_Wide_Wide_Strings
+-------------------------------------
+
+:file: `a-sbozst.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbozst.ads>`_
+:instantiation: `Generic_Bounded`
+
+Ada.Strings.Bounded_Wide_Wide_Strings.Functions
+-----------------------------------------------
+
+:file: `a-sbzsfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbzsfu.ads>`_
+:instantiation: `Generic_Functions`
+
+Ada.Strings.Bounded_Wide_Wide_Strings.Functions.Maps
+----------------------------------------------------
+
+:file: `a-sbzsfm.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbzsfm.ads>`_
+:instantiation: `Generic_Maps`
 
 Ada.Strings.Functions
 ---------------------
