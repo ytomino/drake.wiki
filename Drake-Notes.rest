@@ -204,3 +204,32 @@ If the top space is empty (``SS_Release`` leaves one empty space) and the previo
  |prev|used|size|...used...|...used now...| (the previous space will revert to be top)
   ↓
  null
+
+Plans
+*****
+
+Ada.Command_Line.Parser
+-----------------------
+
+Superset of getopt and GNAT.Command_Line
+
+Iterator-based?
+
+Ada.Modules?
+------------
+
+Main_Module_File_Name? Executable_Path? (like install_name_tool)
+
+wrapper of LoadLibrary/UnloadLibrary/GetProcAddress
+
+Use external UCD library
+------------------------
+
+Use libucd?
+
+Ready an option to choice which the owned table (current) or an external library.
+
+x86_64-w64-mingw32 support
+--------------------------
+
+Implement 64-bit Windows SEH.
