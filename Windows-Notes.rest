@@ -96,7 +96,7 @@ At the real operating systems, the rules of case insensitive to compare file nam
 
 See [[http://blogs.msdn.com/b/michkap/archive/2005/10/17/481600.aspx]]
 
-Also, reference [[Darwin and HFS+|Note-of-Darwin]].
+Also, reference [[Darwin and HFS+|Darwin-Notes]].
 
 Windows 8.1 Preview and VirtualBox
 **********************************
