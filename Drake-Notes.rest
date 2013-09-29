@@ -229,6 +229,11 @@ Use libucd?
 
 Ready an option to choice which the owned table (current) or an external library.
 
+Use flock in Linux
+------------------
+
+O_SHLOCK and O_EXLOCK are missing in Linux.
+
 x86_64-w64-mingw32 support
 --------------------------
 
