@@ -4,10 +4,10 @@ Linux Notes
 
 This page is my memo about Linux.
 
-O_SHLOCK and O_EXLOCK are missing
-*********************************
+Truncate a file after it acquired lock
+**************************************
 
-TODO: Use ``flock``.
+``Stream_IO.Create`` uses ``flock`` because ``O_SHLOCK`` and ``O_EXLOCK`` are missing in Linux.
 
 If ...
 
@@ -23,4 +23,3 @@ Size of the file > 0 after this sequence (calling ``Create`` with locking option
 
 Is this illegal?
 Should we call ``ftruncate`` after ``flock``?
-
