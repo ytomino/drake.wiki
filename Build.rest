@@ -44,28 +44,6 @@ The makefile has some options.
 
 ``WITHL=1`` tells gcc [[-flto|http://gcc.gnu.org/onlinedocs/gcc-4.7.2/gcc/Optimize-Options.html#index-flto-859]] in an effort to link time optimization.
 
-Build examples
-++++++++++++++
-
-If ``examples/import-(triplet)`` directory exists, it will be used. ::
-
- $ cd ~/Downloads/drake/examples
- $ mkdir import-i686-apple-darwin9
- $ tar xjf -C import-i686-apple-darwin9 ~/Downloads/import-i686-apple-darwin9.tar.bz2 # if your OS is Leopard
- $ make
-
-Or specify ``IMPORTDIR`` variable. ::
-
- $ cd ~/Downloads/drake/examples
- $ make IMPORTDIR=~/Downloads/import-i686-apple-darwin9 # already unarchived
-
-If headmaster is installed, header files will be translated extempore. It's simpler, but spends more time. ::
-
- $ cd ~/Downloads/drake/examples
- $ make
-
-All object files of drake runtime and examples will be built in ``examples/build`` directory.
-
 Cross compile
 +++++++++++++
 
@@ -78,7 +56,13 @@ And then, add ``TARGET`` variable to make drake. For example ::
    IMPORTDIR=~/Downloads/import-i686-pc-freebsd7 \ # translated headers path
    RTSDIR=$PWD/rts-drake-freebsd # destination path
 
-In this case, ``i686-pc-freebsd7-gcc`` and ``i686-pc-freebsd7-ar`` will be used.
+If headmaster is installed, header files would be translated extempore. It's simpler, but spends more time. ::
+
+ $ make -C ~/Downloads/drake/source \ # drake source path
+   TARGET=i686-pc-freebsd7 \ # target triplet
+   RTSDIR=$PWD/rts-drake-freebsd # destination path
+
+In this case, ``i686-pc-freebsd7-gcc`` and ``i686-pc-freebsd7-ar`` would be used.
 
 Compile 32bit binary in 64bit OS (and vice versa)
 +++++++++++++++++++++++++++++++++++++++++++++++++
@@ -91,4 +75,26 @@ Build source ::
 
 Build examples ::
 
- $ make GCC="gcc -m32" GNATMAKE="gnatmake -m32" ... 
+ $ make GCC="gcc -m32" GNATMAKE="gnatmake -m32" ...
+
+3. Build examples
+*****************
+
+If ``examples/import-(triplet)`` directory exists, it would be used. ::
+
+ $ cd ~/Downloads/drake/examples
+ $ mkdir import-i686-apple-darwin9
+ $ tar xjf -C import-i686-apple-darwin9 ~/Downloads/import-i686-apple-darwin9.tar.bz2 # if your OS is Leopard
+ $ make
+
+Or specify ``IMPORTDIR`` variable. ::
+
+ $ cd ~/Downloads/drake/examples
+ $ make IMPORTDIR=~/Downloads/import-i686-apple-darwin9 # already unarchived
+
+If headmaster is installed, header files would be translated extempore. It's simpler, but spends more time. ::
+
+ $ cd ~/Downloads/drake/examples
+ $ make
+
+All object files of drake runtime and examples would be built in ``examples/build`` directory.
