@@ -4,7 +4,7 @@ Welcome to the drake wiki!
 
   - [[Pre-translated headers|Pre-translated-headers]]
 
-* [[Install]]
+* [[Build]]
 * [[Incompatibility features|Incompatibility]]
 * [[Extended features|Extended]]
 
