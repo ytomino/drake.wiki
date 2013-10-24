@@ -12,6 +12,8 @@ All characters are lower case.
 Ada.Streams.Stream_IO
 *********************
 
+.. _shared:
+
 shared (locking mode)
 +++++++++++++++++++++
 
@@ -35,13 +37,30 @@ Form (when Out_File or Append_File)       Locking mode
 "shared=yes"                              no locking / enable others to read/write
 ========================================= =================================================================
 
+.. _race:
+
+race (when the lock could not acquired)
++++++++++++++++++++++++++++++++++++++++
+
+======================= ========================================
+Form                    When a race condition
+======================= ========================================
+"race=raise" or default raising a exception immediately
+"race=wait"             waiting until the lock has been acquired
+======================= ========================================
+
 Ada.Direct_IO
 *************
 
 shared (locking mode)
 +++++++++++++++++++++
 
-Same as ``Ada.Streams.Stream_IO``.
+Same as shared_ of ``Ada.Streams.Stream_IO``.
+
+race (when the lock could not acquired)
++++++++++++++++++++++++++++++++++++++++
+
+Same as race_ of ``Ada.Streams.Stream_IO``.
 
 Ada.Sequential_IO
 *****************
@@ -49,7 +68,12 @@ Ada.Sequential_IO
 shared (locking mode)
 +++++++++++++++++++++
 
-Same as ``Ada.Streams.Stream_IO``.
+Same as shared_ of ``Ada.Streams.Stream_IO``.
+
+race (when the lock could not acquired)
++++++++++++++++++++++++++++++++++++++++
+
+Same as race_ of ``Ada.Streams.Stream_IO``.
 
 Ada.Text_IO
 ***********
@@ -57,7 +81,12 @@ Ada.Text_IO
 shared (locking mode)
 +++++++++++++++++++++
 
-Same as ``Ada.Streams.Stream_IO``.
+Same as shared_ of ``Ada.Streams.Stream_IO``.
+
+race (when the lock could not acquired)
++++++++++++++++++++++++++++++++++++++++
+
+Same as race_ of ``Ada.Streams.Stream_IO``.
 
 lm (new-line mark)
 ++++++++++++++++++
