@@ -78,7 +78,7 @@ Ada.Characters.Conversions
 
  function Is_Wide_Character (Item : Character) return Boolean;
 
-| This function returns False if Item is not in BMP, otherwise True.
+| This function returns False if Item is not in BMP or surrogate pair, otherwise True.
 | These functions Is_XXX_String assume Item contains a legal sequence.
 
 ::
@@ -1226,7 +1226,7 @@ Ada.Strings.Bounded
 
  --    Null_Bounded_String : constant Bounded_String;
  function Null_Bounded_String return Bounded_String
-    renames Bounded.Null_Bounded_String;
+    renames Bounded_Strings.Null_Bounded_String;
 
 ::
 
@@ -2222,7 +2222,7 @@ Ada.Strings.Wide_Bounded
 
  --    Null_Wide_Bounded_String : constant Bounded_Wide_String;
  function Null_Bounded_Wide_String return Bounded_Wide_String
-    renames Bounded.Null_Bounded_String;
+    renames Bounded_Wide_Strings.Null_Bounded_String;
 
 ::
 
@@ -2920,7 +2920,7 @@ Ada.Strings.Wide_Wide_Bounded
 
  --    Null_Wide_Wide_Bounded_String : constant Bounded_Wide_Wide_String;
  function Null_Bounded_Wide_Wide_String return Bounded_Wide_Wide_String
-    renames Bounded.Null_Bounded_String;
+    renames Bounded_Wide_Wide_Strings.Null_Bounded_String;
 
 ::
 
@@ -3701,7 +3701,7 @@ Interfaces.C
  subtype wchar_Character is Wide_Wide_Character;
  subtype wchar_String is Wide_Wide_String;
  package wchar_String_Slicing
-    renames Ada.References.Wide_Wide_String.Slicing;
+    renames Ada.References.Wide_Wide_Strings.Slicing;
  --  wchar_t does not correspond to Wide_Character in all platform
 
 Interfaces.C.Pointers
@@ -4024,22 +4024,22 @@ Ada.References
 
 | There are helpers for returning sliced pointer of array from a function.
 
-Ada.References.String
----------------------
+Ada.References.Strings
+----------------------
 
 :file: `a-refstr.ads <https://github.com/ytomino/drake/blob/master/source/a-refstr.ads>`_
 
 | There are helpers for returning sliced string from a function.
 
-Ada.References.Wide_String
---------------------------
+Ada.References.Wide_Strings
+---------------------------
 
 :file: `a-rewist.ads <https://github.com/ytomino/drake/blob/master/source/a-rewist.ads>`_
 
 | There are helpers for returning sliced wide string from a function.
 
-Ada.References.Wide_Wide_String
--------------------------------
+Ada.References.Wide_Wide_Strings
+--------------------------------
 
 :file: `a-rezstr.ads <https://github.com/ytomino/drake/blob/master/source/a-rezstr.ads>`_
 
