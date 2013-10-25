@@ -208,6 +208,11 @@ If the top space is empty (``SS_Release`` leaves one empty space) and the previo
 Plans
 *****
 
+open with O_EXCL flag
+---------------------
+
+Create (..., Form => "overwrite=false");
+
 Ada.Command_Line.Parser
 -----------------------
 
