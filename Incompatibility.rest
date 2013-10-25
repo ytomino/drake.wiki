@@ -125,17 +125,17 @@ It does not ignore any end-of-line, and you may get a file containing 10 lines.
 Default Out_File sharing mode is exclusive
 ------------------------------------------
 
-It causes dead-lock like below: ::
+It causes ``Tasking_Error`` (or dead-lock) like below: ::
 
  with Text_IO; use Text_IO;
  procedure M is
     File_1, File_2 : File_Type;
  begin
     Create (File_1, Mode => Out_File, Name => "a"); -- acquiring exclusive-lock
-    Open (File_2, Mode => In_File, Name => "a"); -- dead lock !!
+    Open (File_2, Mode => In_File, Name => "a"); -- trying to acquire shared-lock, and raising Tasking_Error !!
  end M;
 
-It's able to switch not to use the file locking. ::
+It's able to switch to use no file locking. ::
 
  Create (..., Form => "shared=yes");
 
