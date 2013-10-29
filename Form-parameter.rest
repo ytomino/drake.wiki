@@ -49,6 +49,18 @@ Form                    When a race condition
 "race=wait"             waiting until the lock has been acquired
 ======================= ========================================
 
+.. _overwrite:
+
+overwrite
++++++++++
+
+=========================== =============================
+Form                        What Create do
+=========================== =============================
+"overwrite=true" or default always crate new empty file
+"overwrite=false"           fails if the file has existed 
+=========================== =============================
+
 Ada.Direct_IO
 *************
 
@@ -61,6 +73,11 @@ race (when the lock could not acquired)
 +++++++++++++++++++++++++++++++++++++++
 
 Same as race_ of ``Ada.Streams.Stream_IO``.
+
+overwrite
++++++++++
+
+Same as overwrite_ of ``Ada.Streams.Stream_IO``.
 
 Ada.Sequential_IO
 *****************
@@ -75,6 +92,11 @@ race (when the lock could not acquired)
 
 Same as race_ of ``Ada.Streams.Stream_IO``.
 
+overwrite
++++++++++
+
+Same as overwrite_ of ``Ada.Streams.Stream_IO``.
+
 Ada.Text_IO
 ***********
 
@@ -87,6 +109,11 @@ race (when the lock could not acquired)
 +++++++++++++++++++++++++++++++++++++++
 
 Same as race_ of ``Ada.Streams.Stream_IO``.
+
+overwrite
++++++++++
+
+Same as overwrite_ of ``Ada.Streams.Stream_IO``.
 
 lm (new-line mark)
 ++++++++++++++++++
