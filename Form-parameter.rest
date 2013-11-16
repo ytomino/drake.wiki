@@ -173,4 +173,14 @@ Form                  Handling 1A
 Ada.Directories
 ***************
 
-``Form`` parameter has no effect.
+``Form`` parameter has no effect for other subprograms except ``Copy_File``.
+
+overwrite
++++++++++
+
+================================ =============================
+Form                             What Copy_File do
+================================ =============================
+"overwrite=true" or default      overwrites the existing file
+"overwrite=false" or "mode=copy" fails if the file has existed 
+================================ =============================
