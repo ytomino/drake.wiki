@@ -380,6 +380,28 @@ nothing      "sub=eof"          1A as end of file
 
 Sometimes, 1A (``ASCII.SUB``) means *end of file* in text files.
 
+* Copying mode for Copy_File
+
+=========================== ================================ ===========================
+Form in GNAT                Form in drake                    Copying mode
+=========================== ================================ ===========================
+"mode=overwrite" or default default                          Overwrite the existing file
+"mode=copy"                 "overwrite=false" or "mode=copy" Fail if the file exists
+"mode=append"               nothing                          Append to the existing file
+=========================== ================================ ===========================
+
+* Preserving mode for Copy_File
+
+=================================== ================= =====================================================
+Form in GNAT                        Form in drake     Preserving mode
+=================================== ================= =====================================================
+"preserve=no_attributes" or default nothing           Copy the contents only
+"preserve=timestamps"               nothing           Copy the contents and its timestamps
+"preserve=all_attributes"           nothing           Copy the contents, its timestamps and its permissions
+=================================== ================= =====================================================
+
+``Copy_File`` in drake calls API of the operating system, if available.
+
 Interface to FILE *
 -------------------
 
