@@ -876,8 +876,12 @@ Ada.Directories
  procedure Copy_File (
     Source_Name : String;
     Target_Name : String;
-    Form : String := "";
-    Overwrite : Boolean := True); -- additional
+    Form : String); -- removed default
+ --  extended
+ procedure Copy_File (
+    Source_Name : String;
+    Target_Name : String;
+    Overwrite : Boolean := True);
 
 | Create a symbolic link.
 
