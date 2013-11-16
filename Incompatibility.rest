@@ -326,7 +326,7 @@ While, it of drake tries to acquire the lock of operating-system level.
 =========================== ================== ============================================
 Form in GNAT                Form in drake      Which encoding is Name parameter interpreted
 =========================== ================== ============================================
-"encoding=8bits" or default nothing            The system locale
+"encoding=8bits" or default nothing            the system locale
 "encoding=utf8"             default and always UTF-8
 =========================== ================== ============================================
 
@@ -369,36 +369,25 @@ Form in drake (non-Windows) Text_IO Wide_Text_IO Wide_Wide_Text_IO In external f
 default                     UTF-8   UTF-16       UTF-32            UTF-8
 =========================== ======= ============ ================= ================
 
-* Handling 1A
-
-============ ================== =======================
-Form in GNAT Form in drake      Handling 1A
-============ ================== =======================
-default      default            1A as normal character
-nothing      "sub=eof"          1A as end of file
-============ ================== =======================
-
-Sometimes, 1A (``ASCII.SUB``) means *end of file* in text files.
-
 * Copying mode for Copy_File
 
-=========================== ================================ ===========================
-Form in GNAT                Form in drake                    Copying mode
-=========================== ================================ ===========================
-"mode=overwrite" or default default                          Overwrite the existing file
-"mode=copy"                 "overwrite=false" or "mode=copy" Fail if the file exists
-"mode=append"               nothing                          Append to the existing file
-=========================== ================================ ===========================
+=========================== ================================ =============================
+Form in GNAT                Form in drake                    What Copy_File do
+=========================== ================================ =============================
+"mode=overwrite" or default default                          overwrites the existing file
+"mode=copy"                 "overwrite=false" or "mode=copy" fails if the file has existed
+"mode=append"               nothing                          appends to the existing file
+=========================== ================================ =============================
 
 * Preserving mode for Copy_File
 
-=================================== ================= =====================================================
-Form in GNAT                        Form in drake     Preserving mode
-=================================== ================= =====================================================
-"preserve=no_attributes" or default nothing           Copy the contents only
-"preserve=timestamps"               nothing           Copy the contents and its timestamps
-"preserve=all_attributes"           nothing           Copy the contents, its timestamps and its permissions
-=================================== ================= =====================================================
+=================================== ================= =======================================================
+Form in GNAT                        Form in drake     What Copy_File do
+=================================== ================= =======================================================
+"preserve=no_attributes" or default nothing           copies the contents only
+"preserve=timestamps"               nothing           copies the contents and its timestamps
+"preserve=all_attributes"           nothing           copies the contents, its timestamps and its permissions
+=================================== ================= =======================================================
 
 ``Copy_File`` in drake calls API of the operating system, if available.
 
