@@ -299,9 +299,9 @@ Form parameter
 Form in GNAT                      Form in drake What does New_Line put
 ================================= ============= =================================
 "text_translation=yes" or default default       LF in POSIX or CR & LF in Windows
-"text_translation=no"             "lm=lf"       LF
-nothing                           "lm=m"        CR & LF
-nothing                           "lm=cr"       CR
+"text_translation=no"             "nl=lf"       LF
+nothing                           "nl=cr"       CR
+nothing                           "nl=m"        CR & LF
 ================================= ============= =================================
 
 * Locking mode
@@ -312,9 +312,9 @@ Form in GNAT            Form in drake                         Locking mode
 default                 nothing                               Use_Error when reopening same file
 "shared=yes"            nothing                               sharing FILE * for same file
 "shared=no"             nothing                               creating another FILE * for same file
+nothing                 "shared=allow" or "shared=yes"        no locking
 nothing                 "shared=read" or default of In_File   trying to acquire O_SHLOCK
-nothing                 "shared=write" or default of Out_File trying to acquire O_EXLOCK
-nothing                 "shared=yes"                          no locking
+nothing                 "shared=deny" or default of Out_File  trying to acquire O_EXLOCK
 nothing                 "shared=no"                           selecting default by Mode parameter
 ======================= ===================================== ======================================
 
@@ -356,7 +356,7 @@ Text_IO converts DBCS to UTF-8 on reading, and converts UTF-8 to DBCS on writing
 ============================ ======= ============ ================= ================
 Form in drake (Windows)      Text_IO Wide_Text_IO Wide_Wide_Text_IO In external file
 ============================ ======= ============ ================= ================
-default                      UTF-8   UTF-16       UTF-32            Active Code Page
+"external=dbcs" or default   UTF-8   UTF-16       UTF-32            Active Code Page
 "external=utf-8" or "wcem=8" UTF-8   UTF-16       UTF-32            UTF-8
 ============================ ======= ============ ================= ================
 
@@ -371,13 +371,13 @@ default                     UTF-8   UTF-16       UTF-32            UTF-8
 
 * Copying mode for Copy_File
 
-=========================== ================================ =============================
-Form in GNAT                Form in drake                    What Copy_File do
-=========================== ================================ =============================
-"mode=overwrite" or default default                          overwrites the existing file
-"mode=copy"                 "overwrite=false" or "mode=copy" fails if the file has existed
-"mode=append"               nothing                          appends to the existing file
-=========================== ================================ =============================
+=========================== ============================================= =============================
+Form in GNAT                Form in drake                                 What Copy_File do
+=========================== ============================================= =============================
+"mode=copy"                 "overwrite=false" or "mode=copy"              fails if the file has existed
+"mode=overwrite" or default "overwrite=true", "mode=overwrite" or default overwrites the existing file
+"mode=append"               nothing                                       appends to the existing file
+=========================== ============================================= =============================
 
 * Preserving mode for Copy_File
 
