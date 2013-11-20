@@ -19,34 +19,34 @@ shared (locking mode)
 
 When ``In_File``,
 
-========================================= =================================================================
-Form (when In_File)                       Locking mode
-========================================= =================================================================
-"shared=read", "shared=no" or default     trying to acquire O_SHLOCK / disable others for writing
-"shared=write"                            trying to acquire O_EXLOCK / disable others for reading/writing
-"shared=yes"                              no locking / enable others to read/write
-========================================= =================================================================
+===================================== ===============================================================
+Form (when In_File)                   Locking mode
+===================================== ===============================================================
+"shared=allow" or "shared=yes"        no locking / enable others to read/write
+"shared=read", "shared=no" or default trying to acquire O_SHLOCK / disable others for writing
+"shared=deny"                         trying to acquire O_EXLOCK / disable others for reading/writing
+===================================== ===============================================================
 
 When ``Out_File`` or ``Append_File`` (or ``Inout_File`` of ``Ada.Direct_IO``),
 
-========================================= =================================================================
-Form (when Out_File or Append_File)       Locking mode
-========================================= =================================================================
-"shared=read"                             trying to acquire O_SHLOCK / disable others for writing
-"shared=write", "shared=no" or default    trying to acquire O_EXLOCK / disable others for reading/writing
-"shared=yes"                              no locking / enable others to read/write
-========================================= =================================================================
+===================================== ===============================================================
+Form (when Out_File or Append_File)   Locking mode
+===================================== ===============================================================
+"shared=allow" or "shared=yes"        no locking / enable others to read/write
+"shared=read"                         trying to acquire O_SHLOCK / disable others for writing
+"shared=deny", "shared=no" or default trying to acquire O_EXLOCK / disable others for reading/writing
+===================================== ===============================================================
 
-.. _race:
+.. _wait:
 
-race (when the lock could not acquired)
+wait (when the lock could not acquired)
 +++++++++++++++++++++++++++++++++++++++
 
 ======================= ========================================
 Form                    When a race condition
 ======================= ========================================
-"race=raise" or default raising a exception immediately
-"race=wait"             waiting until the lock has been acquired
+"wait=false" or default raising a exception immediately
+"wait=true"             waiting until the lock has been acquired
 ======================= ========================================
 
 .. _overwrite:
@@ -57,8 +57,8 @@ overwrite
 =========================== =============================
 Form                        What Create do
 =========================== =============================
+"overwrite=false"           fails if the file has existed
 "overwrite=true" or default always crate new empty file
-"overwrite=false"           fails if the file has existed 
 =========================== =============================
 
 Ada.Direct_IO
@@ -69,10 +69,10 @@ shared (locking mode)
 
 Same as shared_ of ``Ada.Streams.Stream_IO``.
 
-race (when the lock could not acquired)
+wait (when the lock could not acquired)
 +++++++++++++++++++++++++++++++++++++++
 
-Same as race_ of ``Ada.Streams.Stream_IO``.
+Same as wait_ of ``Ada.Streams.Stream_IO``.
 
 overwrite
 +++++++++
@@ -87,10 +87,10 @@ shared (locking mode)
 
 Same as shared_ of ``Ada.Streams.Stream_IO``.
 
-race (when the lock could not acquired)
+wait (when the lock could not acquired)
 +++++++++++++++++++++++++++++++++++++++
 
-Same as race_ of ``Ada.Streams.Stream_IO``.
+Same as wait_ of ``Ada.Streams.Stream_IO``.
 
 overwrite
 +++++++++
@@ -105,38 +105,15 @@ shared (locking mode)
 
 Same as shared_ of ``Ada.Streams.Stream_IO``.
 
-race (when the lock could not acquired)
+wait (when the lock could not acquired)
 +++++++++++++++++++++++++++++++++++++++
 
-Same as race_ of ``Ada.Streams.Stream_IO``.
+Same as wait_ of ``Ada.Streams.Stream_IO``.
 
 overwrite
 +++++++++
 
 Same as overwrite_ of ``Ada.Streams.Stream_IO``.
-
-lm (new-line mark)
-++++++++++++++++++
-
-In POSIX,
-
-================== =================================
-Form (in POSIX)    What does New_Line put
-================== =================================
-"lm=lf" or default LF
-"lm=m"             CR & LF
-"lm=cr"            CR
-================== =================================
-
-In Windows,
-
-================== =================================
-Form (in Windows)  What does New_Line put
-================== =================================
-"lm=lf"            LF
-"lm=m" or default  CR & LF
-"lm=cr"            CR
-================== =================================
 
 external (encoding of file contents)
 ++++++++++++++++++++++++++++++++++++
@@ -158,17 +135,40 @@ Form (in Windows)            Text_IO Wide_Text_IO Wide_Wide_Text_IO In external 
 "external=utf-8" or "wcem=8" UTF-8   UTF-16       UTF-32            UTF-8
 ============================ ======= ============ ================= ================
 
-SUB (handling 1A)
+newline (new-line mark)
++++++++++++++++++++++++
+
+In POSIX,
+
+================== =================================
+Form (in POSIX)    What does New_Line put
+================== =================================
+"nl=lf" or default LF
+"nl=cr"            CR
+"nl=m"             CR & LF
+================== =================================
+
+In Windows,
+
+================== =================================
+Form (in Windows)  What does New_Line put
+================== =================================
+"nl=lf"            LF
+"nl=cr"            CR
+"nl=m" or default  CR & LF
+================== =================================
+
+sub (handling 1A)
 +++++++++++++++++
 
 Sometimes, 1A (``ASCII.SUB``) means *end of file* in text files.
 
-===================== =======================
-Form                  Handling 1A
-===================== =======================
-"sub=none" or default 1A as normal character
-"sub=eof"             1A as end of file
-===================== =======================
+========================= ======================
+Form                      Handling 1A
+========================= ======================
+"sub=ordinary" or default 1A as normal character
+"sub=eof"                 1A as end of file
+========================= ======================
 
 Ada.Directories
 ***************
@@ -178,9 +178,9 @@ Ada.Directories
 overwrite
 +++++++++
 
-================================ =============================
-Form                             What Copy_File do
-================================ =============================
-"overwrite=true" or default      overwrites the existing file
-"overwrite=false" or "mode=copy" fails if the file has existed 
-================================ =============================
+============================================= =============================
+Form                                          What Copy_File do
+============================================= =============================
+"overwrite=false" or "mode=copy"              fails if the file has existed
+"overwrite=true", "mode=overwrite" or default overwrites the existing file
+============================================= =============================
