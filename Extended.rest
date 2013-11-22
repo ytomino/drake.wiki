@@ -3997,6 +3997,13 @@ Ada.Directories.Volumes
 
 | File system information.
 
+Ada.Dynamic_Linking
+-------------------
+
+:file: `a-dynlin.ads <https://github.com/ytomino/drake/blob/master/source/environment/univ-apple-darwin/a-dynlin.ads>`_
+
+| Loading dynamic-link library.
+
 Ada.Enumeration
 ---------------
 
@@ -4046,13 +4053,6 @@ Ada.IO_Text_Modes
 :file: `a-iotemo.ads <https://github.com/ytomino/drake/blob/master/source/streams/univ-apple-darwin/a-iotemo.ads>`_
 
 | This package provides the types for the parameters Form of Text_IO.
-
-Ada.Memory_Mapped_IO
---------------------
-
-:file: `a-memaio.ads <https://github.com/ytomino/drake/blob/master/source/streams/univ-apple-darwin/a-memaio.ads>`_
-
-| This package provides memory-mapped I/O.
 
 Ada.Numerics.MT19937
 --------------------
@@ -4127,6 +4127,13 @@ Ada.References.Wide_Wide_Strings
 :file: `a-rezstr.ads <https://github.com/ytomino/drake/blob/master/source/a-rezstr.ads>`_
 
 | There are helpers for returning sliced wide wide string from a function.
+
+Ada.Storage_Mapped_IO
+---------------------
+
+:file: `a-stmaio.ads <https://github.com/ytomino/drake/blob/master/source/streams/univ-apple-darwin/a-stmaio.ads>`_
+
+| This package provides memory-mapped I/O.
 
 Ada.Streams.Block_Transmission
 ------------------------------
