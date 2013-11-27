@@ -262,6 +262,8 @@ Unify types of Ada.Text_IO, Wide_Text_IO and Wide_Wide_Text_IO
 
 ???
 
+Incidentally, make root types into Ada.Streams.Text_IO as preelaborate, and Ada.Streams.Text_IO.Standard_Files.
+
 Use external UCD library
 ------------------------
 
