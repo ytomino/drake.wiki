@@ -220,12 +220,20 @@ Superset of getopt and GNAT.Command_Line
 
 Iterator-based?
 
+Remove Ada.Containers.Scoped_Access_Holders
+-------------------------------------------
+
+And merge its into Indefinite_Holders.
+
+Add Ada.Containers.Limited_Holders
+----------------------------------
+
+A limited version of Indefinite_Holders.
+
 Ada.Partitions?
 ---------------
 
 Main_Module_File_Name? Executable_Path? (like install_name_tool)
-
-wrapper of LoadLibrary/UnloadLibrary/GetProcAddress
 
 rename Ada.Processes to Ada.Partitions.Children? Launching? Executing?
 
@@ -233,6 +241,26 @@ Ada.Integer, Modular and Fixed
 ------------------------------
 
 intrinsic subprograms
+
+Renaming System.Native_Encoding
+-------------------------------
+
+Names of System.Native... would be limited to implementation units or platform-depended unit.
+
+To Ada.Locales.Encoding ???
+
+Unify types of Ada.Strings.Maps, Wide_Maps and Wide_Wide_Maps
+-------------------------------------------------------------
+
+Character_Set, Wide_Character_Set and Wide_Wide_Character_Set may be able to be unified.
+However, overloaded subprograms may be failed in ACATS.
+
+Make root types into Ada.Characters.Maps and aliases into Strings.Maps to pass ACATS.
+
+Unify types of Ada.Text_IO, Wide_Text_IO and Wide_Wide_Text_IO
+--------------------------------------------------------------
+
+???
 
 Use external UCD library
 ------------------------
