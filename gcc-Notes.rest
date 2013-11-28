@@ -135,6 +135,14 @@ These empty routines are too called from adainit/adafinal(finalize_library), mak
 I want to remove these, and found the source locations to fix.
 See [[Patch to remove empty _elabs _elabb]], [[Patch to remove empty finalize_spec finalize_body]].
 
+Unsupported Ada features of Ada frontend
+****************************************
+
+for D'Machine_Radix use 10;
++++++++++++++++++++++++++++
+
+It's no effect.
+
 ABI compatibility issues
 ************************
 
