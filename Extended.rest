@@ -3889,26 +3889,26 @@ Ada.Characters.Normalization
 
 | This package provides unicode normalization.
 
+Ada.Containers.Access_Holders
+-----------------------------
+
+:file: `a-coacho.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-coacho.ads>`_
+
+| Reference counted access types.
+
+Ada.Containers.Access_Holders_Derivational_Conversions
+------------------------------------------------------
+
+:file: `a-cahdco.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-cahdco.ads>`_
+
+| It converts reference counted access types from derived to base.
+
 Ada.Containers.Composites
 -------------------------
 
 :file: `a-concom.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-concom.ads>`_
 
 | There are tiny generic functions for ease to make comparator or more.
-
-Ada.Containers.Counted_Access_Holders
--------------------------------------
-
-:file: `a-ccacho.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-ccacho.ads>`_
-
-| Reference counted access types.
-
-Ada.Containers.Counted_Access_Holders_Derivational_Conversions
---------------------------------------------------------------
-
-:file: `a-ccahdc.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-ccahdc.ads>`_
-
-| It converts reference counted access types from derived to base.
 
 Ada.Containers.Forward_Iterators
 --------------------------------
@@ -3923,13 +3923,6 @@ Ada.Containers.Generic_Arrays
 :file: `a-cogear.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-cogear.ads>`_
 
 | There are utilities like Vectors for access-to-array types.
-
-Ada.Containers.Intrusive_Counted_Access_Holders
------------------------------------------------
-
-:file: `a-cicaho.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-cicaho.ads>`_
-
-| Reference counted access types, using the counter a part of the target.
 
 Ada.Containers.Limited_Doubly_Linked_Lists
 ------------------------------------------
@@ -3960,13 +3953,6 @@ Ada.Containers.Limited_Vectors
 ------------------------------
 
 :file: `a-colive.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-colive.ads>`_
-
-Ada.Containers.Scoped_Access_Holders
-------------------------------------
-
-:file: `a-csacho.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-csacho.ads>`_
-
-| Access types with scope guard.
 
 Ada.Directories.Equal_File_Names
 --------------------------------
