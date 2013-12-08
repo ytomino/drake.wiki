@@ -232,6 +232,11 @@ Ada.Integer, Modular and Fixed
 
 intrinsic subprograms
 
+System.Storage_Pools.Bounded, System.Storage_Pools.Bounded_Fixed and System.Storage_Pools.Unbounded_Fixed
+---------------------------------------------------------------------------------------------------------
+
+And share implementation with System.Pool_Size.
+
 Renaming System.Native_Encoding
 -------------------------------
 
