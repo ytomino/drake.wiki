@@ -3997,6 +3997,58 @@ Ada.Enumeration
 
 | There are helper subprograms for enumeration types.
 
+Ada.Environment_Encoding
+------------------------
+
+:file: `a-envenc.ads <https://github.com/ytomino/drake/blob/master/source/nls/a-envenc.ads>`_
+
+| Platform-depended text encoding.
+
+Ada.Environment_Encoding.Encoding_Streams
+-----------------------------------------
+
+:file: `a-eeenst.ads <https://github.com/ytomino/drake/blob/master/source/nls/a-eeenst.ads>`_
+
+| This is a stream wrapper encoding from/to another stream.
+
+Ada.Environment_Encoding.Generic_Strings
+----------------------------------------
+
+:file: `a-eegest.ads <https://github.com/ytomino/drake/blob/master/source/nls/a-eegest.ads>`_
+
+| Subprograms encode/decode text between string types and Ada.Streams.Stream_Element_Array.
+
+Ada.Environment_Encoding.Names
+------------------------------
+
+:file: `a-enenna.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/a-enenna.ads>`_
+
+| Constants for schemes of platform-depended text encoding.
+
+Ada.Environment_Encoding.Strings
+--------------------------------
+
+:file: `a-enenst.ads <https://github.com/ytomino/drake/blob/master/source/nls/a-enenst.ads>`_
+:instantiation: `Generic_Strings`
+
+| Encoding / decoding between String and various encodings.
+
+Ada.Environment_Encoding.Wide_Strings
+-------------------------------------
+
+:file: `a-eewist.ads <https://github.com/ytomino/drake/blob/master/source/nls/a-eewist.ads>`_
+:instantiation: `Generic_Strings`
+
+| Encoding / decoding between Wide_String and various encodings.
+
+Ada.Environment_Encoding.Wide_Wide_Strings
+------------------------------------------
+
+:file: `a-eenzst.ads <https://github.com/ytomino/drake/blob/master/source/nls/a-eenzst.ads>`_
+:instantiation: `Generic_Strings`
+
+| Encoding / decoding between Wide_Wide_String and various encodings.
+
 Ada.Exceptions.Finally
 ----------------------
 
@@ -4128,13 +4180,6 @@ Ada.Streams.Block_Transmission
 
 | There are effective read/write/input/output operations for stream.
 
-Ada.Streams.Buffer_Storage_IO
------------------------------
-
-:file: `a-sbstio.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-sbstio.ads>`_
-
-| This package provides temporary stream on memory.
-
 Ada.Streams.Overlaps_Storage_IO
 -------------------------------
 
@@ -4162,6 +4207,13 @@ Ada.Streams.Stream_IO.Standard_Files
 :file: `a-ssisfi.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-ssisfi.ads>`_
 
 | There are Stream_IO version file objects of Standard_Input, Standard_Output and Standard_Error.
+
+Ada.Streams.Unbounded_Storage_IO
+--------------------------------
+
+:file: `a-sustio.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-sustio.ads>`_
+
+| This package provides temporary stream on memory.
 
 Ada.Strings.Bounded_Strings
 ---------------------------
@@ -4449,55 +4501,9 @@ System.Initialization
 
 | This is an implementation of Matthew Heaney's plan in AI05-0001-1.
 
-System.Native_Encoding
-----------------------
-
-:file: `s-natenc.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-natenc.ads>`_
-
-| Platform-depended text encoding.
-
-System.Native_Encoding.Encoding_Streams
----------------------------------------
-
-:file: `s-neenst.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-neenst.ads>`_
-
-| This is a stream wrapper encoding from/to another stream.
-
-System.Native_Encoding.Generic_Strings
---------------------------------------
-
-:file: `s-negest.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-negest.ads>`_
-
-| Subprograms encode/decode text between string types and Ada.Streams.Stream_Element_Array.
-
-System.Native_Encoding.Names
-----------------------------
-
-:file: `s-naenna.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-naenna.ads>`_
-
-| Constants for schemes of platform-depended text encoding.
-
-System.Native_Encoding.Strings
+System.Storage_Pools.Unbounded
 ------------------------------
 
-:file: `s-naenst.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-naenst.ads>`_
-:instantiation: `Generic_Strings`
-
-System.Native_Encoding.Wide_Strings
------------------------------------
-
-:file: `s-newist.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-newist.ads>`_
-:instantiation: `Generic_Strings`
-
-System.Native_Encoding.Wide_Wide_Strings
-----------------------------------------
-
-:file: `s-nenzst.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/s-nenzst.ads>`_
-:instantiation: `Generic_Strings`
-
-System.Storage_Pools.Zones
---------------------------
-
-:file: `s-stpozo.ads <https://github.com/ytomino/drake/blob/master/source/univ-apple-darwin/s-stpozo.ads>`_
+:file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/mman/univ-apple-darwin/s-stpoun.ads>`_
 
 | This package provides a separated stogae pool for local scope.
