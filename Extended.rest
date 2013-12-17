@@ -4092,6 +4092,13 @@ Ada.IO_Text_Modes
 
 | This package provides the types for the parameters Form of Text_IO.
 
+Ada.Numerics.Distributions
+--------------------------
+
+:file: `a-numdis.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-numdis.ads>`_
+
+| Some kinds of distributions of random numers.
+
 Ada.Numerics.MT19937
 --------------------
 
