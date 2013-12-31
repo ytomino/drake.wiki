@@ -66,6 +66,17 @@ Subtype? ::
 In this case, all functions in Generic_Bounded_Length will be not primitives.
 It breaks use of ``use all type`` (also in Ada2012).
 
+Input iterator
+--------------
+
+Drakeでは(規格にはない)input iteratorを勝手に定義しています。
+型は ``Forward_Iterator`` と同じですが、 ``Next`` を呼んで次の ``Cursor`` を手に入れた時点で以前の ``Cursor`` は無効になります。(使おうとすると ``Status_Error`` が投げられます)
+
+ギリギリcontainer element iterator(for E of C loopの構文)には使えますが、他のコンテナのように ``Cursor`` を変数に入れて使いまわすことはできません。
+input iteratorを ``Forward_Iterator`` のように使いたい場合は、 ``Ada.Containers.Forward_Iterators`` でラップする必要があります。
+
+``Ada.Directories.Search_Type`` と ``Ada.Text_IO.Iterators.Lines`` のイテレータがinput iteratorです。
+
 Details of the compiler interface
 *********************************
 
