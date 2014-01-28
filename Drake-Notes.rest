@@ -230,6 +230,11 @@ Missing extended units
 - System.Storage_Pools.Bounded_Fixed
 - System.Storage_Pools.Unbounded_Fixed
 
+File_Name by Handle
+-------------------
+
+http://stackoverflow.com/questions/1188757/getting-filename-from-file-descriptor-in-c
+
 Ada.Characters.Iterators?
 -------------------------
 
