@@ -830,10 +830,8 @@ Ada.Containers.Vectors
 ::
 
  type Element_Array is array (Index_Type range <>) of aliased Element_Type;
- package Slicing is new Ada.References.Generic_Slicing (
-    Index_Type,
-    Element_Type,
-    Element_Array);
+ package Slicing is
+    new References.Generic_Slicing (Index_Type, Element_Type, Element_Array);
  function Constant_Reference (
     Container : aliased Vector)
     return Slicing.Constant_Reference_Type;
@@ -1087,14 +1085,14 @@ Ada.Exceptions
 
  procedure Raise_Exception_From_Here (
     E : Exception_Id;
-    File : String := Ada.Debug.File;
-    Line : Integer := Ada.Debug.Line)
+    File : String := Debug.File;
+    Line : Integer := Debug.Line)
     with No_Return, Import, Convention => Ada,
        External_Name => "__drake_raise_exception_from_here";
  procedure Raise_Exception_From_Here (
     E : Exception_Id;
-    File : String := Ada.Debug.File;
-    Line : Integer := Ada.Debug.Line;
+    File : String := Debug.File;
+    Line : Integer := Debug.Line;
     Message : String)
     with No_Return, Import, Convention => Ada,
        External_Name => "__drake_raise_exception_from_here_with";
@@ -1925,7 +1923,7 @@ Ada.Strings.UTF_Encoding
 ::
 
  BOM_32 : constant Wide_Wide_String :=
-     (1 => Wide_Wide_Character'Val (16#0000FEFF#));
+    (1 => Wide_Wide_Character'Val (16#0000FEFF#));
 
 ::
 
@@ -3769,6 +3767,12 @@ Interfaces
 
 | Builtin-functions of gcc.
 
+| The wide exception raised from any other runtimes
+
+::
+
+ Foreign_Exception : exception;
+
 Interfaces.C
 ------------
 
@@ -3832,14 +3836,17 @@ Interfaces.C
 
 ::
 
- function To_C (
-    Item : wchar_String;
-    Append_Nul : Boolean := True)
+ function To_C (Item : wchar_String; Append_Nul : Boolean := True)
     return wchar_array;
- function To_Ada (
-    Item : wchar_array;
-    Trim_Nul : Boolean := True)
+ function To_Ada (Item : wchar_array; Trim_Nul : Boolean := True)
     return wchar_String;
+
+| Common to instances of Interfaces.C.Generic_Strings.
+
+::
+
+ Dereference_Error : exception;
+ Update_Error : exception;
 
 Interfaces.C.Pointers
 ---------------------
