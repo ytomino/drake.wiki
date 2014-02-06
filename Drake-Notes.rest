@@ -269,6 +269,18 @@ Unify types of Ada.Text_IO, Wide_Text_IO and Wide_Wide_Text_IO
 
 Incidentally, make root types into Ada.Streams.Text_IO as preelaborate, and Ada.Streams.Text_IO.Standard_Files.
 
+Unify streaming formats of Ada.Containers.Ordered_Sets, Hashed_Sets and Strings.Maps.Character_Set
+--------------------------------------------------------------------------------------------------
+
+ length { low high }*
+
+Two kinds of containers probably have to use ``'Type_Class``.
+
+Unify streaming formats of Ada.Containers.Ordered_Maps, Hashed_Maps and Strings.Maps.Character_Mapping
+------------------------------------------------------------------------------------------------------
+
+ length { key value }*
+
 Use external UCD library
 ------------------------
 
