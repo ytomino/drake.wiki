@@ -246,7 +246,9 @@ Ada.Containers
 
 ::
 
- function Rotate_Left (Left : Hash_Type; Right : Natural) return Hash_Type;
+ function Rotate_Left (Value : Hash_Type; Amount : Natural) return Hash_Type;
+ function Rotate_Right (Value : Hash_Type; Amount : Natural)
+    return Hash_Type;
 
 | Count_Type is essentially same as Natural.
 
@@ -3767,12 +3769,6 @@ Interfaces
 
 | Builtin-functions of gcc.
 
-| The wide exception raised from any other runtimes
-
-::
-
- Foreign_Exception : exception;
-
 Interfaces.C
 ------------
 
@@ -3902,18 +3898,14 @@ System.Storage_Elements
 
 ::
 
- function Shift_Left (Left : Storage_Element; Right : Natural)
+ function Shift_Left (Value : Storage_Element; Amount : Natural)
     return Storage_Element;
- function Shift_Left (Left : Integer_Address; Right : Natural)
+ function Shift_Left (Value : Integer_Address; Amount : Natural)
     return Integer_Address;
- function Shift_Right (Left : Storage_Element; Right : Natural)
+ function Shift_Right (Value : Storage_Element; Amount : Natural)
     return Storage_Element;
- function Shift_Right (Left : Integer_Address; Right : Natural)
+ function Shift_Right (Value : Integer_Address; Amount : Natural)
     return Integer_Address;
-
-::
-
- subtype Address_Image is String (1 .. (Standard'Address_Size + 3) / 4);
 
 System.Storage_Pools.Subpools
 -----------------------------
@@ -4575,6 +4567,13 @@ System.Initialization
 :reference: `AI05-0001-1`
 
 | This is an implementation of Matthew Heaney's plan in AI05-0001-1.
+
+System.Storage_Elements.Formatting
+----------------------------------
+
+:file: `s-stelfo.ads <https://github.com/ytomino/drake/blob/master/source/s-stelfo.ads>`_
+
+| The formatting functions Image and Value for System.Address.
 
 System.Storage_Pools.Unbounded
 ------------------------------
