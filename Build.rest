@@ -7,16 +7,21 @@ Build
 *****************
 
 **Step 1.** Clone this repository.
-   
-And checkout the branch for the version of your gcc. ::
+
+Use git ::
 
  git clone git://github.com/ytomino/drake.git # for gcc-4.8
  git clone git://github.com/ytomino/drake.git -b gcc-4.7 # for old gcc
 
+(Or click "Download ZIP" button in github.)
+
+ *I beg your pardon...* I sometimes rebase this repository to fix typo of commit messages, reformat old commits to merge into  branches for old gcc, or etc...
+ If you look the message ``(forced update)`` when ``git fetch`` or ``git pull``, please type ``git reset origin/master``.
+
 **Step 2.** Download [[pre-translated headers|Pre-translated-headers]] for your environment.
 
-Currently, headmaster does not support headers of Mountain Lion.
-If your OS is Mountain Lion, please use pre-translated headers for Snow Leopard or Lion.
+Currently, headmaster does not support headers of Mountain Lion and Mavericks.
+If your OS is Mountain Lion or Mavericks, please use pre-translated headers for Snow Leopard or Lion.
 
 **Alternative step 2.** Or install [[headmaster|https://github.com/ytomino/headmaster]] to translate headers at build time.
 
