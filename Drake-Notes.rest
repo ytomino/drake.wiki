@@ -26,6 +26,25 @@ If you want to test the original GNAT runtime with ACATS 3.0, use the following 
 
  make RTSDIR= # try with original GNAT runtime
 
+Generating documents
+********************
+
+The [[Extended features|Extended]] page of this wiki is generated from source code.
+
+::
+
+ cd examples/
+ make build/ext_doc # compile examples/ext_doc.adb to the executable file build/ext_doc
+ build/ext_doc > Extended.rest
+
+And, copy and paste the restructured text to this wiki.
+
+Some special comments are parsed by ext_doc.
+
+``--  modified`` and ``--  extended`` show next one entity to output.
+
+``--  extended from here`` shows all entities from its location to end of a package or a private parts.
+
 Details of the programming interface
 ************************************
 
