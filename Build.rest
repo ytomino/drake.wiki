@@ -6,25 +6,28 @@ Build
 1. Download files
 *****************
 
-- Clone this repository.
+**Step 1.** Clone this repository.
    
-   And checkout the branch for the version of your gcc.
+And checkout the branch for the version of your gcc. ::
 
-- Download [[pre-translated headers|Pre-translated-headers]] for your environment.
-   
-   Or install [[headmaster|https://github.com/ytomino/headmaster]] to translate headers at build time.
-   But it's harder.
-   
-   Currently, headmaster does not support headers of Mountain Lion.
-   If your OS is Mountain Lion, please use pre-translated headers for Snow Leopard or Lion.
+ git clone git://github.com/ytomino/drake.git # for gcc-4.8
+ git clone git://github.com/ytomino/drake.git -b gcc-4.7 # for old gcc
 
-   Drake may work at 64bit FreeBSD/Linux, or another BSD, if lucky.
-   I have not tried these environment.
+**Step 2.** Download [[pre-translated headers|Pre-translated-headers]] for your environment.
 
-   Drake may not work at 64bit Windows at all.
-   Because SEH(Structured Exception Handling) of 64bit Windows is quite different from 32bit SEH.
-   64bit SEH is supported in gcc-4.8 (or later).
-   I have not tried it.
+Currently, headmaster does not support headers of Mountain Lion.
+If your OS is Mountain Lion, please use pre-translated headers for Snow Leopard or Lion.
+
+**Alternative step 2.** Or install [[headmaster|https://github.com/ytomino/headmaster]] to translate headers at build time.
+
+It's a small possibility of miracle that drake works on your environment that I have not tried.
+But it's harder.
+
+For example, drake may work at 64bit FreeBSD or another BSD, if lucky.
+
+Drake may not work at 64bit Windows at all.
+Because SEH(Structured Exception Handling) of 64bit Windows is quite different from 32bit SEH.
+(64bit SEH is supported from gcc-4.8 or later).
 
 2. Build drake
 **************
