@@ -8,35 +8,35 @@ Downloads pre-translated headers
 ********************************
 
 - **experimental** `for MacOSX 10.7 (x86, 64bit)
-  <./import-x86_64-apple-darwin11.tar.bz2>`_
+  <./import/x86_64-apple-darwin11.tar.bz2>`_
 - `for MacOSX 10.6 (x86, 64bit)
-  <./import-x86_64-apple-darwin10.tar.bz2>`_
+  <./import/x86_64-apple-darwin10.tar.bz2>`_
 - **obsolete** `for MacOSX 10.5 (x86, 32bit)
-  <./import-i686-apple-darwin9.tar.bz2>`_
+  <./import/i686-apple-darwin9.tar.bz2>`_
 - `for FreeBSD 7 (x86, 32bit)
-  <./import-i686-pc-freebsd7.tar.bz2>`_
+  <./import/i686-pc-freebsd7.tar.bz2>`_
 - **experimental** `for Linux (x86, 32bit)
-  <./import-i686-pc-linux-gnu.tar.bz2>`_
+  <./import/i686-pc-linux-gnu.tar.bz2>`_
 - **experimental** `for Linux (x86, 64bit)
-  <./import-x86_64-pc-linux-gnu.tar.bz2>`_
+  <./import/x86_64-pc-linux-gnu.tar.bz2>`_
 - **experimental** `for Windows (x86, 32bit, from mingw-w64 headers)
-  <./import-i686-w64-mingw32.tar.bz2>`_
+  <./import/i686-w64-mingw32.tar.bz2>`_
 - **experimental** `for Windows (x86, 64bit, from mingw-w64 headers)
-  <./import-x86_64-w64-mingw32.tar.bz2>`_
+  <./import/x86_64-w64-mingw32.tar.bz2>`_
 
 Command line examples for translating
 *************************************
 
 For current environment (in this case, the target and the host is darwin10 = Snow Leopard)::
 
- headmaster -p -D import -t ada -gcc=x86_64-apple-darwin10-gcc drake/source/import.h
+ headmaster -p -D import/x86_64-apple-darwin10 -t ada -gcc=x86_64-apple-darwin10-gcc drake/source/import.h
 
 For old environment (in this case, the target is MacOSX10.5 = Leaopard)::
 
- headmaster -p -D import-i686-apple-darwin9 -t ada \
+ headmaster -p -D import/i686-apple-darwin9 -t ada \
    -gcc='i686-apple-darwin10-gcc-4.2.1 -m32 -isysroot /Developer/SDKs/MacOSX10.5.sdk -mmacosx-version-min=10.5' \
    drake/source/import.h
 
 For cross compilation (in this case, the target is FreeBSD7)::
 
- headmaster -p -D import-i686-pc-freebsd7 -t ada -gcc=i686-pc-freebsd7-gcc drake/source/import.h
+ headmaster -p -D import/i686-pc-freebsd7 -t ada -gcc=i686-pc-freebsd7-gcc drake/source/import.h

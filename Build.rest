@@ -40,7 +40,7 @@ Because SEH(Structured Exception Handling) of 64bit Windows is quite different f
 Run make in ``source`` directory of drake ::
 
  $ make -C ~/Downloads/drake/source \ # drake source path
-   IMPORTDIR=~/Downloads/import-i686-apple-darwin9 \ # translated headers path
+   IMPORTDIR=~/Downloads/i686-apple-darwin9 \ # translated headers path
    RTSDIR=$PWD/rts-drake # destination path
 
 Check ``gcc -v`` if Windows.
@@ -61,7 +61,7 @@ And then, add ``TARGET`` variable to make drake. For example ::
 
  $ make -C ~/Downloads/drake/source \ # drake source path
    TARGET=i686-pc-freebsd7 \ # target triplet
-   IMPORTDIR=~/Downloads/import-i686-pc-freebsd7 \ # translated headers path
+   IMPORTDIR=~/Downloads/i686-pc-freebsd7 \ # translated headers path
    RTSDIR=$PWD/rts-drake-freebsd # destination path
 
 If headmaster is installed, header files would be translated extempore. It's simpler, but spends more time. ::
@@ -88,21 +88,21 @@ Build examples ::
 3. Build examples
 *****************
 
-If ``examples/import-(triplet)`` directory exists, it would be used. ::
+If ``examples/import/(triplet)`` directory exists, it would be used. ::
 
  $ cd ~/Downloads/drake/examples
- $ mkdir import-i686-apple-darwin9
- $ tar xjf -C import-i686-apple-darwin9 ~/Downloads/import-i686-apple-darwin9.tar.bz2 # if your OS is Leopard
+ $ mkdir -p import/i686-apple-darwin9
+ $ tar xjf -C import/i686-apple-darwin9 ~/Downloads/i686-apple-darwin9.tar.bz2 # if your OS is Leopard
  $ make
 
 Or specify ``IMPORTDIR`` variable. ::
 
  $ cd ~/Downloads/drake/examples
- $ make IMPORTDIR=~/Downloads/import-i686-apple-darwin9 # already unarchived
+ $ make IMPORTDIR=~/Downloads/i686-apple-darwin9 # already unarchived
 
 If headmaster is installed, header files would be translated extempore. It's simpler, but spends more time. ::
 
  $ cd ~/Downloads/drake/examples
  $ make
 
-All object files of drake runtime and examples would be built in ``examples/build`` directory.
+All object files of drake runtime and examples would be built in ``examples/(triplet).build`` directory.
