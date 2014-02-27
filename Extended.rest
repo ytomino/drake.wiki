@@ -1076,29 +1076,6 @@ Ada.Environment_Variables
     new Ada.Iterator_Interfaces (Cursor, Has_Element);
  function Iterate return Iterator_Interfaces.Forward_Iterator'Class;
 
-Ada.Exceptions
---------------
-
-:file: `a-except.ads <https://github.com/ytomino/drake/blob/master/source/a-except.ads>`_
-
-| Raise_Exception_From_Here raises a new occurrence of the identified exception with source location.
-
-::
-
- procedure Raise_Exception_From_Here (
-    E : Exception_Id;
-    File : String := Debug.File;
-    Line : Integer := Debug.Line)
-    with No_Return, Import, Convention => Ada,
-       External_Name => "__drake_raise_exception_from_here";
- procedure Raise_Exception_From_Here (
-    E : Exception_Id;
-    File : String := Debug.File;
-    Line : Integer := Debug.Line;
-    Message : String)
-    with No_Return, Import, Convention => Ada,
-       External_Name => "__drake_raise_exception_from_here_with";
-
 Ada.Interrupts
 --------------
 
@@ -3837,6 +3814,12 @@ Interfaces.C
  function To_Ada (Item : wchar_array; Trim_Nul : Boolean := True)
     return wchar_String;
 
+| Common to instances of Interfaces.C.Pointers.
+
+::
+
+ Pointer_Error : exception;
+
 | Common to instances of Interfaces.C.Generic_Strings.
 
 ::
@@ -3856,7 +3839,9 @@ Interfaces.C.Pointers
 ::
 
  --  function "-" (Left : Pointer; Right : Pointer) return ptrdiff_t;
- function "-" (Left : Pointer; Right : not null access constant Element)
+ function "-" (
+    Left : not null Pointer;
+    Right : not null access constant Element)
     return ptrdiff_t;
 
 ::
@@ -3865,18 +3850,19 @@ Interfaces.C.Pointers
  type Constant_Pointer is access constant Element;
  for Constant_Pointer'Storage_Size use 0;
  
- function "+" (Left : Constant_Pointer; Right : ptrdiff_t)
-    return Constant_Pointer;
- function "+" (Left : ptrdiff_t; Right : Constant_Pointer)
-    return Constant_Pointer;
- function "-" (Left : Constant_Pointer; Right : ptrdiff_t)
-    return Constant_Pointer;
- function "-" (Left : Constant_Pointer;
+ function "+" (Left : not null Constant_Pointer; Right : ptrdiff_t)
+    return not null Constant_Pointer;
+ function "+" (Left : ptrdiff_t; Right : not null Constant_Pointer)
+    return not null Constant_Pointer;
+ function "-" (Left : not null Constant_Pointer; Right : ptrdiff_t)
+    return not null Constant_Pointer;
+ function "-" (
+    Left : not null Constant_Pointer;
     Right : not null access constant Element)
     return ptrdiff_t;
  
- procedure Increment (Ref : in out Constant_Pointer);
- procedure Decrement (Ref : in out Constant_Pointer);
+ procedure Increment (Ref : in out not null Constant_Pointer);
+ procedure Decrement (Ref : in out not null Constant_Pointer);
  
 
 Interfaces.Fortran
@@ -4109,6 +4095,20 @@ Ada.Environment_Encoding.Wide_Wide_Strings
 
 | Encoding / decoding between Wide_Wide_String and various encodings.
 
+Ada.Exception_Identification
+----------------------------
+
+:file: `a-excide.ads <https://github.com/ytomino/drake/blob/master/source/a-excide.ads>`_
+
+| This package is the "Pure" version of Ada.Exceptions.
+
+Ada.Exception_Identification.From_Here
+--------------------------------------
+
+:file: `a-eifrhe.ads <https://github.com/ytomino/drake/blob/master/source/a-eifrhe.ads>`_
+
+| For shorthand.
+
 Ada.Exceptions.Finally
 ----------------------
 
@@ -4246,6 +4246,27 @@ Ada.Streams.Block_Transmission
 :file: `a-stbltr.ads <https://github.com/ytomino/drake/blob/master/source/a-stbltr.ads>`_
 
 | There are effective read/write/input/output operations for stream.
+
+Ada.Streams.Block_Transmission.Strings
+--------------------------------------
+
+:file: `a-sbtrst.ads <https://github.com/ytomino/drake/blob/master/source/a-sbtrst.ads>`_
+
+| There are effective streaming operations for String.
+
+Ada.Streams.Block_Transmission.Wide_Strings
+-------------------------------------------
+
+:file: `a-sbtwst.ads <https://github.com/ytomino/drake/blob/master/source/a-sbtwst.ads>`_
+
+| There are effective streaming operations for Wide_String.
+
+Ada.Streams.Block_Transmission.Wide_Wide_Strings
+------------------------------------------------
+
+:file: `a-sbtzst.ads <https://github.com/ytomino/drake/blob/master/source/a-sbtzst.ads>`_
+
+| There are effective streaming operations for Wide_Wide_String.
 
 Ada.Streams.Overlaps_Storage_IO
 -------------------------------
@@ -4581,3 +4602,4 @@ System.Storage_Pools.Unbounded
 :file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/mman/univ-apple-darwin/s-stpoun.ads>`_
 
 | This package provides a separated stogae pool for local scope.
+
