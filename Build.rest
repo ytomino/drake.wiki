@@ -106,3 +106,7 @@ If headmaster is installed, header files would be translated extempore. It's sim
  $ make
 
 All object files of drake runtime and examples would be built in ``examples/(triplet).build`` directory.
+
+ You may feel that full path in error messages is too long and eyesores. One technique is ::
+
+  make 2>&1 | sed s/`echo $PWD/ | sed s/\\\\\//\\\\\\\\\\\\//g`/.\\//g
