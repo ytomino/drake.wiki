@@ -11,7 +11,7 @@ More compact executable file
 これは単なる満足ではなくて(もちろん満足の度合いのほうが大きいが)、Cランタイムを呼ぶためのレイヤーをCで書く必要がないということを意味します。
 徹底した軽量化と合わせて、GNATランタイムと比べて実行ファイルサイズが30%〜減少。
 
-Compare binary sizes with gcc-4.7.2 and Snow Leopard ::
+Compare binary sizes with gcc-4.8.1 in Snow Leopard ::
 
  % cat hello.adb 
  with Ada.Text_IO;
@@ -21,18 +21,25 @@ Compare binary sizes with gcc-4.7.2 and Snow Leopard ::
  end Hello;
  
  % gnatmake -O3 -gnatn hello.adb -largs -dead_strip # compile with GNAT runtime
- % ls -l hello                                     
- -rwxr-xr-x  1 yt  staff  154848  2 14 08:21 hello
+ % ls -l hello
+ -rwxr-xr-x  1 yt  staff  155712  2 28 18:53 hello
  % strip hello # delete symbol info
  % ls -l hello
- -rwxr-xr-x  1 yt  staff  75224  2 14 08:17 hello
- 
- % gnatmake --RTS=./DRAKE_RTS -O3 -gnatn hello.adb -largs -dead_strip # compile with drake runtime
+ -rwxr-xr-x  1 yt  staff  75512  2 28 18:53 hello
+
+ % gnatmake -O3 --RTS=./DRAKE_RTS/Og -gnatn hello.adb -largs -dead_strip  # compile with drake runtime (-Og)
  % ls -l hello
- -rwxr-xr-x  1 yt  staff  99184  3 10 01:41 hello
+ -rwxr-xr-x  1 yt  staff  99864  2 28 18:53 hello
  % strip hello # delete symbol info
  % ls -l hello
- -rwxr-xr-x  1 yt  staff  46224  3 10 01:42 hello
+ -rwxr-xr-x  1 yt  staff  49912  2 28 18:54 hello
+
+ % gnatmake -O3 --RTS=./DRAKE_RTS/Os -gnatn hello.adb -largs -dead_strip  # compile with drake runtime (-Os)
+ % ls -l hello
+ -rwxr-xr-x  1 yt  staff  57040  2 28 18:54 hello
+ % strip hello # delete symbol info
+ % ls -l hello
+ -rwxr-xr-x  1 yt  staff  41360  2 28 18:54 hello
 
 More suitable for operating systems and real world applications
 ***************************************************************
