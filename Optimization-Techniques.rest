@@ -122,6 +122,13 @@ Good: ``Good : constant T := (A => 100, B => 0); -- the initial value of B is un
 
 Because dynamic elaboration code would be generated in the bad case.
 
+Use aliased parameters instead of anonymous access parameters
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+An anonymous access parameter accompanies by the master-level value (library-level is 0).
+
+An aliased parameters does not.
+
 Statements/Expressions
 **********************
 
