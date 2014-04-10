@@ -28,7 +28,7 @@ If your OS is Mountain Lion or Mavericks, please use pre-translated headers for 
 It's a small possibility of miracle that drake works on your environment that I have not tried.
 But it's harder.
 
-For example, drake may work at 64bit FreeBSD or another BSD, if lucky.
+For example, drake may work at another BSD, if lucky.
 
 Drake may not work at 64bit Windows at all.
 Because SEH(Structured Exception Handling) of 64bit Windows is quite different from 32bit SEH.
