@@ -437,3 +437,13 @@ Do not use ``prama Wide_Character_Encoding`` and/or -gnatW8.
 Save your source code as UTF-8, and compile it while keeping the binary form by default -gnatWb.
 
 Inevitably, we can't use unicode identifier since the compiler don't think source code as UTF-8.
+
+Ada.Exceptions.Exception_Information
+------------------------------------
+
+Drake does not output ``Load address:`` in the backtrace message.
+
+Drake added an extra colon(``':'``) after the column number of the default exception message.
+
+These differences should be fixed.
+
