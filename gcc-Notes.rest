@@ -70,6 +70,7 @@ What's new in gcc-4.9
 - pragma Allow_Integer_Address
 - pragma Implicit_Packing
 - pragma Provide_Shift_Operators
+- pragma Import accepts C++ Exceptions
 - A'Default_Component_Value
 - X'Has_Same_Storage
 - P’Library_Level
