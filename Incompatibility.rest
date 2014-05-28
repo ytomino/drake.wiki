@@ -441,8 +441,6 @@ Inevitably, we can't use unicode identifier since the compiler don't think sourc
 Ada.Exceptions.Exception_Information
 ------------------------------------
 
-Drake does not output ``Load address:`` in the backtrace message.
-
 Drake added an extra colon(``':'``) after the column number of the default exception message.
 
 These differences should be fixed.
