@@ -7,24 +7,35 @@ Pre-translated headers
 Downloads pre-translated headers
 ********************************
 
-- **experimental** `for MacOSX 10.7 (x86, 64bit)
-  <./import/x86_64-apple-darwin11.tar.bz2>`_
-- `for MacOSX 10.6 (x86, 64bit)
-  <./import/x86_64-apple-darwin10.tar.bz2>`_
-- **obsolete** `for MacOSX 10.5 (x86, 32bit)
-  <./import/i686-apple-darwin9.tar.bz2>`_
-- `for FreeBSD 7 (x86, 32bit)
-  <./import/i686-pc-freebsd7.tar.bz2>`_
-- `for FreeBSD 9 (x86, 64bit)
-  <./import/x86_64-pc-freebsd9.tar.bz2>`_
-- **experimental** `for Linux (x86, 32bit)
-  <./import/i686-pc-linux-gnu.tar.bz2>`_
-- **experimental** `for Linux (x86, 64bit)
-  <./import/x86_64-pc-linux-gnu.tar.bz2>`_
-- **experimental** `for Windows (x86, 32bit, from mingw-w64 headers)
-  <./import/i686-w64-mingw32.tar.bz2>`_
-- **experimental** `for Windows (x86, 64bit, from mingw-w64 headers)
-  <./import/x86_64-w64-mingw32.tar.bz2>`_
+- MacOSX (Darwin)
+  
+  - **experimental** `for MacOSX 10.7 (x86, 64bit)
+    <./import/x86_64-apple-darwin11.tar.bz2>`_
+  - **current** `for MacOSX 10.6 (x86, 64bit)
+    <./import/x86_64-apple-darwin10.tar.bz2>`_
+  - **obsolete** `for MacOSX 10.5 (x86, 32bit)
+    <./import/i686-apple-darwin9.tar.bz2>`_
+
+- FreeBSD
+  
+  - **current** `for FreeBSD 9 (x86, 64bit)
+    <./import/x86_64-pc-freebsd9.tar.bz2>`_
+  - `for FreeBSD 7 (x86, 32bit)
+    <./import/i686-pc-freebsd7.tar.bz2>`_
+
+- GNU/Linux (Debian)
+  
+  - **current** `for Linux (x86, 64bit, from debian headers)
+    <./import/x86_64-pc-linux-gnu.tar.bz2>`_
+  - `for Linux (x86, 32bit, from debian headers)
+    <./import/i686-pc-linux-gnu.tar.bz2>`_
+
+- Windows (MinGW-w64)
+  
+  - **experimental** `for Windows (x86, 64bit, from mingw-w64 headers)
+    <./import/x86_64-w64-mingw32.tar.bz2>`_
+  - **current** `for Windows (x86, 32bit, from mingw-w64 headers)
+    <./import/i686-w64-mingw32.tar.bz2>`_
 
 Command line examples for translating
 *************************************
