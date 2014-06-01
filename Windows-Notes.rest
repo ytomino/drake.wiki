@@ -4,8 +4,10 @@ Windows Notes
 
 This page is my memo about Windows.
 
-wmain
-*****
+.. contents ::
+
+ANSI or Unicode
+***************
 
 drakeは基本的にW版APIを使う方針です。であれば全体をUnicodeアプリケーションにしたいのは当然です。
 
@@ -17,30 +19,33 @@ i686-w64-mingw32-gccはリンク時に ``-mwindows`` オプションを付ける
 
 無理に ``-municode`` を使う必要もなくて、その場合は普通にAnsi版スタートアップが走ります。
 
-sjlj or zcx
-***********
+The mechanism of exception handling
+***********************************
 
-mingwをターゲットとして、何もオプションを付けずにgccをビルドすると例外処理はsjljになります。
-``--disable-sjlj-exceptions`` を付けるとzcxになります。
+gccの例外処理と、ランタイムライブラリになるdrakeの例外処理は一致させる必要があります。
+Windows以外ですと大体ZCXで統一されていますが、Windowsではバラバラですので注意を要します。
 
-とりあえずdrakeのmakefileではWin32 = sjljを仮定してます。
-zcxなgccと一緒に使いたければ ``EH=zcx`` で多分いけると思いますが試してません。
-
-Win32 SEH自体がsjlj風ですので、Win32ではsjljのほうが相性いい気もするんですよね……。
-
-ちなみにsystem.adsの ``ZCX_By_Default`` は、「GNAT独自の例外処理ではなくてgccの例外処理を使うよ」という意味で、必ずしもzcxを意味しません。
-GNATは例外処理を、独自の例外処理、gccのzcx、gccのsjlj、gccのWin64 SEHから選べます。
+ちなみにsystem.adsの ``ZCX_By_Default`` は、必ずしもZCXを意味しません。
+GNATは例外処理を、「独自の例外処理」、gccのzcx、gccのsjlj、gccのWin64 SEHから選べますが、``ZCX_By_Default = True`` は「独自の例外処理」ではない、程度の意味です。
 
 ビルド済みgccの例外処理を知るには ``gcc -v`` してconfigure時のオプションを見るぐらいしか無いのでしょうか？
 
-SetUnhandledExceptionFilter
-***************************
+32bit Windows
+-------------
 
-UnhandledExceptionFilterをシグナルハンドラのようなものと思って、そこから例外を投げて復帰しようとしてもうまくいかない。色々後始末された後っぽい。
-そもそもSetUnhandledExceptionFilterは最近のWindowsでは禁止されているみたいな話がGNATのseh_init.cに書いてあって(DEP絡み？)、使わないほうが良さげ。
+SjLjまたはZCXです。
+Win32 SEHはgccではサポートされていません。
 
-例外チェイン
-**********
+i686-w64-mingw32をターゲットとして何もオプションを付けずにgccをビルドするとSjLjになります。
+``--disable-sjlj-exceptions`` を付けるとZCXになります。
+
+とりあえずdrakeのmakefileではWin32 = SjLjを仮定してます。
+ZCXなgccと一緒に使いたければ ``EH=zcx`` で多分いけると思いますが試してません。
+
+Win32 SEH自体がSjLj風ですので、Win32ではSjLjのほうが相性いい気もするんですよね……。
+
+Details of Win32 SEH
+++++++++++++++++++++
 
 というわけでTIB(``fs:[0]``)にチェインを作る普通の形式を使うわけです。
 
@@ -60,8 +65,38 @@ gccはWin32 SEHを直接サポートしませんので(Win64 SEHはgcc 4.8から
 (どうでもいいけどGNATの例外ハンドラは ``EXCEPTION_SINGLE_STEP`` のようなものまで ``Program_Error`` に変換してるのですけどいいんでしょうかこれ？)
 drakeではよくわからない例外コードは ``return ExceptionContinueSearch;`` してWindowsのデフォルトの処理に任せてます。
 
-FormatMessage
-*************
+64bit Windows
+-------------
+
+Win64 SEHまたはSjLjです。
+x86_64-w64-mingw32をターゲットとして何もオプションを付けずにgccをビルドするとWin64 SEHになります。
+``--enable-sjlj-exceptions`` を付けるとSjLjになります。
+
+drakeではWin64 = Win64 SEHを仮定してます。
+
+Limitations of Win64 SEH
+++++++++++++++++++++++++
+
+受け止められなかった例外に対する処理を行うには ``unwind_info`` というシンボルにハンドラを登録しないといけないのですが、最近のmingwランタイムはこれをやってくれています。もうひとつ作ると衝突してしまいます。
+
+ですので、例外が受け止められることなくアプリケーションが終了する場合の処理が、Win64 SEHと他では異なります。
+
+SjLjまたはZCXの時は、Adaの例外の名前(gnatbindに ``-b`` が渡された場合はトレースバック情報)が標準エラー出力に出ます。
+
+Win64 SEHの時は、見慣れたWindows標準のダイアログボックスが出ます。Windowsのエラーコードはわかりますが、それがAdaのどの例外に相当するかはすぐにはわかりません。
+
+[[gccのソースファイル中のseh_init.c|https://gcc.gnu.org/svn/gcc/trunk/gcc/ada/seh_init.c]]に書かれているコメントを参照してください。
+
+SetUnhandledExceptionFilter
+---------------------------
+
+UnhandledExceptionFilterをシグナルハンドラのようなものと思って、そこから例外を投げて復帰しようとしてもうまくいかない。色々後始末された後っぽい。
+そもそもSetUnhandledExceptionFilterは最近のWindowsでは禁止されているみたいな話がGNATのseh_init.cに書いてあって(DEP絡み？)、使わないほうが良さげ。
+
+それと、Win64 SEHでは受け止められなかった例外の情報をここで出力しようとしても、私の使い方が悪いのかSTATUS_BAD_STACKって言われます。そりゃまあスタックの先頭まで巻き戻ってるのですからそうでしょうけれど、最初の例外の情報くださいよ……。
+
+Message of Windows exception
+----------------------------
 
 Win32の例外コードに対応する文字列は ``FormatMessage`` APIでntdll.dllから取ってこれます。
 しかしこのAPIにはバグがあり、ポインタ値を変換するところで　``"0x`` までで止まって、中途半端な結果を返してしまいます。
@@ -97,11 +132,3 @@ At the real operating systems, the rules of case insensitive to compare file nam
 See [[http://blogs.msdn.com/b/michkap/archive/2005/10/17/481600.aspx]]
 
 Also, reference [[Darwin and HFS+|Darwin-Notes]].
-
-Windows 8.1 Preview and VirtualBox
-**********************************
-
-I failed to install the 64bit version of Windows 8.1 Preview into VirtualBox...
-
-I have installed the 32bit version.
-But I want and could not try Win64 SEH.
