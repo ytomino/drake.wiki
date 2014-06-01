@@ -20,19 +20,12 @@ Use git ::
 
 **Step 2.** Download [[pre-translated headers|Pre-translated-headers]] for your environment.
 
-Currently, headmaster does not support headers of Mountain Lion and Mavericks.
-If your OS is Mountain Lion or Mavericks, please use pre-translated headers for Snow Leopard or Lion.
-
 **Alternative step 2.** Or install [[headmaster|https://github.com/ytomino/headmaster]] to translate headers at build time.
 
 It's a small possibility of miracle that drake works on your environment that I have not tried.
 But it's harder.
 
 For example, drake may work at another BSD, if lucky.
-
-Drake may not work at 64bit Windows at all.
-Because SEH(Structured Exception Handling) of 64bit Windows is quite different from 32bit SEH.
-(64bit SEH is supported from gcc-4.8 or later).
 
 2. Build drake
 **************
@@ -43,8 +36,11 @@ Run make in ``source`` directory of drake ::
    IMPORTDIR=~/Downloads/i686-apple-darwin9 \ # translated headers path
    RTSDIR=$PWD/rts-drake # destination path
 
-Check ``gcc -v`` if Windows.
-If your gcc is configured with ``--disable-sjlj-exceptions`` in Windows, add ``EH=zcx``.
+The mechanism of exception handling:
+
+It of the runtime library should be matched to it of your gcc.
+In drake, the default mechanism of exception handling is setjmp-and-longjmp (sjlj) for 32bit Windows, Win64 SEH for 64bit Windows, or Dwarf2 (ZCX) for other platforms.
+If you are using i686-w64-mingw32-gcc, check ``gcc -v`` and search the configure flag ``--disable-sjlj-exceptions`` or ``--enable-sjlj-exceptions``. And add ``EH=zcx`` if your gcc is configured to use ZCX.
 
 The makefile has some options.
 
