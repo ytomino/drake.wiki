@@ -1041,7 +1041,7 @@ Ada.Directories.Hierarchical_File_Names
 Ada.Directories.Information
 ---------------------------
 
-:file: `a-dirinf.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-dirinf.ads>`_
+:file: `a-dirinf.ads <https://github.com/ytomino/drake/blob/master/source/directories/machine-apple-darwin/a-dirinf.ads>`_
 
 | Read a target path of a symbolic link.
 
@@ -1080,6 +1080,23 @@ Ada.Interrupts
 --------------
 
 :file: `a-interr.ads <https://github.com/ytomino/drake/blob/master/source/tasking/a-interr.ads>`_
+
+| Unchecked version of Attach_Handler.
+
+::
+
+ procedure Unchecked_Attach_Handler (
+    New_Handler : Parameterless_Handler;
+    Interrupt : Interrupt_Id);
+
+| Unchecked version of Exchange_Handler.
+
+::
+
+ procedure Unchecked_Exchange_Handler (
+    Old_Handler : out Parameterless_Handler;
+    New_Handler : Parameterless_Handler;
+    Interrupt : Interrupt_Id);
 
 | Raise a interrupt from/to itself.
 
@@ -1157,8 +1174,8 @@ Ada.Streams
  type Seekable_Stream_Type is
     abstract limited new Root_Stream_Type with private;
  
- subtype Stream_Element_Positive_Count is Stream_Element_Count
-    range 1 .. Stream_Element_Count'Last;
+ subtype Stream_Element_Positive_Count is
+    Stream_Element_Count range 1 .. Stream_Element_Count'Last;
  
  procedure Set_Index (
     Stream : in out Seekable_Stream_Type;
@@ -1906,10 +1923,10 @@ Ada.Strings.UTF_Encoding
 
 ::
 
- UTF_16_Wide_String_Scheme : constant Encoding_Scheme
-    range UTF_16BE .. UTF_16LE;
- UTF_32_Wide_Wide_String_Scheme : constant Encoding_Scheme
-    range UTF_32BE .. UTF_32LE;
+ UTF_16_Wide_String_Scheme : constant
+    Encoding_Scheme range UTF_16BE .. UTF_16LE;
+ UTF_32_Wide_Wide_String_Scheme : constant
+    Encoding_Scheme range UTF_32BE .. UTF_32LE;
 
 Ada.Strings.UTF_Encoding.Conversions
 ------------------------------------
@@ -3749,7 +3766,7 @@ Interfaces
 Interfaces.C
 ------------
 
-:file: `i-c.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/univ-apple-darwin/i-c.ads>`_
+:file: `i-c.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/machine-apple-darwin/i-c.ads>`_
 
 ::
 
@@ -4000,6 +4017,13 @@ Ada.Containers.Limited_Vectors
 
 :file: `a-colive.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-colive.ads>`_
 
+Ada.Credentials
+---------------
+
+:file: `a-creden.ads <https://github.com/ytomino/drake/blob/master/source/directories/a-creden.ads>`_
+
+| There is a function to get user information.
+
 Ada.Directories.Equal_File_Names
 --------------------------------
 
@@ -4018,21 +4042,21 @@ Ada.Directories.Less_File_Names
 Ada.Directories.Temporary
 -------------------------
 
-:file: `a-dirtem.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-dirtem.ads>`_
+:file: `a-dirtem.ads <https://github.com/ytomino/drake/blob/master/source/directories/machine-apple-darwin/a-dirtem.ads>`_
 
 | There are subprograms to create temporary file or directory.
 
 Ada.Directories.Volumes
 -----------------------
 
-:file: `a-dirvol.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-dirvol.ads>`_
+:file: `a-dirvol.ads <https://github.com/ytomino/drake/blob/master/source/directories/machine-apple-darwin/a-dirvol.ads>`_
 
 | File system information.
 
 Ada.Dynamic_Linking
 -------------------
 
-:file: `a-dynlin.ads <https://github.com/ytomino/drake/blob/master/source/environment/univ-apple-darwin/a-dynlin.ads>`_
+:file: `a-dynlin.ads <https://github.com/ytomino/drake/blob/master/source/environment/machine-apple-darwin/a-dynlin.ads>`_
 
 | Loading dynamic-link library.
 
@@ -4067,7 +4091,7 @@ Ada.Environment_Encoding.Generic_Strings
 Ada.Environment_Encoding.Names
 ------------------------------
 
-:file: `a-enenna.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/a-enenna.ads>`_
+:file: `a-enenna.ads <https://github.com/ytomino/drake/blob/master/source/nls/machine-apple-darwin/a-enenna.ads>`_
 
 | Constants for schemes of platform-depended text encoding.
 
@@ -4134,7 +4158,7 @@ Ada.Formatting
 Ada.Hierarchical_File_Names
 ---------------------------
 
-:file: `a-hifina.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/a-hifina.ads>`_
+:file: `a-hifina.ads <https://github.com/ytomino/drake/blob/master/source/directories/machine-apple-darwin/a-hifina.ads>`_
 
 | This package is "Pure" version of Ada.Directories.Hierarchical_File_Names.
 
@@ -4148,7 +4172,7 @@ Ada.IO_Modes
 Ada.IO_Text_Modes
 -----------------
 
-:file: `a-iotemo.ads <https://github.com/ytomino/drake/blob/master/source/streams/univ-apple-darwin/a-iotemo.ads>`_
+:file: `a-iotemo.ads <https://github.com/ytomino/drake/blob/master/source/streams/machine-apple-darwin/a-iotemo.ads>`_
 
 | This package provides the types for the parameters Form of Text_IO.
 
@@ -4191,17 +4215,10 @@ Ada.Numerics.SFMT.Random
 :file: `a-nusfra.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-nusfra.ads>`_
 :reference: `SFMT`
 
-Ada.Permissions
----------------
-
-:file: `a-permis.ads <https://github.com/ytomino/drake/blob/master/source/directories/a-permis.ads>`_
-
-| There is a function to get user information.
-
 Ada.Processes
 -------------
 
-:file: `a-proces.ads <https://github.com/ytomino/drake/blob/master/source/streams/univ-apple-darwin/a-proces.ads>`_
+:file: `a-proces.ads <https://github.com/ytomino/drake/blob/master/source/streams/machine-apple-darwin/a-proces.ads>`_
 
 | This package provides the way to execute new child process.
 
@@ -4236,7 +4253,7 @@ Ada.References.Wide_Wide_Strings
 Ada.Storage_Mapped_IO
 ---------------------
 
-:file: `a-stmaio.ads <https://github.com/ytomino/drake/blob/master/source/streams/univ-apple-darwin/a-stmaio.ads>`_
+:file: `a-stmaio.ads <https://github.com/ytomino/drake/blob/master/source/streams/machine-apple-darwin/a-stmaio.ads>`_
 
 | This package provides memory-mapped I/O.
 
@@ -4278,14 +4295,14 @@ Ada.Streams.Overlaps_Storage_IO
 Ada.Streams.Stream_IO.Pipes
 ---------------------------
 
-:file: `a-ssiopi.ads <https://github.com/ytomino/drake/blob/master/source/streams/univ-apple-darwin/a-ssiopi.ads>`_
+:file: `a-ssiopi.ads <https://github.com/ytomino/drake/blob/master/source/streams/machine-apple-darwin/a-ssiopi.ads>`_
 
 | There is a subprogram to create pipe.
 
 Ada.Streams.Stream_IO.Sockets
 -----------------------------
 
-:file: `a-ssioso.ads <https://github.com/ytomino/drake/blob/master/source/streams/univ-apple-darwin/a-ssioso.ads>`_
+:file: `a-ssioso.ads <https://github.com/ytomino/drake/blob/master/source/streams/machine-apple-darwin/a-ssioso.ads>`_
 
 | There are subprograms to create socket.
 
@@ -4599,7 +4616,7 @@ System.Storage_Elements.Formatting
 System.Storage_Pools.Unbounded
 ------------------------------
 
-:file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/mman/univ-apple-darwin/s-stpoun.ads>`_
+:file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/machine-apple-darwin/s-stpoun.ads>`_
 
 | This package provides a separated stogae pool for local scope.
 
