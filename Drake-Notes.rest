@@ -266,13 +266,6 @@ Superset of getopt and GNAT.Command_Line
 
 Iterator-based?
 
-Ada.Partitions?
----------------
-
-Main_Module_File_Name? Executable_Path? (like install_name_tool)
-
-rename Ada.Processes to Ada.Partitions.Children? Launching? Executing?
-
 Unify types of Ada.Strings.Maps, Wide_Maps and Wide_Wide_Maps
 -------------------------------------------------------------
 
