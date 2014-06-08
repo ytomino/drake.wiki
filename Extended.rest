@@ -4053,13 +4053,6 @@ Ada.Directories.Volumes
 
 | File system information.
 
-Ada.Dynamic_Linking
--------------------
-
-:file: `a-dynlin.ads <https://github.com/ytomino/drake/blob/master/source/environment/machine-apple-darwin/a-dynlin.ads>`_
-
-| Loading dynamic-link library.
-
 Ada.Enumeration
 ---------------
 
@@ -4605,6 +4598,20 @@ System.Initialization
 :reference: `AI05-0001-1`
 
 | This is an implementation of Matthew Heaney's plan in AI05-0001-1.
+
+System.Program
+--------------
+
+:file: `s-progra.ads <https://github.com/ytomino/drake/blob/master/source/environment/machine-apple-darwin/s-progra.ads>`_
+
+| Probing information of the program itself.
+
+System.Program.Dynamic_Linking
+------------------------------
+
+:file: `s-prdyli.ads <https://github.com/ytomino/drake/blob/master/source/environment/machine-apple-darwin/s-prdyli.ads>`_
+
+| Loading dynamic-link library.
 
 System.Storage_Elements.Formatting
 ----------------------------------
