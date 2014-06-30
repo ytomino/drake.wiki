@@ -213,3 +213,33 @@ So, As finally resolution, make new raising procedure like ::
  end Raise_Exception_From_Here;
 
 Calling this procedure instead of ``raise E;`` makes object code to compact.
+
+Scanning two arrays
+^^^^^^^^^^^^^^^^^^^
+
+There are two array X and Y. These having same ``'Length``, but different ``'First``.
+
+(Code A) -- faster ::
+
+ for I in 0 .. X'Length - 1 loop
+    Do_Something (X (X'First + I), Y (Y'First + I));
+ end loop;
+
+(Code B) -- slower ::
+
+ for I in X'Range loop
+    Do_Something (X (I), Y (Y'First - X'First + I));
+ end loop;
+
+(Code A) is faster than (Code B).
+Finally, the following (Code C) is best.
+
+(Code C) -- more faster ::
+
+ declare
+    Length : constant Integer := X'Length; -- caching explicitly
+ begin
+    for I in 0 .. Length - 1 loop
+       Do_Something (X (X'First + I), Y (Y'First + I));
+    end loop;
+ end;
