@@ -1,0 +1,23 @@
+.. contents::
+
+Ada.Streams.Stream_IO.End_Of_File reads one stream-element from non-ordinary file
+=================================================================================
+
+It's a sure way to detect end of stream.
+
+(``select`` is unsuitable to detect end of stream since ``select`` detects some notifications other than arrival of data or end.)
+
+And, ``Ada.Text_IO.Get`` reads characters from terminal (console, character device) without the buffer of ``Stream_IO``.
+
+(Since, in Windows, ``Text_IO.Get`` uses ``ReadConsole`` to read from console for Unicode characters instead of ``ReadFile`` (``Stream_IO`` uses it) for general files.)
+
+So, one character may be lost when using ``Stream_IO.End_Of_File`` and ``Text_IO.Get`` together.
+
+For example: ::
+
+ if not Stream_IO.End_Of_File (Stream_IO.Standard_Files.Standard_Input.all) then
+    Text_IO.Get (Text_IO.Standard_Input.all, C);
+    -- gets a second character to C, a first character may be lost
+ end if;
+
+However, this code works fine if standard-input is redirected to another file (ordinary file, pipe, or etc) except terminal.
