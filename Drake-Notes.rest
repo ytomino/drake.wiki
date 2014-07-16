@@ -1,7 +1,3 @@
-===========
-Drake Notes
-===========
-
 This page is my memo about implementing Drake.
 
 .. contents::
@@ -299,8 +295,3 @@ Use external UCD library
 Use libucd?
 
 Ready an option to choice which the owned table (current) or an external library.
-
-x86_64-w64-mingw32 support
---------------------------
-
-Implement 64-bit Windows SEH.
