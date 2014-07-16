@@ -877,7 +877,6 @@ Ada.Directories
     Source_Name : String;
     Target_Name : String;
     Form : String); -- removed default
- --  extended
  procedure Copy_File (
     Source_Name : String;
     Target_Name : String;
@@ -1208,7 +1207,6 @@ Ada.Streams.Stream_IO
     Mode : File_Mode := Out_File;
     Name : String := "";
     Form : String); -- removed default
- --  extended
  procedure Create (
     File : in out File_Type;
     Mode : File_Mode := Out_File;
@@ -1216,6 +1214,9 @@ Ada.Streams.Stream_IO
     Shared : IO_Modes.File_Shared_Spec := IO_Modes.By_Mode;
     Wait : Boolean := False;
     Overwrite : Boolean := True);
+
+::
+
  function Create (
     Mode : File_Mode := Out_File;
     Name : String := "";
@@ -1231,7 +1232,6 @@ Ada.Streams.Stream_IO
     Mode : File_Mode;
     Name : String;
     Form : String); -- removed default
- --  extended
  procedure Open (
     File : in out File_Type;
     Mode : File_Mode;
@@ -1239,6 +1239,9 @@ Ada.Streams.Stream_IO
     Shared : IO_Modes.File_Shared_Spec := IO_Modes.By_Mode;
     Wait : Boolean := False;
     Overwrite : Boolean := True);
+
+::
+
  function Open (
     Mode : File_Mode;
     Name : String;
@@ -1630,9 +1633,6 @@ Ada.Strings.Fixed
 
 ::
 
- --  procedure Translate (
- --    Source : in out String;
- --    Mapping : Maps.Character_Mapping);
  procedure Translate (
     Source : in out String;
     Mapping : Maps.Character_Mapping;
@@ -1679,10 +1679,6 @@ Ada.Strings.Fixed
 
 ::
 
- --  function Trim (
- --    Source : String;
- --    Side : Trim_End)
- --    return String;
  function Trim (
     Source : String;
     Side : Trim_End;
@@ -2629,9 +2625,6 @@ Ada.Strings.Wide_Fixed
 
 ::
 
- --  procedure Translate (
- --    Source : in out Wide_String;
- --    Mapping : Wide_Maps.Wide_Character_Mapping);
  procedure Translate (
     Source : in out Wide_String;
     Mapping : Wide_Maps.Wide_Character_Mapping;
@@ -2680,10 +2673,6 @@ Ada.Strings.Wide_Fixed
 
 ::
 
- --  function Trim (
- --    Source : Wide_String;
- --    Side : Trim_End)
- --    return Wide_String;
  function Trim (
     Source : Wide_String;
     Side : Trim_End;
@@ -3271,9 +3260,6 @@ Ada.Strings.Wide_Wide_Fixed
 
 ::
 
- --  procedure Translate (
- --    Source : in out Wide_Wide_String;
- --    Mapping : Wide_Wide_Maps.Wide_Wide_Character_Mapping);
  procedure Translate (
     Source : in out Wide_Wide_String;
     Mapping : Wide_Wide_Maps.Wide_Wide_Character_Mapping;
@@ -3311,10 +3297,6 @@ Ada.Strings.Wide_Wide_Fixed
 
 ::
 
- --  function Trim (
- --    Source : Wide_Wide_String;
- --    Side : Trim_End)
- --    return Wide_Wide_String;
  function Trim (
     Source : Wide_Wide_String;
     Side : Trim_End;
@@ -3577,7 +3559,6 @@ Ada.Text_IO
     Mode : File_Mode := Out_File;
     Name : String := "";
     Form : String); -- removed default
- --  extended
  procedure Create (
     File : in out File_Type;
     Mode : File_Mode := Out_File;
@@ -3585,18 +3566,21 @@ Ada.Text_IO
     Shared : IO_Modes.File_Shared_Spec := IO_Modes.By_Mode;
     Wait : Boolean := False;
     Overwrite : Boolean := True;
-    External : IO_Text_Modes.File_External_Encoding := IO_Text_Modes.Locale;
-    New_Line : IO_Text_Modes.File_New_Line := IO_Text_Modes.By_Target;
-    SUB : IO_Text_Modes.File_SUB := IO_Text_Modes.Ordinary);
+    External : IO_Modes.File_External_Spec := IO_Modes.By_Target;
+    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target;
+    SUB : IO_Modes.File_SUB := IO_Modes.Ordinary);
+
+::
+
  function Create (
     Mode : File_Mode := Out_File;
     Name : String := "";
     Shared : IO_Modes.File_Shared_Spec := IO_Modes.By_Mode;
     Wait : Boolean := False;
     Overwrite : Boolean := True;
-    External : IO_Text_Modes.File_External_Encoding := IO_Text_Modes.Locale;
-    New_Line : IO_Text_Modes.File_New_Line := IO_Text_Modes.By_Target;
-    SUB : IO_Text_Modes.File_SUB := IO_Text_Modes.Ordinary)
+    External : IO_Modes.File_External_Spec := IO_Modes.By_Target;
+    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target;
+    SUB : IO_Modes.File_SUB := IO_Modes.Ordinary)
     return File_Type;
 
 ::
@@ -3606,7 +3590,6 @@ Ada.Text_IO
     Mode : File_Mode;
     Name : String;
     Form : String); -- removed default
- --  extended
  procedure Open (
     File : in out File_Type;
     Mode : File_Mode;
@@ -3614,18 +3597,21 @@ Ada.Text_IO
     Shared : IO_Modes.File_Shared_Spec := IO_Modes.By_Mode;
     Wait : Boolean := False;
     Overwrite : Boolean := True;
-    External : IO_Text_Modes.File_External_Encoding := IO_Text_Modes.Locale;
-    New_Line : IO_Text_Modes.File_New_Line := IO_Text_Modes.By_Target;
-    SUB : IO_Text_Modes.File_SUB := IO_Text_Modes.Ordinary);
+    External : IO_Modes.File_External_Spec := IO_Modes.By_Target;
+    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target;
+    SUB : IO_Modes.File_SUB := IO_Modes.Ordinary);
+
+::
+
  function Open (
     Mode : File_Mode;
     Name : String;
     Shared : IO_Modes.File_Shared_Spec := IO_Modes.By_Mode;
     Wait : Boolean := False;
     Overwrite : Boolean := True;
-    External : IO_Text_Modes.File_External_Encoding := IO_Text_Modes.Locale;
-    New_Line : IO_Text_Modes.File_New_Line := IO_Text_Modes.By_Target;
-    SUB : IO_Text_Modes.File_SUB := IO_Text_Modes.Ordinary)
+    External : IO_Modes.File_External_Spec := IO_Modes.By_Target;
+    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target;
+    SUB : IO_Modes.File_SUB := IO_Modes.Ordinary)
     return File_Type;
 
 Ada.Text_IO.Float_IO
@@ -3721,10 +3707,21 @@ Ada.Text_IO.Text_Streams
 
  procedure Open (
     File : in out File_Type;
-    Stream : Stream_Access;
     Mode : File_Mode;
+    Stream : Stream_Access;
     Name : String := "";
-    Form : String := "");
+    Form : String); -- removed default
+ procedure Open (
+    File : in out File_Type;
+    Mode : File_Mode;
+    Stream : Stream_Access;
+    Name : String := "";
+    Shared : IO_Modes.File_Shared_Spec := IO_Modes.By_Mode;
+    Wait : Boolean := False;
+    Overwrite : Boolean := True;
+    External : IO_Modes.File_External_Spec := IO_Modes.By_Target;
+    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target;
+    SUB : IO_Modes.File_SUB := IO_Modes.Ordinary);
 
 Ada.Wide_Text_IO
 ----------------
@@ -3746,6 +3743,31 @@ Ada.Wide_Text_IO.Editing
  --  type Picture is private;
  type Picture is new Text_IO.Editing.Picture;
 
+Ada.Wide_Text_IO.Text_Streams
+-----------------------------
+
+:file: `a-wttest.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-wttest.ads>`_
+
+::
+
+ procedure Open (
+    File : in out File_Type;
+    Mode : File_Mode;
+    Stream : Stream_Access;
+    Name : String := "";
+    Form : String); -- removed default
+ procedure Open (
+    File : in out File_Type;
+    Mode : File_Mode;
+    Stream : Stream_Access;
+    Name : String := "";
+    Shared : IO_Modes.File_Shared_Spec := IO_Modes.By_Mode;
+    Wait : Boolean := False;
+    Overwrite : Boolean := True;
+    External : IO_Modes.File_External_Spec := IO_Modes.By_Target;
+    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target;
+    SUB : IO_Modes.File_SUB := IO_Modes.Ordinary);
+
 Ada.Wide_Wide_Text_IO
 ---------------------
 
@@ -3755,6 +3777,31 @@ Ada.Wide_Wide_Text_IO
 
  --  type File_Type is limited private;
  type File_Type is new Text_IO.File_Type;
+
+Ada.Wide_Wide_Text_IO.Text_Streams
+----------------------------------
+
+:file: `a-zttest.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-zttest.ads>`_
+
+::
+
+ procedure Open (
+    File : in out File_Type;
+    Mode : File_Mode;
+    Stream : Stream_Access;
+    Name : String := "";
+    Form : String); -- removed default
+ procedure Open (
+    File : in out File_Type;
+    Mode : File_Mode;
+    Stream : Stream_Access;
+    Name : String := "";
+    Shared : IO_Modes.File_Shared_Spec := IO_Modes.By_Mode;
+    Wait : Boolean := False;
+    Overwrite : Boolean := True;
+    External : IO_Modes.File_External_Spec := IO_Modes.By_Target;
+    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target;
+    SUB : IO_Modes.File_SUB := IO_Modes.Ordinary);
 
 Interfaces
 ----------
@@ -3766,7 +3813,27 @@ Interfaces
 Interfaces.C
 ------------
 
-:file: `i-c.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/machine-apple-darwin/i-c.ads>`_
+:file: `i-c.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/i-c.ads>`_
+
+::
+
+ function To_char (
+    Item : Character;
+    Substitute : char) -- Windows only
+    return char;
+ function To_char (
+    Item : Character)
+    return char;
+
+::
+
+ function To_Character (
+    Item : char;
+    Substitute : Character) -- Windows only
+    return Character;
+ function To_Character (
+    Item : char)
+    return Character;
 
 ::
 
@@ -3774,62 +3841,229 @@ Interfaces.C
 
 ::
 
+ function To_char_array (
+    Item : String;
+    Append_Nul : Boolean := True;
+    Substitute : char := '?') -- Windows only
+    return char_array;
+
+::
+
+ function To_C (
+    Item : String;
+    Append_Nul : Boolean := True;
+    Substitute : char := '?') -- additional
+    return char_array
+    renames To_char_array;
+
+::
+
+ function To_String (
+    Item : char_array;
+    Trim_Nul : Boolean := True;
+    Substitute : Character := '?') -- unreferenced
+    return String;
+
+::
+
+ function To_Ada (
+    Item : char_array;
+    Trim_Nul : Boolean := True;
+    Substitute : Character := '?') -- additional
+    return String
+    renames To_String;
+
+::
+
+ procedure To_char_array (
+    Item : String;
+    Target : out char_array;
+    Count : out size_t;
+    Append_Nul : Boolean := True;
+    Substitute : char := '?'); -- Windows only
+
+::
+
+ procedure To_C (
+    Item : String;
+    Target : out char_array;
+    Count : out size_t;
+    Append_Nul : Boolean := True;
+    Substitute : char := '?') -- additional
+    renames To_char_array;
+
+::
+
+ procedure To_String (
+    Item : char_array;
+    Target : out String;
+    Count : out Natural;
+    Trim_Nul : Boolean := True;
+    Substitute : Character := '?'); -- unreferenced
+
+::
+
+ procedure To_Ada (
+    Item : char_array;
+    Target : out String;
+    Count : out Natural;
+    Trim_Nul : Boolean := True;
+    Substitute : Character := '?') -- additional
+    renames To_String;
+
+::
+
+ function To_wchar_t (
+    Item : Wide_Character;
+    Substitute : wchar_t) -- POSIX only
+    return wchar_t;
+ function To_wchar_t (
+    Item : Wide_Character)
+    return wchar_t;
+
+::
+
+ function To_Wide_Character (
+    Item : wchar_t;
+    Substitute : Wide_Character) -- POSIX only
+    return Wide_Character;
+ function To_Wide_Character (
+    Item : wchar_t)
+    return Wide_Character;
+
+::
+
  function Length (Item : wchar_array) return size_t;
 
 ::
 
- --  function To_C (Item : Wide_String; Append_Nul : Boolean := True)
- --    return wchar_array;
+ function To_wchar_array (
+    Item : Wide_String;
+    Append_Nul : Boolean := True;
+    Substitute : wchar_t := Wide_Character'Pos ('?')) -- POSIX only
+    return wchar_array;
+
+::
+
  function To_C (
     Item : Wide_String;
     Append_Nul : Boolean := True;
-    Substitute : wchar_t := '?')
-    return wchar_array;
- --  function To_Ada (Item : wchar_array; Trim_Nul : Boolean := True)
- --    return Wide_String;
- function To_Ada (
+    Substitute : wchar_t := Wide_Character'Pos ('?')) -- additional
+    return wchar_array
+    renames To_wchar_array;
+
+::
+
+ function To_Wide_String (
     Item : wchar_array;
     Trim_Nul : Boolean := True;
-    Substitute : Wide_Character := '?')
+    Substitute : Wide_Character := '?') -- POSIX only
     return Wide_String;
 
 ::
 
- --  procedure To_C (
- --    Item : Wide_String;
- --    Target : out wchar_array;
- --    Count : out size_t;
- --    Append_Nul : Boolean := True);
+ function To_Ada (
+    Item : wchar_array;
+    Trim_Nul : Boolean := True;
+    Substitute : Wide_Character := '?') -- additional
+    return Wide_String
+    renames To_Wide_String;
+
+::
+
+ procedure To_wchar_array (
+    Item : Wide_String;
+    Target : out wchar_array;
+    Count : out size_t;
+    Append_Nul : Boolean := True;
+    Substitute : wchar_t := Wide_Character'Pos ('?')); -- POSIX only
+
+::
+
  procedure To_C (
     Item : Wide_String;
     Target : out wchar_array;
     Count : out size_t;
     Append_Nul : Boolean := True;
-    Substitute : wchar_t := '?');
- --  procedure To_Ada (
- --    Item : wchar_array;
- --    Target : out Wide_String;
- --    Count : out Natural;
- --    Trim_Nul : Boolean := True);
+    Substitute : wchar_t := Wide_Character'Pos ('?')) -- additional
+    renames To_wchar_array;
+
+::
+
+ procedure To_Wide_String (
+    Item : wchar_array;
+    Target : out Wide_String;
+    Count : out Natural;
+    Trim_Nul : Boolean := True;
+    Substitute : Wide_Character := '?'); -- POSIX only
+
+::
+
  procedure To_Ada (
     Item : wchar_array;
     Target : out Wide_String;
     Count : out Natural;
     Trim_Nul : Boolean := True;
-    Substitute : Wide_Character := '?');
+    Substitute : Wide_Character := '?') -- additional
+    renames To_Wide_String;
+
+| Wide Wide Character and Wide Wide String
 
 ::
 
- subtype wchar_Character is Wide_Wide_Character;
- subtype wchar_String is Wide_Wide_String;
- --  wchar_t does not correspond to Wide_Character in all platform
+ function To_wchar_t (
+    Item : Wide_Wide_Character;
+    Substitute : wchar_t := Wide_Wide_Character'Pos ('?')) -- Windows only
+    return wchar_t;
 
 ::
 
- function To_C (Item : wchar_String; Append_Nul : Boolean := True)
+ function To_Wide_Wide_Character (
+    Item : wchar_t;
+    Substitute : Wide_Wide_Character := '?') -- Windows only
+    return Wide_Wide_Character;
+
+::
+
+ function To_wchar_array (
+    Item : Wide_Wide_String;
+    Append_Nul : Boolean := True;
+    Substitute : wchar_t := Wide_Wide_Character'Pos ('?')) -- Windows only
     return wchar_array;
- function To_Ada (Item : wchar_array; Trim_Nul : Boolean := True)
-    return wchar_String;
+
+::
+
+ function To_Wide_Wide_String (
+    Item : wchar_array;
+    Trim_Nul : Boolean := True;
+    Substitute : Wide_Wide_Character := '?') -- Windows only
+    return Wide_Wide_String;
+
+::
+
+ procedure To_wchar_array (
+    Item : Wide_Wide_String;
+    Target : out wchar_array;
+    Count : out size_t;
+    Append_Nul : Boolean := True;
+    Substitute : wchar_t := Wide_Wide_Character'Pos ('?')); -- Windows only
+
+::
+
+ procedure To_Wide_Wide_String (
+    Item : wchar_array;
+    Target : out Wide_Wide_String;
+    Count : out Natural;
+    Trim_Nul : Boolean := True;
+    Substitute : Wide_Wide_Character := '?'); -- Windows only
+
+::
+
+ function Length (Item : char16_array) return size_t;
+
+::
+
+ function Length (Item : char32_array) return size_t;
 
 | Common to instances of Interfaces.C.Pointers.
 
@@ -3855,11 +4089,51 @@ Interfaces.C.Pointers
 
 ::
 
+ --  function Value (Ref : Pointer; Terminator : Element := Default_Terminator)
+ --    return Element_Array;
+ function Value (
+    Ref : access constant Element; -- CXB3014 requires null
+    Terminator : Element := Default_Terminator)
+    return Element_Array;
+
+::
+
+ --  function Value (Ref : Pointer; Length : ptrdiff_t)
+ --    return Element_Array;
+ function Value (
+    Ref : access constant Element; -- CXB3014 requires null
+    Length : ptrdiff_t)
+    return Element_Array;
+
+::
+
  --  function "-" (Left : Pointer; Right : Pointer) return ptrdiff_t;
  function "-" (
     Left : not null Pointer;
     Right : not null access constant Element)
     return ptrdiff_t;
+
+::
+
+ --  function Virtual_Length (
+ --    Ref : Pointer;
+ --    Terminator : Element := Default_Terminator)
+ --    return ptrdiff_t;
+ function Virtual_Length (
+    Ref : access constant Element; -- CXB3016 requires null
+    Terminator : Element := Default_Terminator)
+    return ptrdiff_t;
+
+::
+
+ --  procedure Copy_Array (
+ --    Source : Pointer;
+ --    Target : Pointer;
+ --    Length : ptrdiff_t);
+ procedure Copy_Array (
+    Source : access constant Element; -- CXB3016 requires null
+    Target : access Element;
+    Length : ptrdiff_t);
 
 ::
 
@@ -4161,13 +4435,6 @@ Ada.IO_Modes
 :file: `a-iomode.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-iomode.ads>`_
 
 | This package provides the root type of File_Mode, and the types for the parameters Form of Stream_IO
-
-Ada.IO_Text_Modes
------------------
-
-:file: `a-iotemo.ads <https://github.com/ytomino/drake/blob/master/source/streams/machine-apple-darwin/a-iotemo.ads>`_
-
-| This package provides the types for the parameters Form of Text_IO.
 
 Ada.Numerics.Distributions
 --------------------------
@@ -4569,10 +4836,16 @@ Interfaces.C.WChar_Pointers
 :file: `i-cwcpoi.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/i-cwcpoi.ads>`_
 :instantiation: `Pointers`
 
-Interfaces.C.WStrings
----------------------
+Interfaces.C.Wide_WStrings
+--------------------------
 
-:file: `i-cwstri.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/i-cwstri.ads>`_
+:file: `i-cwiwst.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/i-cwiwst.ads>`_
+:instantiation: `Generic_Strings`
+
+Interfaces.C.Wide_Wide_WStrings
+-------------------------------
+
+:file: `i-czwstr.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/i-czwstr.ads>`_
 :instantiation: `Generic_Strings`
 
 System.Address_To_Constant_Access_Conversions
