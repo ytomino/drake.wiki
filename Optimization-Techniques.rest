@@ -1,7 +1,3 @@
-=======================
-Optimization Techniques
-=======================
-
 .. contents ::
 
 Declarations
@@ -40,9 +36,7 @@ increase the size of executable file. ::
 so ``P.F`` will be always linked into the executable.
 ``-ffunction-sections`` would be helpless!
 
-__ 1_
-
-Avoidance 1 ::
+Avoidance 1 - Change to class-wide operations::
  
  package P is
     type T is tagged private; -- make as tagged
@@ -51,9 +45,9 @@ Avoidance 1 ::
     type T is tagged record ...
  end P;
 
-Unfortunately, class-wide procedures are not primitive, so ``P.Tag`` does not contain a reference of it.
+Class-wide subprogram is not primitive, so ``P.Tag`` does not contain a reference of it.
 
-__ 2_
+Unfortunately, this change causes some kinds of incompatibility.
 
 Avoidance 2 - Move the declaration as tagged to another package::
  
@@ -71,29 +65,14 @@ Avoidance 2 - Move the declaration as tagged to another package::
 
 ``P.F`` would still be a primitive, but not a primitive tagged type, and ``P.F`` would not be dispatched dynamically. ``P.T'Tag`` would get frozen as ``P.C.T'Tag``.
 
-**Done**
-
-- Ada.Directories.Search_Type (1_) # should be tagged if its iterator is introduced by Ada2015?
-- Ada.Strings.Unbounded.Unbounded_String (1_) # for writing S.Length
-- Ada.Streams.Stream_IO.File_Type (2_)
-- Ada.Strings.Maps.Character_Set (2_)
-- Ada.Strings.Maps.Character_Mapping (2_)
-- Ada.Text_IO.File_Type (2_)
-
-- Ada.Memory_Mapped_IO.Mapping (2_)
-- Ada.Streams.Stream_IO.Sockets.End_Point (2_)
-
 **Types where the number of its primitives is fewer**
 
 - Ada.Synchronous_Barriers.Synchronous_Barrier
 - Ada.Synchronous_Task_Control.Suspension_Object
-
 - Ada.Streams.Buffer_Storage_IO.Buffer
 - Ada.Streams.Overlaps_Storage_IO.Overlay
 
-**Not yet**
-
-- System.Native_Encoding.Encoding_Streams.Encoding
+I have already applied this technique to all other controlled types of drake except them.
 
 Add explicit constraints for aliased array constants
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
