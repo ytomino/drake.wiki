@@ -158,18 +158,6 @@ Form (in Windows)  What does New_Line put
 "nl=m" or default  CR & LF
 ================== =================================
 
-sub (handling 1A)
-+++++++++++++++++
-
-Sometimes, 1A (``ASCII.SUB``) means *end of file* in text files.
-
-========================= ======================
-Form                      Handling 1A
-========================= ======================
-"sub=ordinary" or default 1A as normal character
-"sub=eof"                 1A as end of file
-========================= ======================
-
 Ada.Directories
 ***************
 
