@@ -108,7 +108,9 @@ encoding (encoding of file name)
 
 Same as encoding_ of ``Ada.Text_IO``.
 
-**Important Note:** Not all subprograms handling filenames in ``Ada.Directories`` do not have ``Form`` parameter. These subprograms of GNAT runtime exhibit wrong behavior for non-ASCII file names including Latin-1.
+Not all subprograms handling filenames in ``Ada.Directories`` do not have ``Form`` parameter. These subprograms of GNAT runtime exhibit wrong behavior for non-ASCII file names including Latin-1, if the Active Code Page is not set to Latin-1 in Windows.
+
+Over again, GNAT runtime assumes file names as Latin-1 in not Windows platforms. Nowadays, most operating system based on POSIX assumes file names as UTF-8. Specially, some file systems like HFS+ or zfs force it.
 
 mode (overwriting mode for Copy_File)
 +++++++++++++++++++++++++++++++++++++
