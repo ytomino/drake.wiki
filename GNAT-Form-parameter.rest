@@ -61,28 +61,9 @@ Form in GNAT           Wide_Text_IO In external file
 "wcem=b"               16#ABCD#     '[' 'A' 'B' 'C' 'D' ']'
 ====================== ============ =======================
 
-The "wcem" (Wide Character Encoding Method) of GNAT is very confused.
+The ``wcem`` (Wide Character Encoding Method) of GNAT is complex and useless for real world.
 
-Against, it assumes Text_IO get/put UTF-8, Wide_Text_IO get/put UTF-16, Wide_Wide_Text_IO get/put UTF-32 in drake.
-
-In Windows, generally, text files are encoded as DBCS related with user's locale settings.
-Text_IO converts DBCS to UTF-8 on reading, and converts UTF-8 to DBCS on writing.
-
-============================ ======= ============ ================= ================
-Form in drake (Windows)      Text_IO Wide_Text_IO Wide_Wide_Text_IO In external file
-============================ ======= ============ ================= ================
-"external=dbcs" or default   UTF-8   UTF-16       UTF-32            Active Code Page
-"external=utf-8" or "wcem=8" UTF-8   UTF-16       UTF-32            UTF-8
-============================ ======= ============ ================= ================
-
-In other platforms (Darwin, FreeBSD, Linux), UTF-8 is already popular.
-All text files are assumed that are encoded as UTF-8. Any conversion is unimplemented in these platforms.
-
-=========================== ======= ============ ================= ================
-Form in drake (non-Windows) Text_IO Wide_Text_IO Wide_Wide_Text_IO In external file
-=========================== ======= ============ ================= ================
-default                     UTF-8   UTF-16       UTF-32            UTF-8
-=========================== ======= ============ ================= ================
+Drake has the ``external`` option to select an encoding of a file contents, but same behavior of ``wcem`` is unsupported.
 
 .. _encoding:
 
@@ -110,7 +91,7 @@ Same as encoding_ of ``Ada.Text_IO``.
 
 Not all subprograms handling filenames in ``Ada.Directories`` do not have ``Form`` parameter. These subprograms of GNAT runtime exhibit wrong behavior for non-ASCII file names including Latin-1, if the Active Code Page is not set to Latin-1 in Windows.
 
-Over again, GNAT runtime assumes file names as Latin-1 in not Windows platforms. Nowadays, most operating system based on POSIX assumes file names as UTF-8. Specially, some file systems like HFS+ or zfs force it.
+Over again, GNAT runtime assumes file names as Latin-1 in not Windows platforms. Nowadays, most operating systems based on POSIX assumes file names as UTF-8. Specially, some file systems like HFS+ or zfs force it.
 
 mode (overwriting mode for Copy_File)
 +++++++++++++++++++++++++++++++++++++
