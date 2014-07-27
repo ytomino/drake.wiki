@@ -10,14 +10,23 @@ Ada.Text_IO
 text_translation (new-line mark)
 ++++++++++++++++++++++++++++++++
 
-================================= ============= =================================
-Form in GNAT                      Form in drake What does New_Line put
-================================= ============= =================================
-"text_translation=yes" or default default       LF in POSIX or CR & LF in Windows
-"text_translation=no"             "nl=lf"       LF
-nothing                           "nl=cr"       CR
-nothing                           "nl=m"        CR & LF
-================================= ============= =================================
+================================= ===================== =======================================
+Form in GNAT                      Form in drake         What does New_Line put
+================================= ===================== =======================================
+"text_translation=yes" or default default               LF in POSIX, or CR & LF in Windows
+"text_translation=u8text"         "nl=m,external=utf-8" CR & LF, and UTF-8 in Windows
+"text_translation=wtext"          nothing               CR & LF, and UTF-16 with BOM in Windows
+"text_translation=u16text"        nothing               CR & LF, and UTF-16 in Windows
+"text_translation=no"             "nl=lf"               LF
+nothing                           "nl=cr"               CR
+nothing                           "nl=m"                CR & LF
+================================= ===================== =======================================
+
+The mechanism of ``u8text``, ``u16text``, ``wtext`` use corresponding option of Visual C++ runtime. Refer `_wfopen`_ in MSDN.
+
+GNAT runtime also refers the environment variable ``GNAT_CCS_ENCODING`` to select a default value of this option.
+
+.. _`_wfopen` : http://msdn.microsoft.com/en-us/library/yeby3zcb.aspx
 
 shared (locking mode)
 +++++++++++++++++++++
@@ -86,6 +95,8 @@ Form in GNAT                Form in drake      Which encoding is Name parameter 
 "encoding=8bits" or default nothing            the system locale
 "encoding=utf8"             default and always UTF-8
 =========================== ================== ============================================
+
+GNAT runtime also refers the environment variable ``GNAT_CODE_PAGE`` and ``GNAT_FILE_NAME_CASE_SENSITIVE``. The behavior is complex, and seems buggy for me.
 
 Filenames are always UTF-8 in drake.
 
