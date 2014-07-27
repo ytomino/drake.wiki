@@ -1,6 +1,3 @@
-Incompatibility features
-========================
-
 There is the list of ACATS violations, see status in drake-expected.txt_.
 
 .. _drake-expected.txt: https://github.com/ytomino/drake/blob/master/examples/acats/drake-expected.txt
@@ -201,8 +198,15 @@ Incompatibility with GNAT runtime
 
 Refer `GNAT reference manual <http://gcc.gnu.org/onlinedocs/gnat_rm/>`_.
 
+GNAT library
+------------
+
+Drake does not have any packages children of the package ``GNAT``.
+
+Ada standard contains good predefined libraries today, through Ada 2005 and 2012. The most part of GNAT library can be replaced with them. And also, drake contains different extended libraries.
+
 The libraries possible to replace easily
-----------------------------------------
+++++++++++++++++++++++++++++++++++++++++
 
 =================================== =======================================================
 GNAT library                        similar library in drake (or defined in the standard)
@@ -257,7 +261,7 @@ Interfaces.C.Streams    C.stdio (stdio.h)
 ======================= ===========================================================
 
 Latin-9 packages
-----------------
+++++++++++++++++
 
 +--------------------------------+
 |GNAT library                    |
@@ -290,109 +294,8 @@ instead of the declaration in a-cwila9.ads. ::
 
 What do you think?
 
-Form parameter
---------------
-
-* New-line marker
-
-================================= ============= =================================
-Form in GNAT                      Form in drake What does New_Line put
-================================= ============= =================================
-"text_translation=yes" or default default       LF in POSIX or CR & LF in Windows
-"text_translation=no"             "nl=lf"       LF
-nothing                           "nl=cr"       CR
-nothing                           "nl=m"        CR & LF
-================================= ============= =================================
-
-* Locking mode
-
-======================= ===================================== ======================================
-Form in GNAT            Form in drake                         Locking mode
-======================= ===================================== ======================================
-default                 nothing                               Use_Error when reopening same file
-"shared=yes"            nothing                               sharing FILE * for same file
-"shared=no"             nothing                               creating another FILE * for same file
-nothing                 "shared=allow" or "shared=yes"        no locking
-nothing                 "shared=read" or default of In_File   trying to acquire O_SHLOCK
-nothing                 "shared=deny" or default of Out_File  trying to acquire O_EXLOCK
-nothing                 "shared=no"                           selecting default by Mode parameter
-======================= ===================================== ======================================
-
-The file locking of GNAT runtime is closed in GNAT runtime. It's no effect on other processes.
-While, it of drake tries to acquire the lock of operating-system level.
-
-* Encoding of file name
-
-=========================== ================== ============================================
-Form in GNAT                Form in drake      Which encoding is Name parameter interpreted
-=========================== ================== ============================================
-"encoding=8bits" or default nothing            the system locale
-"encoding=utf8"             default and always UTF-8
-=========================== ================== ============================================
-
-Filenames are always UTF-8 in drake.
-
-* Encoding of file contents
-
-====================== ============ =======================
-Form in GNAT           Wide_Text_IO In external file
-====================== ============ =======================
-"wcem=n" or default    Binary       Binary
-"wcem=h"               16#ABCD#     16#1c# 'A' 'B' 'C' 'D'
-"wcem=u"               16#ABCD#     16#AB# 16#CD#
-"wcem=s"               JIS code     Shift JIS
-"wcem=e"               JIS code     EUC-JP
-"wcem=8"               UCS-2        UTF-8
-"wcem=b"               16#ABCD#     '[' 'A' 'B' 'C' 'D' ']'
-====================== ============ =======================
-
-The "wcem" (Wide Character Encoding Method) of GNAT is very confused.
-
-Against, it assumes Text_IO get/put UTF-8, Wide_Text_IO get/put UTF-16, Wide_Wide_Text_IO get/put UTF-32 in drake.
-
-In Windows, generally, text files are encoded as DBCS related with user's locale settings.
-Text_IO converts DBCS to UTF-8 on reading, and converts UTF-8 to DBCS on writing.
-
-============================ ======= ============ ================= ================
-Form in drake (Windows)      Text_IO Wide_Text_IO Wide_Wide_Text_IO In external file
-============================ ======= ============ ================= ================
-"external=dbcs" or default   UTF-8   UTF-16       UTF-32            Active Code Page
-"external=utf-8" or "wcem=8" UTF-8   UTF-16       UTF-32            UTF-8
-============================ ======= ============ ================= ================
-
-In other platforms (Darwin, FreeBSD, Linux), UTF-8 is already popular.
-All text files are assumed that are encoded as UTF-8. Any conversion is unimplemented in these platforms.
-
-=========================== ======= ============ ================= ================
-Form in drake (non-Windows) Text_IO Wide_Text_IO Wide_Wide_Text_IO In external file
-=========================== ======= ============ ================= ================
-default                     UTF-8   UTF-16       UTF-32            UTF-8
-=========================== ======= ============ ================= ================
-
-* Copying mode for Copy_File
-
-=========================== ============================================= =============================
-Form in GNAT                Form in drake                                 What Copy_File do
-=========================== ============================================= =============================
-"mode=copy"                 "overwrite=false" or "mode=copy"              fails if the file has existed
-"mode=overwrite" or default "overwrite=true", "mode=overwrite" or default overwrites the existing file
-"mode=append"               nothing                                       appends to the existing file
-=========================== ============================================= =============================
-
-* Preserving mode for Copy_File
-
-=================================== ================= =======================================================
-Form in GNAT                        Form in drake     What Copy_File do
-=================================== ================= =======================================================
-"preserve=no_attributes" or default nothing           copies the contents only
-"preserve=timestamps"               nothing           copies the contents and its timestamps
-"preserve=all_attributes"           nothing           copies the contents, its timestamps and its permissions
-=================================== ================= =======================================================
-
-``Copy_File`` in drake calls API of the operating system, if available.
-
 Interface to FILE *
--------------------
++++++++++++++++++++
 
 +-------------------------------+
 |GNAT library                   |
@@ -415,20 +318,25 @@ If you want to use ``Text_IO.File_Type`` as a stream, please use ``Ada.Text_IO.T
 If you want to do low-level operation, please see ``Inside`` packages.
 (Attention please. The packages named ``Inside`` are for implementation. I may change these more easily.)
 
+Other packages
+++++++++++++++
+
+Other many GNAT libraries are not supported.
+
+Form parameter
+--------------
+
+See [[GNAT Form parameter page|GNAT Form parameter]].
+
 Environment Variables
 ---------------------
 
 GNAT runtime defines/refers some environment variables.
-For example, ``GNAT$EXTENDED_FILE_SPECIFICATIONS``, ``GNAT_FILE_NAME_CASE_SENSITIVE``, ``GNAT_CODE_PAGE``, ``EH_DEBUG``, ``GNAT_MEMORY_LIMIT``, ``GNAT_STACK_LIMIT``, etc...
+For example, ``GNAT$EXTENDED_FILE_SPECIFICATIONS``, ``GNAT_FILE_NAME_CASE_SENSITIVE``, ``GNAT_CODE_PAGE``, ``GNAT_CCS_ENCODING``, ``EH_DEBUG``, ``GNAT_MEMORY_LIMIT``, ``GNAT_STACK_LIMIT``, etc...
 
 (These are disagreeable because they make parent process to be able to control our programs unexpectedly.)
 
 These environment variables are no effect for drake.
-
-Other packages
---------------
-
-Other many GNAT libraries are not supported.
 
 Attention for writing a string literal
 --------------------------------------
@@ -444,4 +352,3 @@ Ada.Exceptions.Exception_Information
 Drake added an extra colon(``':'``) after the column number of the default exception message.
 
 These differences should be fixed.
-
