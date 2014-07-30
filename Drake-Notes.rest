@@ -295,3 +295,13 @@ Use external UCD library
 Use libucd?
 
 Ready an option to choice which the owned table (current) or an external library.
+
+Drop FreeBSD7 Support
+---------------------
+
+posix_spawn and long double math functions are supported from FreeBSD8.
+
+Assume SSE2
+-----------
+
+All x86_64 CPUs support SSE2.
