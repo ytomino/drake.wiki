@@ -1,5 +1,17 @@
 .. contents ::
 
+Compiler Options
+****************
+
+-gnatB should be used with -gnatVn 
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``-gnatB`` option makes gcc to assume that variables are always in ranges of their subtypes. It reduces the number of conditional branches.
+
+But, it somethimes inserts unexpected validity checks that had never appeared without ``-gnatB``. This storage behavior is not favorable. Validity checks increase code size and conditional branches.
+
+So, add ``-gnatVn`` option to suppress any validity checks.
+
 Declarations
 ************
 
