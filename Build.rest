@@ -10,10 +10,12 @@ Use git ::
  git clone git://github.com/ytomino/drake.git # for gcc-4.8
  git clone git://github.com/ytomino/drake.git -b gcc-4.7 # for old gcc
 
-(Or click "Download ZIP" button in github.)
+*Attention, please...*
+I beg your pardon...
+I sometimes rebase this repository to reformat old commits to merge into branches for old gcc, or etc (Or more worthless reasons, ex. fix typo of commit messages)...
+If you look the message ``(forced update)`` when ``git fetch`` or ``git pull``, please type ``git reset origin/master``.
 
- *I beg your pardon...* I sometimes rebase this repository to fix typo of commit messages, reformat old commits to merge into  branches for old gcc, or etc...
- If you look the message ``(forced update)`` when ``git fetch`` or ``git pull``, please type ``git reset origin/master``.
+**Alternative step 1.** Or click "Download ZIP" button in github.
 
 **Step 2.** Download [[pre-translated headers|Pre-translated-headers]] for your environment.
 
