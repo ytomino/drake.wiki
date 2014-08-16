@@ -1,6 +1,3 @@
-Build
-=====
-
 .. contents::
 
 1. Download files
@@ -74,6 +71,17 @@ Compile into 32bit binary in 64bit OS (and vice versa)
 Use ``-m32`` or ``-m64`` option of gcc. ::
 
  $ make GCC="gcc -m32" ...
+
+Edit configuration pragmas or something before compilation
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Use ``make tree`` to make only adainclude and stop before compilation. ::
+
+ $ make tree RTSDIR=$PWD/rts-drake ... # make ./rts-drake/adainclude
+ $ cat > rts-drake/adainclude/gnat.adc # create gnat.adc
+ pragma Restrictions (No_Anonymous_Allocators);
+ ^D
+ $ make RTSDIR=$PWD/rts-drake ... # continue, use same options
 
 3. Build examples
 *****************
