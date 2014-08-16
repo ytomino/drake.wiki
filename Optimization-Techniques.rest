@@ -3,6 +3,11 @@
 Compiler Options
 ****************
 
+-gnatwI
+^^^^^^^
+
+Indispensable.
+
 -gnatB should be used with -gnatVn 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
