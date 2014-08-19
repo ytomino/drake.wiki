@@ -40,8 +40,10 @@ Tagged types having non-tagged faces
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Non-tagged private types declared as tagged in the private section, like below,
-increase the size of executable file. ::
- 
+increase the size of executable file.
+
+.. code-block:: ada
+
  package P is
     type T is private; -- non-tagged
     procedure F (X : T);
@@ -53,8 +55,10 @@ increase the size of executable file. ::
 so ``P.F`` will be always linked into the executable.
 ``-ffunction-sections`` would be helpless!
 
-Avoidance 1 - Change to class-wide operations::
- 
+Avoidance 1 - Change to class-wide operations
+
+.. code-block:: ada
+
  package P is
     type T is tagged private; -- make as tagged
     procedure F (X : T'Class); -- use class-wide
@@ -66,8 +70,10 @@ Class-wide subprogram is not primitive, so ``P.Tag`` does not contain a referenc
 
 Unfortunately, this change causes some kinds of incompatibility.
 
-Avoidance 2 - Move the declaration as tagged to another package::
- 
+Avoidance 2 - Move the declaration as tagged to another package
+
+.. code-block:: ada
+
  package P is
     type T is private;
     procedure F (X : T);
@@ -103,7 +109,9 @@ Add explicit constraint like ``A : aliased constant String (1 .. 3) := "ABC";``,
 Add all initial values for record constants
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-If a record type like below exists ::
+If a record type like below exists
+
+.. code-block:: ada
 
   type T is record
      A : Integer;
@@ -153,7 +161,9 @@ So, raising above three exceptions may be compact, but raising another exception
 The source location will be lost.
 I want compact object code with keeping source location.
 
-As resolution, call the procedure in the body of ``Ada.Exception`` has ::
+As resolution, call the procedure in the body of ``Ada.Exception`` has
+
+.. code-block:: ada
 
  procedure Raise_With_Location_And_Msg
    (E : Exception_Id;
@@ -162,7 +172,9 @@ As resolution, call the procedure in the body of ``Ada.Exception`` has ::
     C : Integer := 0;
     M : System.Address := System.Null_Address);
 
-For example ::
+For example:
+
+.. code-block:: ada
 
  Raise_With_Location_And_Msg (
    E'Identity,
@@ -188,7 +200,9 @@ And literals for ``__gnat__rcheck_XX`` may be translated to ::
 
 These two literals are different literals for gcc backend!
 
-By the way, the package contains calling ``__gnat__rcheck_XX`` and string constant of just ``GNAT.Source_Info.File`` ::
+By the way, the package contains calling ``__gnat__rcheck_XX`` and string constant of just ``GNAT.Source_Info.File``
+
+.. code-block:: ada
 
  package SAMPLE is
     FILENAME : constant String := GNAT.Source_Info.File;
@@ -197,7 +211,9 @@ By the way, the package contains calling ``__gnat__rcheck_XX`` and string consta
 
 In this case, two string literals may be merged. (``.space 1`` works fine.)
 
-So, As finally resolution, make new raising procedure like ::
+So, As finally resolution, make new raising procedure like
+
+.. code-block:: ada
 
  procedure Raise_Exception_From_Here (
     E : Exception_Id;
@@ -215,13 +231,17 @@ Scanning two arrays
 
 There are two array X and Y. These having same ``'Length``, but different ``'First``.
 
-(Code A) -- faster ::
+(Code A) -- faster
+
+.. code-block:: ada
 
  for I in 0 .. X'Length - 1 loop
     Do_Something (X (X'First + I), Y (Y'First + I));
  end loop;
 
-(Code B) -- slower ::
+(Code B) -- slower
+
+.. code-block:: ada
 
  for I in X'Range loop
     Do_Something (X (I), Y (Y'First - X'First + I));
@@ -230,7 +250,9 @@ There are two array X and Y. These having same ``'Length``, but different ``'Fir
 (Code A) is faster than (Code B).
 Finally, the following (Code C) is best.
 
-(Code C) -- more faster ::
+(Code C) -- more faster
+
+.. code-block:: ada
 
  declare
     Length : constant Integer := X'Length; -- caching explicitly
