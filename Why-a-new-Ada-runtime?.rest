@@ -1,7 +1,3 @@
-======================
-Why a new Ada runtime?
-======================
-
 .. contents::
 
 More compact executable file
