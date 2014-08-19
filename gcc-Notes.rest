@@ -1,7 +1,3 @@
-=========
-gcc Notes
-=========
-
 This page is my memo about gcc.
 
 .. contents ::
@@ -100,8 +96,10 @@ Prototype checking for intrinsic functions is too strong from gcc-4.6
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 AdaCore introduced prototype checking for intrinsic functions like below from gcc-4.6.
-But it's too strong, warns against right declarations. ::
-  
+But it's too strong, warns against right declarations.
+
+.. code-block:: ada
+
   function isinff (x : Standard.Float) return Integer;
   pragma Import (Intrinsic, isinff, "__builtin_isinff"); -- ok
   
@@ -201,7 +199,9 @@ gcc-4.6 compiles __builtin_nanl to machine-code.
 printf in 64bit environment
 +++++++++++++++++++++++++++
 
-The code in below may crashes in 64bit environment. ::
+The code in below may crashes in 64bit environment.
+
+.. code-block:: ada
 
  declare
     procedure printf (s : String);
@@ -210,7 +210,9 @@ The code in below may crashes in 64bit environment. ::
     printf ("Hello." & ASCII.NUL);
  end;
 
-But The rewritten code in below is OK. ::
+But The rewritten code in below is OK.
+
+.. code-block:: ada
 
  declare
     Message : String := "Hello." & ASCII.NUL;
