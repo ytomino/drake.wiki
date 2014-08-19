@@ -3,7 +3,7 @@ These empty routines are harmless, but make a executable file fat.
 
 This patch removes these.
 
-::
+.. code-block:: diff
 
  diff --git gcc/ada/bindgen.adb gcc/ada/bindgen.adb
  index a4b7d39..33af4bf 100644
