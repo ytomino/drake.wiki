@@ -1,7 +1,3 @@
-======================
-Pre-translated headers
-======================
-
 .. contents::
 
 Downloads pre-translated headers
