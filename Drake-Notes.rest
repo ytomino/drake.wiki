@@ -55,7 +55,9 @@ Motivation: I want to write ``Str.Length`` instead of ``Length (Str)``.
 User-defined indexing has been added into Ada2012.
 So I want to write ``Str (I)`` instead of ``Element (Str, I)``, too.
 
-However, user-defined indexing requires a tagged type. Make ``Bounded_String`` a tagged type then? ::
+However, user-defined indexing requires a tagged type. Make ``Bounded_String`` a tagged type then?
+
+.. code-block:: Ada
  
  type Bounded_String (Capacity : Positive) is record -- same as Superbounded.Super_String in GNAT runtime
     Length : Natural := 0;
@@ -70,7 +72,9 @@ However, user-defined indexing requires a tagged type. Make ``Bounded_String`` a
 
 If tagged is added, it does not allow for converting between instances that have different lengths.
 
-Subtype? ::
+Subtype?
+
+.. code-block:: Ada
 
  generic
     Max : Positive;
