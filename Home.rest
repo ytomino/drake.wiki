@@ -23,8 +23,9 @@ Welcome to the drake wiki!
     + [[Linux Notes|Linux-Notes]]
     + [[Windows Notes|Windows-Notes]]
   
-  - [[gcc Notes|gcc-Notes]]
-
+  - GCC Issues
+  
+    + [[GCC Versions|GCC-Versions]]
     + [[Patch to remove empty _elabs _elabb]]
     + [[Patch to remove empty finalize_spec finalize_body]]
     + [[Patch to match anonymous access discriminants of formal types]]
