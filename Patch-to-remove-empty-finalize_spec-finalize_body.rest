@@ -4,7 +4,7 @@ This dirty patch removes the empty ``finalize__spec`` in this case.
 
 To be honest, I want a stronger version of ``Is_Empty_List`` to probe the statement list will be expanded to   empty by inlining.
 
-::
+.. code-block:: diff
 
  diff --git a/gcc/ada/exp_ch7.adb b/gcc/ada/exp_ch7.adb
  index 7289282..b3d56cd 100644
