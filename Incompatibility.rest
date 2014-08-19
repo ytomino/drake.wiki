@@ -96,7 +96,9 @@ Strict End_Of_File
 
 ``Text_IO.End_Of_File`` shold return true over one end-of-line in the standard,
 but this behavior has a little problem that it ignores the last empty line in a file.
-Please imagine a file containing 10 empty lines, and you are going to copy this file with ``Text_IO``. ::
+Please imagine a file containing 10 empty lines, and you are going to copy this file with ``Text_IO``.
+
+.. code-block:: ada
 
   with Text_IO; use Text_IO;
   with Ada.Command_Line;
@@ -122,7 +124,9 @@ It does not ignore any end-of-line, and you may get a file containing 10 lines.
 Default Out_File sharing mode is exclusive
 ------------------------------------------
 
-It causes ``Tasking_Error`` (or dead-lock) like below: ::
+It causes ``Tasking_Error`` (or dead-lock) like below:
+
+.. code-block:: ada
 
  with Text_IO; use Text_IO;
  procedure M is
@@ -132,14 +136,18 @@ It causes ``Tasking_Error`` (or dead-lock) like below: ::
     Open (File_2, Mode => In_File, Name => "a"); -- trying to acquire shared-lock, and raising Tasking_Error !!
  end M;
 
-It's able to switch to use no file locking. ::
+It's able to switch to use no file locking.
+
+.. code-block:: ada
 
  Create (..., Form => "shared=yes");
 
 Separated packages
 ------------------
 
-Some packages (ex. ``Ada.Strings.Bounded`` and etc...) are separated since convenience of my implemetation like below: ::
+Some packages (ex. ``Ada.Strings.Bounded`` and etc...) are separated since convenience of my implemetation like below:
+
+.. code-block:: ada
 
  with A_Impl_1;
  with A_Impl_2;
@@ -150,7 +158,9 @@ Some packages (ex. ``Ada.Strings.Bounded`` and etc...) are separated since conve
  end A;
 
 Normally, it's no problem, of course.
-But it causes a little error on rare case. ::
+But it causes a little error on rare case.
+
+.. code-block:: ada
 
  with A;
  procedure M is
@@ -166,7 +176,9 @@ But it causes a little error on rare case. ::
 Activate a task before return
 -----------------------------
 
-ACATS c41306a requires below ::
+ACATS c41306a requires below:
+
+.. code-block:: ada
 
  function Make_The_Task return The_Task_Type is
  begin
@@ -176,7 +188,9 @@ ACATS c41306a requires below ::
  end Make_The_Task;
 
 But this test has been removed latest ACATS.
-Perhaps, because a task is activated at end of declaration part ::
+Perhaps, because a task is activated at end of declaration part
+
+.. code-block:: ada
 
  declare
     X : The_Task_Type := Make_The_Task;
@@ -282,12 +296,16 @@ It's consistent from start to finish in the standard that ``Character``/``String
 (RM 3.5.2 allows to make ``Character`` as EBCDIC by **enumeration_representation_clause**.
 It means ``Character'Val`` and ``Character'Pos`` take a code as latin-1 as ever.)
 
-Perhaps, this is a correct declaration ::
+Perhaps, this is a correct declaration:
+
+.. code-block:: ada
 
  Euro_Sign : constant Wide_Character := Wide_Character'Val (16#20AC#);
  -- good, it represents one latin-9 character as UCS-2 Wide_Character.
 
-instead of the declaration in a-cwila9.ads. ::
+instead of the declaration in a-cwila9.ads.
+
+.. code-block:: ada
 
  Euro_Sign : constant Wide_Character := Wide_Character'Val (164);
  -- bad, it breaks the rule that Wide_Character is UCS-2
