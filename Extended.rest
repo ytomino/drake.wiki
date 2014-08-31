@@ -4908,55 +4908,6 @@ Ada.Text_IO.Terminal
 
 | Additional terminal handling subprograms.
 
-Ada.UCD
--------
-
-:file: `a-ucd.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-ucd.ads>`_
-
-| This is the parent package of Unicode Character Database.
-
-Ada.UCD.Case_Folding
---------------------
-
-:file: `a-uccafo.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-uccafo.ads>`_
-:reference: `CaseFolding.txt`
-
-Ada.UCD.Combining_Class
------------------------
-
-:file: `a-uccocl.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-uccocl.ads>`_
-:reference: `DerivedCombiningClass.txt`
-
-Ada.UCD.East_Asian_Width
-------------------------
-
-:file: `a-ueaswi.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-ueaswi.ads>`_
-:reference: `DerivedEastAsianWidth.txt`
-
-Ada.UCD.General_Category
-------------------------
-
-:file: `a-ucgeca.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-ucgeca.ads>`_
-:reference: `DerivedGeneralCategory.txt`
-
-Ada.UCD.Normalization
----------------------
-
-:file: `a-ucdnor.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-ucdnor.ads>`_
-:reference: `UnicodeData.txt (6), CompositionExclusions.txt`
-
-Ada.UCD.Normalization.Unreversible
-----------------------------------
-
-:file: `a-ucnoun.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-ucnoun.ads>`_
-:reference: `UnicodeData.txt (6), CompositionExclusions.txt`
-
-Ada.UCD.Simple_Case_Mapping
----------------------------
-
-:file: `a-uscama.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-uscama.ads>`_
-:reference: `UnicodeData.txt (13, 14)`
-
 Ada.Unchecked_Reallocation
 --------------------------
 
@@ -5045,4 +4996,3 @@ System.Storage_Pools.Unbounded
 :file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/machine-apple-darwin/s-stpoun.ads>`_
 
 | This package provides a separated stogae pool for local scope.
-
