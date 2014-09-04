@@ -2697,6 +2697,33 @@ Ada.Strings.Wide_Fixed
     Pad : Wide_Character := Wide_Space)
     renames Wide_Functions.Trim;
 
+Ada.Strings.Wide_Maps
+---------------------
+
+:file: `a-stwima.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stwima.ads>`_
+
+.. code-block:: ada
+
+ --  type Wide_Character_Set is private;
+ subtype Wide_Character_Set is Maps.Character_Set;
+
+.. code-block:: ada
+
+ --  Null_Set : constant Wide_Character_Set;
+ function Null_Set return Wide_Character_Set
+    renames Maps.Null_Set;
+
+.. code-block:: ada
+
+ --  type Wide_Character_Mapping is private;
+ subtype Wide_Character_Mapping is Maps.Character_Mapping;
+
+.. code-block:: ada
+
+ --  Identity : constant Wide_Character_Mapping;
+ function Identity return Wide_Character_Mapping
+    renames Maps.Identity;
+
 Ada.Strings.Wide_Maps.Wide_Constants
 ------------------------------------
 
@@ -2706,25 +2733,41 @@ Ada.Strings.Wide_Maps.Wide_Constants
 
 .. code-block:: ada
 
- function Unassigned_Set return Wide_Character_Set;
- function Uppercase_Letter_Set return Wide_Character_Set;
- function Lowercase_Letter_Set return Wide_Character_Set;
- function Titlecase_Letter_Set return Wide_Character_Set;
- function Modifier_Letter_Set return Wide_Character_Set;
- function Other_Letter_Set return Wide_Character_Set;
- function Decimal_Number_Set return Wide_Character_Set;
- function Letter_Number_Set return Wide_Character_Set;
- function Other_Number_Set return Wide_Character_Set;
- function Line_Separator_Set return Wide_Character_Set;
- function Paragraph_Separator_Set return Wide_Character_Set;
- function Control_Set return Wide_Character_Set;
- function Format_Set return Wide_Character_Set;
- function Private_Use_Set return Wide_Character_Set;
- function Surrogate_Set return Wide_Character_Set;
+ function Unassigned_Set return Wide_Character_Set
+    renames Maps.Constants.Unassigned_Set;
+ function Uppercase_Letter_Set return Wide_Character_Set
+    renames Maps.Constants.Uppercase_Letter_Set;
+ function Lowercase_Letter_Set return Wide_Character_Set
+    renames Maps.Constants.Lowercase_Letter_Set;
+ function Titlecase_Letter_Set return Wide_Character_Set
+    renames Maps.Constants.Titlecase_Letter_Set;
+ function Modifier_Letter_Set return Wide_Character_Set
+    renames Maps.Constants.Modifier_Letter_Set;
+ function Other_Letter_Set return Wide_Character_Set
+    renames Maps.Constants.Other_Letter_Set;
+ function Decimal_Number_Set return Wide_Character_Set
+    renames Maps.Constants.Decimal_Number_Set;
+ function Letter_Number_Set return Wide_Character_Set
+    renames Maps.Constants.Letter_Number_Set;
+ function Other_Number_Set return Wide_Character_Set
+    renames Maps.Constants.Other_Number_Set;
+ function Line_Separator_Set return Wide_Character_Set
+    renames Maps.Constants.Line_Separator_Set;
+ function Paragraph_Separator_Set return Wide_Character_Set
+    renames Maps.Constants.Paragraph_Separator_Set;
+ function Control_Set return Wide_Character_Set
+    renames Maps.Constants.Control_Set;
+ function Format_Set return Wide_Character_Set
+    renames Maps.Constants.Format_Set;
+ function Private_Use_Set return Wide_Character_Set
+    renames Maps.Constants.Private_Use_Set;
+ function Surrogate_Set return Wide_Character_Set
+    renames Maps.Constants.Surrogate_Set;
 
 .. code-block:: ada
 
- function Case_Folding_Map return Wide_Character_Mapping;
+ function Case_Folding_Map return Wide_Character_Mapping
+    renames Maps.Constants.Case_Folding_Map;
 
 Ada.Strings.Wide_Unbounded
 --------------------------
@@ -3321,6 +3364,33 @@ Ada.Strings.Wide_Wide_Fixed
     Pad : Wide_Wide_Character := Wide_Wide_Space)
     renames Wide_Wide_Functions.Trim;
 
+Ada.Strings.Wide_Wide_Maps
+--------------------------
+
+:file: `a-stzmap.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stzmap.ads>`_
+
+.. code-block:: ada
+
+ --  type Wide_Wide_Character_Set is private;
+ subtype Wide_Wide_Character_Set is Maps.Character_Set;
+
+.. code-block:: ada
+
+ --  Null_Set : constant Wide_Wide_Character_Set;
+ function Null_Set return Wide_Wide_Character_Set
+    renames Maps.Null_Set;
+
+.. code-block:: ada
+
+ --  type Wide_Wide_Character_Mapping is private;
+ subtype Wide_Wide_Character_Mapping is Maps.Character_Mapping;
+
+.. code-block:: ada
+
+ --  Identity : constant Wide_Wide_Character_Mapping;
+ function Identity return Wide_Wide_Character_Mapping
+    renames Maps.Identity;
+
 Ada.Strings.Wide_Wide_Maps.Wide_Wide_Constants
 ----------------------------------------------
 
@@ -3330,25 +3400,41 @@ Ada.Strings.Wide_Wide_Maps.Wide_Wide_Constants
 
 .. code-block:: ada
 
- function Unassigned_Set return Wide_Wide_Character_Set;
- function Uppercase_Letter_Set return Wide_Wide_Character_Set;
- function Lowercase_Letter_Set return Wide_Wide_Character_Set;
- function Titlecase_Letter_Set return Wide_Wide_Character_Set;
- function Modifier_Letter_Set return Wide_Wide_Character_Set;
- function Other_Letter_Set return Wide_Wide_Character_Set;
- function Decimal_Number_Set return Wide_Wide_Character_Set;
- function Letter_Number_Set return Wide_Wide_Character_Set;
- function Other_Number_Set return Wide_Wide_Character_Set;
- function Line_Separator_Set return Wide_Wide_Character_Set;
- function Paragraph_Separator_Set return Wide_Wide_Character_Set;
- function Control_Set return Wide_Wide_Character_Set;
- function Format_Set return Wide_Wide_Character_Set;
- function Private_Use_Set return Wide_Wide_Character_Set;
- function Surrogate_Set return Wide_Wide_Character_Set;
+ function Unassigned_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Unassigned_Set;
+ function Uppercase_Letter_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Uppercase_Letter_Set;
+ function Lowercase_Letter_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Lowercase_Letter_Set;
+ function Titlecase_Letter_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Titlecase_Letter_Set;
+ function Modifier_Letter_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Modifier_Letter_Set;
+ function Other_Letter_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Other_Letter_Set;
+ function Decimal_Number_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Decimal_Number_Set;
+ function Letter_Number_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Letter_Number_Set;
+ function Other_Number_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Other_Number_Set;
+ function Line_Separator_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Line_Separator_Set;
+ function Paragraph_Separator_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Paragraph_Separator_Set;
+ function Control_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Control_Set;
+ function Format_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Format_Set;
+ function Private_Use_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Private_Use_Set;
+ function Surrogate_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Surrogate_Set;
 
 .. code-block:: ada
 
- function Case_Folding_Map return Wide_Wide_Character_Mapping;
+ function Case_Folding_Map return Wide_Wide_Character_Mapping
+    renames Maps.Constants.Case_Folding_Map;
 
 Ada.Strings.Wide_Wide_Unbounded
 -------------------------------
@@ -3640,12 +3726,18 @@ Ada.Text_IO
  procedure Overloaded_Get (
     File : File_Type;
     Item : out Wide_Wide_Character);
+ procedure Overloaded_Get (Item : out Character);
+ procedure Overloaded_Get (Item : out Wide_Character);
+ procedure Overloaded_Get (Item : out Wide_Wide_Character);
 
 .. code-block:: ada
 
  procedure Overloaded_Put (File : File_Type; Item : Character);
  procedure Overloaded_Put (File : File_Type; Item : Wide_Character);
  procedure Overloaded_Put (File : File_Type; Item : Wide_Wide_Character);
+ procedure Overloaded_Put (Item : Character);
+ procedure Overloaded_Put (Item : Wide_Character);
+ procedure Overloaded_Put (Item : Wide_Wide_Character);
 
 .. code-block:: ada
 
@@ -3659,6 +3751,15 @@ Ada.Text_IO
     End_Of_Line : out Boolean);
  procedure Overloaded_Look_Ahead (
     File : File_Type;
+    Item : out Wide_Wide_Character;
+    End_Of_Line : out Boolean);
+ procedure Overloaded_Look_Ahead (
+    Item : out Character;
+    End_Of_Line : out Boolean);
+ procedure Overloaded_Look_Ahead (
+    Item : out Wide_Character;
+    End_Of_Line : out Boolean);
+ procedure Overloaded_Look_Ahead (
     Item : out Wide_Wide_Character;
     End_Of_Line : out Boolean);
 
@@ -3679,6 +3780,9 @@ Ada.Text_IO
  procedure Overloaded_Get_Immediate (
     File : File_Type;
     Item : out Wide_Wide_Character);
+ procedure Overloaded_Get_Immediate (Item : out Character);
+ procedure Overloaded_Get_Immediate (Item : out Wide_Character);
+ procedure Overloaded_Get_Immediate (Item : out Wide_Wide_Character);
 
 .. code-block:: ada
 
@@ -3694,18 +3798,33 @@ Ada.Text_IO
     File : File_Type;
     Item : out Wide_Wide_Character;
     Available : out Boolean);
+ procedure Overloaded_Get_Immediate (
+    Item : out Character;
+    Available : out Boolean);
+ procedure Overloaded_Get_Immediate (
+    Item : out Wide_Character;
+    Available : out Boolean);
+ procedure Overloaded_Get_Immediate (
+    Item : out Wide_Wide_Character;
+    Available : out Boolean);
 
 .. code-block:: ada
 
  procedure Overloaded_Get (File : File_Type; Item : out String);
  procedure Overloaded_Get (File : File_Type; Item : out Wide_String);
  procedure Overloaded_Get (File : File_Type; Item : out Wide_Wide_String);
+ procedure Overloaded_Get (Item : out String);
+ procedure Overloaded_Get (Item : out Wide_String);
+ procedure Overloaded_Get (Item : out Wide_Wide_String);
 
 .. code-block:: ada
 
  procedure Overloaded_Put (File : File_Type; Item : String);
  procedure Overloaded_Put (File : File_Type; Item : Wide_String);
  procedure Overloaded_Put (File : File_Type; Item : Wide_Wide_String);
+ procedure Overloaded_Put (Item : String);
+ procedure Overloaded_Put (Item : Wide_String);
+ procedure Overloaded_Put (Item : Wide_Wide_String);
 
 .. code-block:: ada
 
@@ -3719,6 +3838,15 @@ Ada.Text_IO
     Last : out Natural);
  procedure Overloaded_Get_Line (
     File : File_Type;
+    Item : out Wide_Wide_String;
+    Last : out Natural);
+ procedure Overloaded_Get_Line (
+    Item : out String;
+    Last : out Natural);
+ procedure Overloaded_Get_Line (
+    Item : out Wide_String;
+    Last : out Natural);
+ procedure Overloaded_Get_Line (
     Item : out Wide_Wide_String;
     Last : out Natural);
 
@@ -3739,12 +3867,155 @@ Ada.Text_IO
  function Overloaded_Get_Line (File : File_Type) return String;
  function Overloaded_Get_Line (File : File_Type) return Wide_String;
  function Overloaded_Get_Line (File : File_Type) return Wide_Wide_String;
+ function Overloaded_Get_Line return String;
+ function Overloaded_Get_Line return Wide_String;
+ function Overloaded_Get_Line return Wide_Wide_String;
 
 .. code-block:: ada
 
  procedure Overloaded_Put_Line (File : File_Type; Item : String);
  procedure Overloaded_Put_Line (File : File_Type; Item : Wide_String);
  procedure Overloaded_Put_Line (File : File_Type; Item : Wide_Wide_String);
+ procedure Overloaded_Put_Line (Item : String);
+ procedure Overloaded_Put_Line (Item : Wide_String);
+ procedure Overloaded_Put_Line (Item : Wide_Wide_String);
+
+Ada.Text_IO.Editing
+-------------------
+
+:file: `a-teioed.ads <https://github.com/ytomino/drake/blob/master/source/textio/a-teioed.ads>`_
+
+.. code-block:: ada
+
+ function Overloaded_Length (Pic : Picture; Currency : String)
+    return Natural;
+ function Overloaded_Length (Pic : Picture; Currency : Wide_String)
+    return Natural;
+ function Overloaded_Length (Pic : Picture; Currency : Wide_Wide_String)
+    return Natural;
+
+.. code-block:: ada
+
+ function Overloaded_Valid (
+    Item : Num;
+    Pic : Picture;
+    Currency : String)
+    return Boolean;
+ function Overloaded_Valid (
+    Item : Num;
+    Pic : Picture;
+    Currency : Wide_String)
+    return Boolean;
+ function Overloaded_Valid (
+    Item : Num;
+    Pic : Picture;
+    Currency : Wide_Wide_String)
+    return Boolean;
+
+.. code-block:: ada
+
+ function Overloaded_Image (
+    Item : Num;
+    Pic : Picture;
+    Currency : String;
+    Fill : Character;
+    Separator : Character;
+    Radix_Mark : Character)
+    return String;
+ function Overloaded_Image (
+    Item : Num;
+    Pic : Picture;
+    Currency : Wide_String;
+    Fill : Wide_Character;
+    Separator : Wide_Character;
+    Radix_Mark : Wide_Character)
+    return Wide_String;
+ function Overloaded_Image (
+    Item : Num;
+    Pic : Picture;
+    Currency : Wide_Wide_String;
+    Fill : Wide_Wide_Character;
+    Separator : Wide_Wide_Character;
+    Radix_Mark : Wide_Wide_Character)
+    return Wide_Wide_String;
+
+.. code-block:: ada
+
+ procedure Overloaded_Put (
+    File : File_Type;
+    Item : Num;
+    Pic : Picture;
+    Currency : String;
+    Fill : Character;
+    Separator : Character;
+    Radix_Mark : Character);
+ procedure Overloaded_Put (
+    File : File_Type;
+    Item : Num;
+    Pic : Picture;
+    Currency : Wide_String;
+    Fill : Wide_Character;
+    Separator : Wide_Character;
+    Radix_Mark : Wide_Character);
+ procedure Overloaded_Put (
+    File : File_Type;
+    Item : Num;
+    Pic : Picture;
+    Currency : Wide_Wide_String;
+    Fill : Wide_Wide_Character;
+    Separator : Wide_Wide_Character;
+    Radix_Mark : Wide_Wide_Character);
+
+.. code-block:: ada
+
+ procedure Overloaded_Put (
+    Item : Num;
+    Pic : Picture;
+    Currency : String;
+    Fill : Character;
+    Separator : Character;
+    Radix_Mark : Character);
+ procedure Overloaded_Put (
+    Item : Num;
+    Pic : Picture;
+    Currency : Wide_String;
+    Fill : Wide_Character;
+    Separator : Wide_Character;
+    Radix_Mark : Wide_Character);
+ procedure Overloaded_Put (
+    Item : Num;
+    Pic : Picture;
+    Currency : Wide_Wide_String;
+    Fill : Wide_Wide_Character;
+    Separator : Wide_Wide_Character;
+    Radix_Mark : Wide_Wide_Character);
+
+.. code-block:: ada
+
+ procedure Overloaded_Put (
+    To : out String;
+    Item : Num;
+    Pic : Picture;
+    Currency : String;
+    Fill : Character;
+    Separator : Character;
+    Radix_Mark : Character);
+ procedure Overloaded_Put (
+    To : out Wide_String;
+    Item : Num;
+    Pic : Picture;
+    Currency : Wide_String;
+    Fill : Wide_Character;
+    Separator : Wide_Character;
+    Radix_Mark : Wide_Character);
+ procedure Overloaded_Put (
+    To : out Wide_Wide_String;
+    Item : Num;
+    Pic : Picture;
+    Currency : Wide_Wide_String;
+    Fill : Wide_Wide_Character;
+    Separator : Wide_Wide_Character;
+    Radix_Mark : Wide_Wide_Character);
 
 Ada.Text_IO.Float_IO
 --------------------
@@ -3862,7 +4133,7 @@ Ada.Wide_Text_IO
 .. code-block:: ada
 
  --  type File_Type is limited private;
- type File_Type is new Text_IO.File_Type;
+ subtype File_Type is Text_IO.File_Type;
 
 Ada.Wide_Text_IO.Editing
 ------------------------
@@ -3872,7 +4143,7 @@ Ada.Wide_Text_IO.Editing
 .. code-block:: ada
 
  --  type Picture is private;
- type Picture is new Text_IO.Editing.Picture;
+ subtype Picture is Text_IO.Editing.Picture;
 
 Ada.Wide_Text_IO.Text_Streams
 -----------------------------
@@ -3886,7 +4157,8 @@ Ada.Wide_Text_IO.Text_Streams
     Mode : File_Mode;
     Stream : Stream_Access;
     Name : String := "";
-    Form : String); -- removed default
+    Form : String) -- removed default
+    renames Text_IO.Text_Streams.Open;
  procedure Open (
     File : in out File_Type;
     Mode : File_Mode;
@@ -3896,7 +4168,8 @@ Ada.Wide_Text_IO.Text_Streams
     Wait : Boolean := False;
     Overwrite : Boolean := True;
     External : IO_Modes.File_External_Spec := IO_Modes.By_Target;
-    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target);
+    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target)
+    renames Text_IO.Text_Streams.Open;
 
 Ada.Wide_Wide_Text_IO
 ---------------------
@@ -3906,7 +4179,7 @@ Ada.Wide_Wide_Text_IO
 .. code-block:: ada
 
  --  type File_Type is limited private;
- type File_Type is new Text_IO.File_Type;
+ subtype File_Type is Text_IO.File_Type;
 
 Ada.Wide_Wide_Text_IO.Editing
 -----------------------------
@@ -3916,7 +4189,7 @@ Ada.Wide_Wide_Text_IO.Editing
 .. code-block:: ada
 
  --  type Picture is private;
- type Picture is new Text_IO.Editing.Picture;
+ subtype Picture is Text_IO.Editing.Picture;
 
 Ada.Wide_Wide_Text_IO.Text_Streams
 ----------------------------------
@@ -3930,7 +4203,8 @@ Ada.Wide_Wide_Text_IO.Text_Streams
     Mode : File_Mode;
     Stream : Stream_Access;
     Name : String := "";
-    Form : String); -- removed default
+    Form : String) -- removed default
+    renames Text_IO.Text_Streams.Open;
  procedure Open (
     File : in out File_Type;
     Mode : File_Mode;
@@ -3940,7 +4214,8 @@ Ada.Wide_Wide_Text_IO.Text_Streams
     Wait : Boolean := False;
     Overwrite : Boolean := True;
     External : IO_Modes.File_External_Spec := IO_Modes.By_Target;
-    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target);
+    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target)
+    renames Text_IO.Text_Streams.Open;
 
 Interfaces
 ----------
@@ -4351,20 +4626,6 @@ Ada.Characters.ASCII.Handling
 
 | There are functions handling only lower-half characters in 16#00# .. 16#7F#.
 
-Ada.Characters.East_Asian_Width
--------------------------------
-
-:file: `a-ceaswi.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-ceaswi.ads>`_
-
-| Unicode property "east asian width".
-
-Ada.Characters.Normalization
-----------------------------
-
-:file: `a-chanor.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-chanor.ads>`_
-
-| This package provides unicode normalization.
-
 Ada.Containers.Access_Holders
 -----------------------------
 
@@ -4773,6 +5034,20 @@ Ada.Strings.Bounded_Wide_Wide_Strings.Functions.Maps
 :file: `a-sbzsfm.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbzsfm.ads>`_
 :instantiation: `Generic_Maps`
 
+Ada.Strings.Composites
+----------------------
+
+:file: `a-strcom.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-strcom.ads>`_
+
+| This package provides unicode normalization.
+
+Ada.Strings.East_Asian_Width
+----------------------------
+
+:file: `a-seaswi.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-seaswi.ads>`_
+
+| Unicode property "east asian width".
+
 Ada.Strings.Functions
 ---------------------
 
@@ -4808,6 +5083,13 @@ Ada.Strings.Generic_Unbounded
 
 :file: `a-stgeun.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgeun.ads>`_
 :reference: `Ada.Strings.Unbounded`
+
+Ada.Strings.Normalization
+-------------------------
+
+:file: `a-strnor.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-strnor.ads>`_
+
+| This package provides unicode normalization.
 
 Ada.Strings.Unbounded_Strings
 -----------------------------
@@ -4996,3 +5278,4 @@ System.Storage_Pools.Unbounded
 :file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/machine-apple-darwin/s-stpoun.ads>`_
 
 | This package provides a separated stogae pool for local scope.
+
