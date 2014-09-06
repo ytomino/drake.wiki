@@ -1992,56 +1992,6 @@ Ada.Strings.UTF_Encoding.Conversions
     Output_BOM : Boolean := False)
     return UTF_16_Wide_String;
 
-Ada.Strings.UTF_Encoding.Strings
---------------------------------
-
-:file: `a-suenst.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suenst.ads>`_
-
-.. code-block:: ada
-
- function Encode (
-    Item : String;
-    Output_BOM : Boolean := False)
-    return UTF_32_Wide_Wide_String
-    renames Conversions.Convert;
-
-.. code-block:: ada
-
- function Decode (Item : UTF_32_Wide_Wide_String) return String;
-
-Ada.Strings.UTF_Encoding.Wide_Strings
--------------------------------------
-
-:file: `a-suewst.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suewst.ads>`_
-
-.. code-block:: ada
-
- function Encode (
-    Item : Wide_String;
-    Output_BOM : Boolean := False)
-    return UTF_32_Wide_Wide_String
-    renames Conversions.Convert;
-
-.. code-block:: ada
-
- function Decode (Item : UTF_32_Wide_Wide_String) return Wide_String;
-
-Ada.Strings.UTF_Encoding.Wide_Wide_Strings
-------------------------------------------
-
-:file: `a-suezst.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suezst.ads>`_
-
-.. code-block:: ada
-
- function Encode (
-    Item : Wide_Wide_String;
-    Output_BOM : Boolean := False)
-    return UTF_32_Wide_Wide_String;
-
-.. code-block:: ada
-
- function Decode (Item : UTF_32_Wide_Wide_String) return Wide_Wide_String;
-
 Ada.Strings.Unbounded
 ---------------------
 
@@ -5039,7 +4989,7 @@ Ada.Strings.Composites
 
 :file: `a-strcom.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-strcom.ads>`_
 
-| This package provides unicode normalization.
+| Unicode composite character handling.
 
 Ada.Strings.East_Asian_Width
 ----------------------------
@@ -5090,6 +5040,12 @@ Ada.Strings.Normalization
 :file: `a-strnor.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-strnor.ads>`_
 
 | This package provides unicode normalization.
+
+Ada.Strings.UTF_Encoding.Generic_Strings
+----------------------------------------
+
+:file: `a-suegst.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suegst.ads>`_
+:reference: `Ada.Strings.UTF_Encoding.Strings`
 
 Ada.Strings.Unbounded_Strings
 -----------------------------
@@ -5196,6 +5152,16 @@ Ada.Unchecked_Reallocation
 :file: `a-uncrea.ads <https://github.com/ytomino/drake/blob/master/source/a-uncrea.ads>`_
 
 | Change the size of the allocated array object.
+
+Ada.Wide_Characters.Latin_1
+---------------------------
+
+:file: `a-wchla1.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-wchla1.ads>`_
+
+Ada.Wide_Wide_Characters.Latin_1
+--------------------------------
+
+:file: `a-zchla1.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-zchla1.ads>`_
 
 Interfaces.C.Char_Pointers
 --------------------------
