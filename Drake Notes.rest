@@ -254,10 +254,10 @@ File_Name by Handle
 
 http://stackoverflow.com/questions/1188757/getting-filename-from-file-descriptor-in-c
 
-Ada.Characters.Iterators?
--------------------------
+Ada.Strings.Iterators
+---------------------
 
-Or Ada.Strings.Fixed.Iterators?
+and Ada.Strings.Wide_Iterators, Wide_Wide_Iterators
 
 Ada.Command_Line.Parser
 -----------------------
@@ -265,33 +265,6 @@ Ada.Command_Line.Parser
 Superset of getopt and GNAT.Command_Line
 
 Iterator-based?
-
-Unify types of Ada.Strings.Maps, Wide_Maps and Wide_Wide_Maps
--------------------------------------------------------------
-
-Character_Set, Wide_Character_Set and Wide_Wide_Character_Set may be able to be unified.
-However, overloaded subprograms may be failed in ACATS.
-
-Make root types into Ada.Characters.Maps and aliases into Strings.Maps to pass ACATS.
-
-Unify types of Ada.Text_IO, Wide_Text_IO and Wide_Wide_Text_IO
---------------------------------------------------------------
-
-???
-
-Incidentally, make root types into Ada.Streams.Text_IO as preelaborate, and Ada.Streams.Text_IO.Standard_Files.
-
-Unify streaming formats of Ada.Containers.Ordered_Sets, Hashed_Sets and Strings.Maps.Character_Set
---------------------------------------------------------------------------------------------------
-
- length { low high }*
-
-Two kinds of containers probably have to use ``'Type_Class``.
-
-Unify streaming formats of Ada.Containers.Ordered_Maps, Hashed_Maps and Strings.Maps.Character_Mapping
-------------------------------------------------------------------------------------------------------
-
- length { key value }*
 
 Use external UCD library
 ------------------------
@@ -304,8 +277,3 @@ Drop FreeBSD7 Support
 ---------------------
 
 posix_spawn and long double math functions are supported from FreeBSD8.
-
-Assume SSE2
------------
-
-All x86_64 CPUs support SSE2.
