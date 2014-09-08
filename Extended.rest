@@ -242,6 +242,8 @@ Ada.Containers
 
 .. code-block:: ada
 
+ function Shift_Left (Value : Hash_Type; Amount : Natural) return Hash_Type;
+ function Shift_Right (Value : Hash_Type; Amount : Natural) return Hash_Type;
  function Rotate_Left (Value : Hash_Type; Amount : Natural) return Hash_Type;
  function Rotate_Right (Value : Hash_Type; Amount : Natural)
     return Hash_Type;
@@ -4641,6 +4643,12 @@ Ada.Containers.Limited_Vectors
 
 :file: `a-colive.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-colive.ads>`_
 
+Ada.Containers.Murmur_Hash_3
+----------------------------
+
+:file: `a-cmuha3.ads <https://github.com/ytomino/drake/blob/master/source/hash/a-cmuha3.ads>`_
+:reference: `MurmurHash3`
+
 Ada.Credentials
 ---------------
 
@@ -5016,6 +5024,12 @@ Ada.Strings.Generic_Bounded
 :file: `a-stgebo.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgebo.ads>`_
 :reference: `Ada.Strings.Bounded`
 
+Ada.Strings.Generic_Equal_Case_Insensitive
+------------------------------------------
+
+:file: `a-sgecin.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sgecin.ads>`_
+:reference: `Ada.Strings.Equal_Case_Insensitive`
+
 Ada.Strings.Generic_Fixed
 -------------------------
 
@@ -5025,14 +5039,32 @@ Ada.Strings.Generic_Fixed
 Ada.Strings.Generic_Hash
 ------------------------
 
-:file: `a-stgeha.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgeha.ads>`_
+:file: `a-stgeha.ads <https://github.com/ytomino/drake/blob/master/source/hash/a-stgeha.ads>`_
 :reference: `Ada.Strings.Hash`
+
+Ada.Strings.Generic_Hash_Case_Insensitive
+-----------------------------------------
+
+:file: `a-sghcin.ads <https://github.com/ytomino/drake/blob/master/source/hash/a-sghcin.ads>`_
+:reference: `Ada.Strings.Hash_Case_Insensitive`
+
+Ada.Strings.Generic_Less_Case_Insensitive
+-----------------------------------------
+
+:file: `a-sglcin.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sglcin.ads>`_
+:reference: `Ada.Strings.Less_Case_Insensitive`
 
 Ada.Strings.Generic_Unbounded
 -----------------------------
 
 :file: `a-stgeun.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgeun.ads>`_
 :reference: `Ada.Strings.Unbounded`
+
+Ada.Strings.Generic_Unbounded.Generic_Hash
+------------------------------------------
+
+:file: `a-sgugha.ads <https://github.com/ytomino/drake/blob/master/source/hash/a-sgugha.ads>`_
+:reference: `Ada.Strings.Unbounded.Hash`
 
 Ada.Strings.Normalization
 -------------------------
