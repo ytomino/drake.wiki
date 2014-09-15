@@ -63,13 +63,17 @@ wmainからのスタートアップに対応、 ``wchar_t **argv`` を受け取�
 Ada.Directories.Information and Hierarchical_File_Names
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-これらはGNATランタイムでは未実装です。実装しました。
+実装しました。
 Windowsでは ``'\'`` と ``'/'`` の両方をセパレータ扱いします。
+
+(GNATランタイムではこれらのパッケージは未実装です。)
 
 64bit file index
 ++++++++++++++++
 
 ファイルポインタは全環境で64ビットです。
+
+(gcc 5.0からGNATランタイムのファイルポインタの扱いも64bitになります)
 
 Do not use stdio of libc
 ++++++++++++++++++++++++
@@ -81,7 +85,8 @@ More "regular"(?) encoding handling
 ***********************************
 
 GNATランタイムではエンコーディングの扱いがでたらめです。
-Ada.Stringは規格通りにLatin-1、かと思えばLatin-9なんかも混じってますし、wcemはJIS系のコードから独自のエスケープ形式まで何をどうしたいのかちょっとわからん混乱具合です。
+Ada.Characters/Stringsは規格通りにLatin-1、かと思えばLatin-9なんかも混じってますし、wcemはJIS系のコードから独自のエスケープ形式まで何をどうしたいのかちょっとわからん混乱具合です。
+POSIX環境下ではLANG=en_US.LATIN1が仮定されており、Windowsでは文字コードをきちんと変換している箇所としていない箇所が混在しています。
 ファイル名も、一部関数はFormパラメータでUTF-8ファイル名を指定できますが、全てというわけではなく、関数によっては素通しかつLatin-1でチェックが入るため、例えばディレクトリにあるファイル一覧をAda.Directories.Searchで列挙しただけで、非Latin-1なファイル名があるとエラーになります。酷いと思います。
 この挙動も酷いのですが、統一されてないのが一番酷いです。
 
@@ -110,8 +115,8 @@ Correct file names and contents handling (Windows)
 More optimization for gcc
 *************************
 
-GNATはgcc以外のバックエンドにも対応しているため、逆にgccへの最適化は甘い。
-Drakeではgccのビルトイン関数をフル活用し、例外処理もgccのzcxに最適化している。(一応Windows用にsjljにも対応済み)
+GNATはgcc以外のバックエンドにも対応しているため、逆にgccへの最適化は甘いところがあります。
+Drakeではgccのビルトイン関数をフル活用し、例外処理もgccのzcxに最適化しています。(一応Windows用にsjljにも対応済み)
 
 More pure functions
 +++++++++++++++++++
@@ -140,15 +145,29 @@ Reference-counted containers
 Ada.Containers以下のコンテナはだいたい全て参照カウンタで変数間で共有できます。
 のであんまりコピーを気にしなくていいです。
 
+(GNATランタイムではUnbounded_StringとIndefinite_Holdersのみ)
+
 In-place merge sort
 +++++++++++++++++++
 
-配列のソートはin-place merge sortです。(GNATランタイムはヒープソート)
+配列のソートはin-place merge sortです。
+
+(GNATランタイムではヒープソート)
 
 Arne Andersson tree
 +++++++++++++++++++
 
-二分木はAA木です。(GNATランタイムは赤黒木)
+二分木はAA木です。
+
+(GNATランタイムでは赤黒木)
+
+MurmurHash3
++++++++++++
+
+ハッシュ関数はMurmurHash3です。
+また、Hash, Wide_Hash, Wide_Wide_Hashは同じテキストのUTF-8, UTF-16, UTF-32表現に対して同じ値を返します。
+
+(GNATランタイムはSDBMで使われているアルゴリズムを使用しています)
 
 non-GPL license (not yet decided)
 *********************************
