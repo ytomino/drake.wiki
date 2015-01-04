@@ -121,6 +121,6 @@ Use ``-m32`` or ``-m64`` option of gcc *and gnatmake*. ::
 Compile examples with Address Sanitizer
 +++++++++++++++++++++++++++++++++++++++
 
-Specify ``CFLAGS`` for gcc and ``LFLAGS`` for gnatlink.
+Specify ``CFLAGS`` for gcc and ``LFLAGS`` for gnatlink. ::
 
  $ make CFLAGS=-fsanitize=address LFLAGS=-lasan
