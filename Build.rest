@@ -117,3 +117,10 @@ Compile examples into 32bit binary in 64bit OS (and vice versa)
 Use ``-m32`` or ``-m64`` option of gcc *and gnatmake*. ::
 
  $ make GCC="gcc -m32" GNATMAKE="gnatmake -m32" ...
+
+Compile examples with Address Sanitizer
++++++++++++++++++++++++++++++++++++++++
+
+Specify ``CFLAGS`` for gcc and ``LFLAGS`` for gnatlink.
+
+ $ make CFLAGS=-fsanitize=address LFLAGS=-lasan
