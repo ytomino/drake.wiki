@@ -16,7 +16,7 @@
 
 **Alternative step 2.** Or install [[headmaster|https://github.com/ytomino/headmaster]] to translate headers at build time.
 
-If lucky and miracle, it may be possible to use drake on untested environments (like \*BSD other than FreeBSD that I use), but it will be difficult and adjustments may have to be made.
+If you are feeling lucky it may be possible to use drake on untested environments (like \*BSD other than FreeBSD that I use), but it will be difficult and adjustments may have to be made.
 
 2. Build drake
 **************
