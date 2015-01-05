@@ -5,26 +5,19 @@
 
 **Step 1.** Clone this repository.
 
-Use git ::
-
  git clone git://github.com/ytomino/drake.git # for gcc-4.8
  git clone git://github.com/ytomino/drake.git -b gcc-4.7 # for old gcc
 
-*Attention, please...*
-I beg your pardon...
-I sometimes rebase this repository to reformat old commits to merge into branches for old gcc, or more worthless reasons (ex. fix typo of commit messages)...
-If you look the message ``(forced update)`` when ``git fetch`` or ``git pull``, please type ``git reset origin/master``.
+*Attention, I sometimes reformat old commits to merge branches for old gcc, or other more trivial reasons (like fixing typos)...*
+If you see the message ``(forced update)`` when using commands like ``git fetch`` or ``git pull`` using ``git reset origin/master`` may fix the issue.
 
-**Alternative step 1.** Or click "Download ZIP" button in github.
+**Alternative step 1.** Or click the "Download ZIP" button in github.
 
 **Step 2.** Download [[pre-translated headers|Pre-translated-headers]] for your environment.
 
 **Alternative step 2.** Or install [[headmaster|https://github.com/ytomino/headmaster]] to translate headers at build time.
 
-It's a small possibility of miracle that drake works on your environment that I have not tried.
-But it's harder.
-
-For example, drake may work at another BSD, if lucky.
+It may be possible to use drake on untested environments (like BSD), but it will be difficult and adjustments may have to be made.
 
 2. Build drake
 **************
@@ -37,9 +30,7 @@ Run make in ``source`` directory of drake ::
 
 The mechanism of exception handling:
 
-It of the runtime library should be matched to it of your compiler.
-In drake, the default mechanism of exception handling is setjmp-and-longjmp (SjLj) for 32bit Windows, Win64 SEH for 64bit Windows, or Dwarf2 (ZCX) for other platforms.
-If you are using i686-w64-mingw32-gcc, check ``gcc -v`` and search the configure flag ``--disable-sjlj-exceptions`` or ``--enable-sjlj-exceptions``. And add ``EH=zcx`` if your gcc is configured to use ZCX.
+The runtime library should be matched to your compiler version. In drake, the default mechanism of exception handling is setjmp-and-longjmp (SjLj) for 32bit Windows, Win64 SEH for 64bit Windows, or Dwarf2 (ZCX) for other platforms. If you are using i686-w64-mingw32-gcc, check ``gcc -v`` and search the configure flag ``--disable-sjlj-exceptions`` or ``--enable-sjlj-exceptions``. Add ``EH=zcx`` if your gcc is configured to use ZCX.
 
 The makefile has some options.
 
@@ -52,14 +43,14 @@ Cross compile
 
 At first, setup binutils and gcc for the target environment.
 
-And then, add ``TARGET`` variable to make drake. For example ::
+Then, add ``TARGET`` variable to make drake. For example ::
 
  $ make -C ~/Downloads/drake/source \ # drake source path
    TARGET=i686-pc-freebsd7 \ # target triplet
    IMPORTDIR=~/Downloads/i686-pc-freebsd7 \ # translated headers path
    RTSDIR=$PWD/rts-drake-freebsd # destination path
 
-If headmaster is installed, header files would be translated extempore. It's simpler, but spends more time. ::
+If the headmaster is installed, header files will be translated automatically. It's more simpler, but takes longer. ::
 
  $ make -C ~/Downloads/drake/source \ # drake source path
    TARGET=i686-pc-freebsd7 \ # target triplet
@@ -67,8 +58,8 @@ If headmaster is installed, header files would be translated extempore. It's sim
 
 In this case, ``i686-pc-freebsd7-gcc`` and ``i686-pc-freebsd7-ar`` would be used.
 
-Compile into 32bit binary in 64bit OS (and vice versa)
-++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Compile into a 32 bit binary in a 64 bit OS (and vice versa)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Use ``-m32`` or ``-m64`` option of gcc. ::
 
@@ -100,19 +91,19 @@ Or specify ``IMPORTDIR`` variable. ::
  $ cd ~/Downloads/drake/examples
  $ make IMPORTDIR=~/Downloads/i686-apple-darwin9 # already unarchived
 
-If headmaster is installed, header files would be translated extempore. It's simpler, but spends more time. ::
+If the headmaster is installed, header files will be translated automatically. It's more simpler, but takes longer. ::
 
  $ cd ~/Downloads/drake/examples
  $ make
 
 All object files of drake runtime and examples would be built in ``examples/(triplet).build`` directory.
 
- You may feel that full path in error messages are too long and eyesores. One technique to fold ``$PWD/`` to ``./`` is ::
+ You may feel that having the full path in error messages is cumbersome. One technique to fold ``$PWD/`` to ``./`` is ::
 
   make 2>&1 | sed s/`echo $PWD/ | sed s/\\\\\//\\\\\\\\\\\\//g`/.\\//g
 
-Compile examples into 32bit binary in 64bit OS (and vice versa)
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Compile examples into a 32 bit binary in a 64 bit OS (and vice versa)
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Use ``-m32`` or ``-m64`` option of gcc *and gnatmake*. ::
 
