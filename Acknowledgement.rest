@@ -1,7 +1,1 @@
-===============
-Acknowledgement
-===============
-
-Thanks [[@AdaDoom3|https://github.com/AdaDoom3]] for editing this wiki!
-
-Thanks for making such a great project ;)
+Thanks [[Justin Squirek|https://github.com/AdaDoom3]] for fixing my bad English!
