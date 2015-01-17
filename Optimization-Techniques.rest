@@ -126,6 +126,13 @@ Good: ``Good : constant T := (A => 100, B => 0); -- the initial value of B is un
 
 Because dynamic elaboration code would be generated in the bad case.
 
+Do not add aliased to constant if its access value is unnecessary
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+"aliased" prevents the constant object from being true read-only.
+
+Please see the comment in gcc/ada/freeze.adb.
+
 Use aliased parameters instead of anonymous access parameters
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
