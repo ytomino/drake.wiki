@@ -1,0 +1,15 @@
+This is a crime of conscience.
+
+.. code-block:: ada
+
+ --- gcc/ada/freeze.adb
+ +++ gcc/ada/freeze.adb
+ @@ -4117,7 +4117,7 @@ package body Freeze is
+                 if (Is_Aliased (E) or else Is_Aliased (Etype (E)))
+                   and then not Is_Internal_Name (Chars (E))
+                 then
+ -                  Set_Is_True_Constant (E, False);
+ +                  null; -- Set_Is_True_Constant (E, False);
+                 end if;
+  
+                 --  If the object needs any kind of default initialization, an
