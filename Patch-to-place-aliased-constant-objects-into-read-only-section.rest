@@ -1,15 +1,16 @@
-This is a crime of conscience.
+This is a crime of conscience, and fixed at gcc-5. This patch backports it into gcc-4.9.
 
 .. code-block:: ada
 
  --- gcc/ada/freeze.adb
  +++ gcc/ada/freeze.adb
- @@ -4117,7 +4117,7 @@ package body Freeze is
-                 if (Is_Aliased (E) or else Is_Aliased (Etype (E)))
+ @@ -4114,7 +4114,8 @@ package body Freeze is
+                 --  that if we deliberately set Is_True_Constant for an internal
+                 --  entity, e.g. a dispatch table entry, then we mean it.
+  
+ -               if (Is_Aliased (E) or else Is_Aliased (Etype (E)))
+ +               if Ekind (E) /= E_Constant
+ +                 and then (Is_Aliased (E) or else Is_Aliased (Etype (E)))
                    and then not Is_Internal_Name (Chars (E))
                  then
- -                  Set_Is_True_Constant (E, False);
- +                  null; -- Set_Is_True_Constant (E, False);
-                 end if;
-  
-                 --  If the object needs any kind of default initialization, an
+                    Set_Is_True_Constant (E, False);
