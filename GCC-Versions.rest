@@ -80,6 +80,21 @@ What's new in gcc-4.9
   - Type-conversion from a full-view of private type to a derived type declared outside of the package.
   - predicates(?)
 
+What's new in gcc-5
++++++++++++++++++++
+
+- new intrinsic functions Compilation_Date and Compilation_Time
+- new builtin functions __builtin_add_overflow and similar operations
+- pragma No_Tagged_Streams
+- pragma Restrictions (No_Multiple_Elaboration)
+- integer overflow checking is defaulted
+- bug fixed:
+  
+  - static predicates for real and string types are now fully implemented.
+  - renaming generic intrinsic subprogram is fixed.
+  - pragma Provide_Shift_Operators is fixed.
+  - `not primitive but class-wide function is allowed for Default_Iterator. <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=62205>`_
+
 Unresolved problems
 *******************
 
