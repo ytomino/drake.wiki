@@ -32,6 +32,7 @@ Welcome to the drake wiki!
     + [[Patch to place aliased constant objects into read-only section]]
 
   - [[Drake Notes|Drake-Notes]]
+  - [[Unimplemented required entities]]
   - [[Known Issues and Limitations|Known-Issues-and-Limitations]]
   - [[Optimization Techniques|Optimization-Techniques]]
   - [[License|License]]
