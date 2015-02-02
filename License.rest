@@ -1,6 +1,3 @@
-License
-=======
-
 Translated headers by automatic have same license of original header files.
 
 - Darwin headers are *Apple Public Source License Version 2.0*.
