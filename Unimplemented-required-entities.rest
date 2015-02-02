@@ -1,0 +1,131 @@
+.. contents::
+
+RE_Set_Deadline
+---------------
+
+``Ada.Dispatching.EDF`` が未実装。taskingなので後回し。
+
+RE_Set_Handler, RE_Timing_Event
+-------------------------------
+
+``Ada.Real_Time.Timing_Events`` が未実装。taskingなので後回し。
+
+RO_SU_Super_String, RO_WI_Super_String, RO_WW_Super_String
+----------------------------------------------------------
+
+パッケージ構成が違うので ``Ada.Strings.Superbounded``, ``Ada.Strings.Wide_Superbounded``, ``Ada.Strings.Wide_Wide_Superbounded`` で型を宣言するのが難しい。
+subtypeを使った別名ではダメ。
+警告の判定にしか使われてないので実装する必要もなさげ。
+
+RE_Create_AST_Handler
+---------------------
+
+For use on VMS only.
+VMS is not a target of drake.
+
+RE_Big_Abs, RE_Big_Add .. RE_From_Bignum
+----------------------------------------------------
+
+For ``ragma Overflow_Mode (Eliminated);``.
+
+RE_Bswap_16, RE_Bswap_32, RE_Bswap_64
+-------------------------------------
+
+For reversed scalar storage order.
+
+RE_Checked_Pool
+---------------
+
+``System.Checked_Pools.Checked_Pool`` から派生したストレージプールを使うアクセス型を使うと、自動で ``Dereference`` が呼ばれる。
+
+RE_Str_Concat_2, RE_Str_Concat_3 .. RE_Str_Concat_9
+---------------------------------------------------
+
+``-O0`` の時しか使われない。
+無くてもインラインで文字列を結合するコードが生成されるので問題ない。
+むしろ無い方が最適化できる。
+
+RE_Str_Concat_Bounds_2, RE_Str_Concat_Bounds_3 .. RE_Str_Concat_Bounds_9
+------------------------------------------------------------------------
+
+同上。
+
+RE_Get_Active_Partition_Id, RE_Get_Local_Partition_Id .. RE_Any_Container_Ptr
+-----------------------------------------------------------------------------
+
+Distributedなので後回し。
+
+RE_Local_Raise
+--------------
+
+``raise`` 文の使用箇所にフックを埋め込む機能。
+無い方が最適化できる。
+
+RE_Attr_IEEE_Long, RE_Fat_IEEE_Long .. RE_Fat_IEEE_Short
+--------------------------------------------------------
+
+浮動小数点数がIEEE準拠でない環境用。
+
+RE_Attr_VAX_D_Float, RE_Fat_VAX_D .. RE_Fat_VAX_G
+-------------------------------------------------
+
+浮動小数点数がVAX準拠な環境用。
+
+RE_Expon_LLF
+------------
+
+For ``Dimension_System``.
+
+RE_Mantissa_Value
+-----------------
+
+For ``'Mantissa``. 
+**必要。**
+
+RE_Bits_17, RE_Get_17 .. RE_Set_63
+----------------------------------
+
+**必要。**
+しかし量がですね……。
+
+RE_DSA_Implementation, RE_PCS_Version .. RE_Get_RAS_Info
+--------------------------------------------------------
+
+Distributedなので後回し。
+
+RE_Global_Pool_32_Object
+------------------------
+
+For use on VMS only.
+VMS is not a target of drake.
+
+RE_Do_Apc, RE_Do_Rpc .. RE_Tk_Union
+-----------------------------------
+
+Distributedなので後回し。
+
+RE_IS_Is1, RE_IS_Is2 .. RE_IS_Ill
+---------------------------------
+
+For ``pragma Initialize_Scalars``.
+
+RE_D, RE_F .. RE_Valid_G
+------------------------
+
+浮動小数点数がVAX準拠な環境用。
+
+RE_Register_VMS_Exception
+-------------------------
+
+For use on VMS only.
+VMS is not a target of drake.
+
+RE_Dispatching_Domain
+---------------------
+
+``System.Multiprocessors.Dispatching_Domains`` が未実装。taskingなので後回し。
+
+RE_Activate_Restricted_Tasks, RE_Complete_Restricted_Activation .. RE_Restricted_Terminated
+-------------------------------------------------------------------------------------------
+
+For ``pragma Profile (Restricted);``.
