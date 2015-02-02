@@ -76,12 +76,6 @@ RE_Expon_LLF
 
 For ``Dimension_System``.
 
-RE_Mantissa_Value
------------------
-
-For ``'Mantissa``. 
-**必要。**
-
 RE_Bits_17, RE_Get_17 .. RE_Set_63
 ----------------------------------
 
