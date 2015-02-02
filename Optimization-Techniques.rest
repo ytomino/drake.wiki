@@ -143,6 +143,13 @@ An aliased parameters does not.
 Statements/Expressions
 **********************
 
+Right operand of "rem" should be unsigned
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+If right operand can be negative, implicit jump is generated for the case of right operand = -1.
+
+For example, there are ``X, Y : Integer;``, ``X rem Natural (Y)`` is better than ``X rem Y`` if you can assume ``Y >= 0``.
+
 __builtin_clz
 ^^^^^^^^^^^^^
 
