@@ -211,6 +211,38 @@ Ada.Characters.Conversions
     Item : out Wide_Wide_String;
     Last : out Natural);
 
+| Max lengthes of each one multi-byte character, and the rates of expansion.
+
+.. code-block:: ada
+
+ Max_Length_In_String : constant := 6;
+ Max_Length_In_Wide_String : constant := 2;
+ Max_Length_In_Wide_Wide_String : constant := 1;
+ Expanding_From_String_To_Wide_String : constant := 1;
+ Expanding_From_String_To_Wide_Wide_String : constant := 1;
+ Expanding_From_Wide_String_To_String : constant := 3;
+ Expanding_From_Wide_String_To_Wide_Wide_String : constant := 1;
+ Expanding_From_Wide_Wide_String_To_String : constant := 6;
+ Expanding_From_Wide_Wide_String_To_Wide_String : constant := 2;
+ Expanding_From_String_To_UTF_8 : constant := 1;
+ Expanding_From_String_To_UTF_16 : constant := 1;
+ Expanding_From_String_To_UTF_32 : constant := 1;
+ Expanding_From_Wide_String_To_UTF_8 : constant := 3;
+ Expanding_From_Wide_String_To_UTF_16 : constant := 1;
+ Expanding_From_Wide_String_To_UTF_32 : constant := 1;
+ Expanding_From_Wide_Wide_String_To_UTF_8 : constant := 6;
+ Expanding_From_Wide_Wide_String_To_UTF_16 : constant := 2;
+ Expanding_From_Wide_Wide_String_To_UTF_32 : constant := 1;
+ Expanding_From_UTF_8_To_String : constant := 1;
+ Expanding_From_UTF_8_To_Wide_String : constant := 1;
+ Expanding_From_UTF_8_To_Wide_Wide_String : constant := 1;
+ Expanding_From_UTF_16_To_String : constant := 3;
+ Expanding_From_UTF_16_To_Wide_String : constant := 1;
+ Expanding_From_UTF_16_To_Wide_Wide_String : constant := 1;
+ Expanding_From_UTF_32_To_String : constant := 6;
+ Expanding_From_UTF_32_To_Wide_String : constant := 2;
+ Expanding_From_UTF_32_To_Wide_Wide_String : constant := 1;
+
 Ada.Characters.Handling
 -----------------------
 
@@ -232,6 +264,22 @@ Ada.Characters.Latin_1
 :file: `a-chlat1.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-chlat1.ads>`_
 
 | These constants are stored as UTF-8, not Character but String.
+
+Ada.Command_Line
+----------------
+
+:file: `a-comlin.ads <https://github.com/ytomino/drake/blob/master/source/environment/a-comlin.ads>`_
+
+| The iterator.
+
+.. code-block:: ada
+
+ function Has_Element (Position : Natural) return Boolean;
+ package Iterator_Interfaces is
+    new Ada.Iterator_Interfaces (Natural, Has_Element);
+ function Iterate return Iterator_Interfaces.Reversible_Iterator'Class;
+ function Iterate (First : Positive; Last : Natural)
+    return Iterator_Interfaces.Reversible_Iterator'Class;
 
 Ada.Containers
 --------------
@@ -879,6 +927,15 @@ Ada.Directories
     Source_Name : String;
     Target_Name : String;
     Overwrite : Boolean := True);
+
+| Overwrite a target file with another source file, and delete the source if it succeeded.
+| Replace_File try to preserve attributes of the target unlike Rename.
+
+.. code-block:: ada
+
+ procedure Replace_File (
+    Source_Name : String;
+    Target_Name : String);
 
 | Create a symbolic link.
 
@@ -4578,6 +4635,21 @@ Ada.Characters.ASCII.Handling
 
 | There are functions handling only lower-half characters in 16#00# .. 16#7F#.
 
+Ada.Command_Line.Generic_Parsing
+--------------------------------
+
+:file: `a-clgepa.ads <https://github.com/ytomino/drake/blob/master/source/environment/a-clgepa.ads>`_
+
+| Command line parser for any lists.
+
+Ada.Command_Line.Parsing
+------------------------
+
+:file: `a-colipa.ads <https://github.com/ytomino/drake/blob/master/source/environment/a-colipa.ads>`_
+:instantiation: `Generic_Parsing`
+
+| Command line parser.
+
 Ada.Containers.Access_Holders
 -----------------------------
 
@@ -5276,4 +5348,3 @@ System.Storage_Pools.Unbounded
 :file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/machine-apple-darwin/s-stpoun.ads>`_
 
 | This package provides a separated stogae pool for local scope.
-
