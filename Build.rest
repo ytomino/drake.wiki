@@ -102,9 +102,9 @@ All object files of drake runtime and examples would be built in ``examples/(tri
 Compile examples into a 32 bit binary in a 64 bit OS (and vice versa)
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Use ``-m32`` or ``-m64`` option of gcc *and gnatmake*. ::
+Use ``-m32`` or ``-m64`` option of gcc. ::
 
- $ make GCC="gcc -m32" GNATMAKE="gnatmake -m32" ...
+ $ make GCC="gcc -m32"
 
 Compile examples with Address Sanitizer
 +++++++++++++++++++++++++++++++++++++++
