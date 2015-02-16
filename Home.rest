@@ -37,6 +37,7 @@ Welcome to the drake wiki!
   - [[Optimization Techniques|Optimization-Techniques]]
   - [[License|License]]
 
+* [[Debugging with GDB]]
 * Using drake with other Ada libraries
 
   - [[With Aunit]]
