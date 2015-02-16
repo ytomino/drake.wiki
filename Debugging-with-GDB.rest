@@ -1,0 +1,44 @@
+.. contents::
+
+catch exception
+---------------
+
+The simple form of ``catch exception`` works.
+It makes simply a breakpoint of ``__gnat_debug_raise_exception``.
+
+The command with an exception name, ``catch exception EXCEPTION_NAME`` does not work.
+But, it isn't drake's problem. It works only with not official gcc but GNAT-GPL.
+
+In Mac OS X, add ``-readnow`` switch to gdb.
+
+For example: ::
+
+ % gdb -readnow bin/exception3                   
+ GNU gdb (GDB) 7.8
+ Copyright (C) 2014 Free Software Foundation, Inc.
+ License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+ This is free software: you are free to change and redistribute it.
+ There is NO WARRANTY, to the extent permitted by law.  Type "show copying"
+ and "show warranty" for details.
+ This GDB was configured as "x86_64-apple-darwin10.8.0".
+ Type "show configuration" for configuration details.
+ For bug reporting instructions, please see:
+ <http://www.gnu.org/software/gdb/bugs/>.
+ Find the GDB manual and other documentation resources online at:
+ <http://www.gnu.org/software/gdb/documentation/>.
+ For help, type "help".
+ Type "apropos word" to search for commands related to "word"...
+ Reading symbols from bin/exception3...expanding to full symbols...done.
+ (gdb) catch exception
+ Catchpoint 1: all Ada exceptions
+ (gdb) info b
+ Num     Type           Disp Enb Address            What
+ 1       breakpoint     keep y   0x0000000100004f17 all Ada exceptions
+ (gdb) r
+ Starting program: /Users/yt/projects/drake/examples/x86_64-apple-darwin10.build/exception3 
+ warning: ...
+ 
+ Catchpoint 1, PROGRAM_ERROR at 0x0000000100003ba6 in _ada_exception3 ()
+     at exception3.adb:4
+ 4		raise Program_Error;
+ (gdb)
