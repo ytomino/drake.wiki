@@ -276,6 +276,7 @@ And link it. ::
 
  % gcc -c noeh.ads
  % gnatmake --RTS=$DRAKE_RTS nop -largs -dead_strip noeh.o
+ % nm nop
  0000000100000de6 s  stub helpers
  0000000100001050 D _NXArgc
  0000000100001058 D _NXArgv
