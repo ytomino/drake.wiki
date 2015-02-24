@@ -929,7 +929,7 @@ Ada.Directories
     Overwrite : Boolean := True);
 
 | Overwrite a target file with another source file, and delete the source if it succeeded.
-| Replace_File try to preserve attributes of the target unlike Rename.
+| Replace_File tries to preserve attributes of the target unlike Rename.
 
 .. code-block:: ada
 
@@ -1140,6 +1140,32 @@ Ada.Exceptions
 .. code-block:: ada
 
  procedure Unchecked_Reraise_Occurrence (X : Exception_Occurrence);
+
+| Effective alternatives of: begin raise E; when X : E => Save_Occurrence (Target, X); end;
+
+.. code-block:: ada
+
+ procedure Save_Exception (
+    Target : out Exception_Occurrence;
+    E : Exception_Id;
+    Message : String := "")
+    with Import, Convention => Ada,
+       External_Name => "__drake_save_exception";
+ procedure Save_Exception_From_Here (
+    Target : out Exception_Occurrence;
+    E : Exception_Id;
+    File : String := Debug.File;
+    Line : Integer := Debug.Line)
+    with Import, Convention => Ada,
+       External_Name => "__drake_save_exception_from_here";
+ procedure Save_Exception_From_Here (
+    Target : out Exception_Occurrence;
+    E : Exception_Id;
+    File : String := Debug.File;
+    Line : Integer := Debug.Line;
+    Message : String)
+    with Import, Convention => Ada,
+       External_Name => "__drake_save_exception_from_here_with";
 
 Ada.Interrupts
 --------------
@@ -5094,49 +5120,49 @@ Ada.Strings.Generic_Bounded
 ---------------------------
 
 :file: `a-stgebo.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgebo.ads>`_
-:reference: `Ada.Strings.Bounded`
+:reference: `rings.Bounded`
 
 Ada.Strings.Generic_Equal_Case_Insensitive
 ------------------------------------------
 
 :file: `a-sgecin.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sgecin.ads>`_
-:reference: `Ada.Strings.Equal_Case_Insensitive`
+:reference: `rings.Equal_Case_Insensitive`
 
 Ada.Strings.Generic_Fixed
 -------------------------
 
 :file: `a-stgefi.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgefi.ads>`_
-:reference: `Ada.Strings.Fixed`
+:reference: `rings.Fixed`
 
 Ada.Strings.Generic_Hash
 ------------------------
 
 :file: `a-stgeha.ads <https://github.com/ytomino/drake/blob/master/source/hash/a-stgeha.ads>`_
-:reference: `Ada.Strings.Hash`
+:reference: `rings.Hash`
 
 Ada.Strings.Generic_Hash_Case_Insensitive
 -----------------------------------------
 
 :file: `a-sghcin.ads <https://github.com/ytomino/drake/blob/master/source/hash/a-sghcin.ads>`_
-:reference: `Ada.Strings.Hash_Case_Insensitive`
+:reference: `rings.Hash_Case_Insensitive`
 
 Ada.Strings.Generic_Less_Case_Insensitive
 -----------------------------------------
 
 :file: `a-sglcin.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sglcin.ads>`_
-:reference: `Ada.Strings.Less_Case_Insensitive`
+:reference: `rings.Less_Case_Insensitive`
 
 Ada.Strings.Generic_Unbounded
 -----------------------------
 
 :file: `a-stgeun.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgeun.ads>`_
-:reference: `Ada.Strings.Unbounded`
+:reference: `rings.Unbounded`
 
 Ada.Strings.Generic_Unbounded.Generic_Hash
 ------------------------------------------
 
 :file: `a-sgugha.ads <https://github.com/ytomino/drake/blob/master/source/hash/a-sgugha.ads>`_
-:reference: `Ada.Strings.Unbounded.Hash`
+:reference: `rings.Unbounded.Hash`
 
 Ada.Strings.Normalization
 -------------------------
@@ -5149,7 +5175,7 @@ Ada.Strings.UTF_Encoding.Generic_Strings
 ----------------------------------------
 
 :file: `a-suegst.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suegst.ads>`_
-:reference: `Ada.Strings.UTF_Encoding.Strings`
+:reference: `rings.UTF_Encoding.Strings`
 
 Ada.Strings.Unbounded_Strings
 -----------------------------
@@ -5277,7 +5303,7 @@ Interfaces.C.Generic_Strings
 ----------------------------
 
 :file: `i-cgestr.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/i-cgestr.ads>`_
-:reference: `Interfaces.C.Strings`
+:reference: `aces.C.Strings`
 
 Interfaces.C.WChar_Pointers
 ---------------------------
@@ -5301,7 +5327,6 @@ System.Address_To_Constant_Access_Conversions
 ---------------------------------------------
 
 :file: `s-atcaco.ads <https://github.com/ytomino/drake/blob/master/source/s-atcaco.ads>`_
-:reference: `AI05-0002-1`
 
 | This is an implementation of Robert I. Eachus's plan in AI05-0002-1.
 
@@ -5309,7 +5334,6 @@ System.Address_To_Named_Access_Conversions
 ------------------------------------------
 
 :file: `s-atnaco.ads <https://github.com/ytomino/drake/blob/master/source/s-atnaco.ads>`_
-:reference: `AI05-0002-1`
 
 | This is an implementation of Robert I. Eachus's plan in AI05-0002-1.
 
@@ -5317,7 +5341,6 @@ System.Initialization
 ---------------------
 
 :file: `s-initia.ads <https://github.com/ytomino/drake/blob/master/source/s-initia.ads>`_
-:reference: `AI05-0001-1`
 
 | This is an implementation of Matthew Heaney's plan in AI05-0001-1.
 
@@ -5348,3 +5371,4 @@ System.Storage_Pools.Unbounded
 :file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/machine-apple-darwin/s-stpoun.ads>`_
 
 | This package provides a separated stogae pool for local scope.
+
