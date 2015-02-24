@@ -1000,11 +1000,7 @@ Ada.Directories
 .. code-block:: ada
 
  --  type Search_Type is limited private;
- type Search_Type is tagged limited private
-    with
-       Constant_Indexing => Constant_Reference,
-       Default_Iterator => Iterate,
-       Iterator_Element => Directory_Entry_Type;
+ type Search_Type is tagged limited private;
 
 .. code-block:: ada
 
@@ -1042,8 +1038,7 @@ Ada.Directories
  function Element (Container : Search_Type'Class; Position : Cursor)
     return Directory_Entry_Type;
  type Constant_Reference_Type (
-    Element : not null access constant Directory_Entry_Type) is null record
-    with Implicit_Dereference => Element;
+    Element : not null access constant Directory_Entry_Type) is null record;
  function Constant_Reference (
     Container : aliased Search_Type;
     Position : Cursor)
@@ -1148,24 +1143,18 @@ Ada.Exceptions
  procedure Save_Exception (
     Target : out Exception_Occurrence;
     E : Exception_Id;
-    Message : String := "")
-    with Import, Convention => Ada,
-       External_Name => "__drake_save_exception";
+    Message : String := "");
  procedure Save_Exception_From_Here (
     Target : out Exception_Occurrence;
     E : Exception_Id;
     File : String := Debug.File;
-    Line : Integer := Debug.Line)
-    with Import, Convention => Ada,
-       External_Name => "__drake_save_exception_from_here";
+    Line : Integer := Debug.Line);
  procedure Save_Exception_From_Here (
     Target : out Exception_Occurrence;
     E : Exception_Id;
     File : String := Debug.File;
     Line : Integer := Debug.Line;
-    Message : String)
-    with Import, Convention => Ada,
-       External_Name => "__drake_save_exception_from_here_with";
+    Message : String);
 
 Ada.Interrupts
 --------------
@@ -4257,7 +4246,7 @@ Interfaces
 
 :file: `interfac.ads <https://github.com/ytomino/drake/blob/master/source/interfac.ads>`_
 
-| Builtin-functions of gcc.
+| Builtin-functions of gcc.;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 Interfaces.C
 ------------
@@ -5120,49 +5109,49 @@ Ada.Strings.Generic_Bounded
 ---------------------------
 
 :file: `a-stgebo.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgebo.ads>`_
-:reference: `rings.Bounded`
+:reference: `Ada.Strings.Bounded`
 
 Ada.Strings.Generic_Equal_Case_Insensitive
 ------------------------------------------
 
 :file: `a-sgecin.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sgecin.ads>`_
-:reference: `rings.Equal_Case_Insensitive`
+:reference: `Ada.Strings.Equal_Case_Insensitive`
 
 Ada.Strings.Generic_Fixed
 -------------------------
 
 :file: `a-stgefi.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgefi.ads>`_
-:reference: `rings.Fixed`
+:reference: `Ada.Strings.Fixed`
 
 Ada.Strings.Generic_Hash
 ------------------------
 
 :file: `a-stgeha.ads <https://github.com/ytomino/drake/blob/master/source/hash/a-stgeha.ads>`_
-:reference: `rings.Hash`
+:reference: `Ada.Strings.Hash`
 
 Ada.Strings.Generic_Hash_Case_Insensitive
 -----------------------------------------
 
 :file: `a-sghcin.ads <https://github.com/ytomino/drake/blob/master/source/hash/a-sghcin.ads>`_
-:reference: `rings.Hash_Case_Insensitive`
+:reference: `Ada.Strings.Hash_Case_Insensitive`
 
 Ada.Strings.Generic_Less_Case_Insensitive
 -----------------------------------------
 
 :file: `a-sglcin.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sglcin.ads>`_
-:reference: `rings.Less_Case_Insensitive`
+:reference: `Ada.Strings.Less_Case_Insensitive`
 
 Ada.Strings.Generic_Unbounded
 -----------------------------
 
 :file: `a-stgeun.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgeun.ads>`_
-:reference: `rings.Unbounded`
+:reference: `Ada.Strings.Unbounded`
 
 Ada.Strings.Generic_Unbounded.Generic_Hash
 ------------------------------------------
 
 :file: `a-sgugha.ads <https://github.com/ytomino/drake/blob/master/source/hash/a-sgugha.ads>`_
-:reference: `rings.Unbounded.Hash`
+:reference: `Ada.Strings.Unbounded.Hash`
 
 Ada.Strings.Normalization
 -------------------------
@@ -5175,7 +5164,7 @@ Ada.Strings.UTF_Encoding.Generic_Strings
 ----------------------------------------
 
 :file: `a-suegst.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suegst.ads>`_
-:reference: `rings.UTF_Encoding.Strings`
+:reference: `Ada.Strings.UTF_Encoding.Strings`
 
 Ada.Strings.Unbounded_Strings
 -----------------------------
@@ -5303,7 +5292,7 @@ Interfaces.C.Generic_Strings
 ----------------------------
 
 :file: `i-cgestr.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/i-cgestr.ads>`_
-:reference: `aces.C.Strings`
+:reference: `Interfaces.C.Strings`
 
 Interfaces.C.WChar_Pointers
 ---------------------------
@@ -5327,6 +5316,7 @@ System.Address_To_Constant_Access_Conversions
 ---------------------------------------------
 
 :file: `s-atcaco.ads <https://github.com/ytomino/drake/blob/master/source/s-atcaco.ads>`_
+:reference: `AI05-0002-1`
 
 | This is an implementation of Robert I. Eachus's plan in AI05-0002-1.
 
@@ -5334,6 +5324,7 @@ System.Address_To_Named_Access_Conversions
 ------------------------------------------
 
 :file: `s-atnaco.ads <https://github.com/ytomino/drake/blob/master/source/s-atnaco.ads>`_
+:reference: `AI05-0002-1`
 
 | This is an implementation of Robert I. Eachus's plan in AI05-0002-1.
 
@@ -5341,6 +5332,7 @@ System.Initialization
 ---------------------
 
 :file: `s-initia.ads <https://github.com/ytomino/drake/blob/master/source/s-initia.ads>`_
+:reference: `AI05-0001-1`
 
 | This is an implementation of Matthew Heaney's plan in AI05-0001-1.
 
