@@ -4251,7 +4251,7 @@ Interfaces
 
 :file: `interfac.ads <https://github.com/ytomino/drake/blob/master/source/interfac.ads>`_
 
-| Builtin-functions of gcc.;
+| Builtin-functions of gcc.
 
 Interfaces.C
 ------------
