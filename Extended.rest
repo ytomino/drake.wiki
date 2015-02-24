@@ -1000,7 +1000,11 @@ Ada.Directories
 .. code-block:: ada
 
  --  type Search_Type is limited private;
- type Search_Type is tagged limited private;
+ type Search_Type is tagged limited private
+    with
+       Constant_Indexing => Constant_Reference,
+       Default_Iterator => Iterate,
+       Iterator_Element => Directory_Entry_Type;
 
 .. code-block:: ada
 
@@ -1038,7 +1042,8 @@ Ada.Directories
  function Element (Container : Search_Type'Class; Position : Cursor)
     return Directory_Entry_Type;
  type Constant_Reference_Type (
-    Element : not null access constant Directory_Entry_Type) is null record;
+    Element : not null access constant Directory_Entry_Type) is null record
+    with Implicit_Dereference => Element;
  function Constant_Reference (
     Container : aliased Search_Type;
     Position : Cursor)
@@ -4246,7 +4251,7 @@ Interfaces
 
 :file: `interfac.ads <https://github.com/ytomino/drake/blob/master/source/interfac.ads>`_
 
-| Builtin-functions of gcc.;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+| Builtin-functions of gcc.;
 
 Interfaces.C
 ------------
