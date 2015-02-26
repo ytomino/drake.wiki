@@ -40,7 +40,7 @@ Think a program using no exceptions.
 
 Compile it and use ``nm`` in FreeBSD. ::
 
- % x86_64-pc-freebsd9-gnatmake --RTS=... nop -largs -Wl,--gc-section
+ % x86_64-pc-freebsd9-gnatmake --RTS=... nop -largs -Wl,--gc-sections
  % x86_64-pc-freebsd9-nm nop
  0000000000600b88 d _DYNAMIC
  0000000000600cf8 d _GLOBAL_OFFSET_TABLE_
@@ -124,19 +124,21 @@ The exception-handling mechanism is not linked here.
 
 But, try it in Darwin. ::
 
- % gnatmake --RTS=$DRAKE_RTS nop -largs -dead_strip
+ % gnatmake --RTS=... nop -largs -dead_strip
  % nm nop
- 000000010000220c s  stub helpers
+ 00000001000021ac s  stub helpers
  00000001000031e0 D _NXArgc
  00000001000031e8 D _NXArgv
                   U __Unwind_Backtrace
                   U __Unwind_ForcedUnwind
                   U __Unwind_GetIP
                   U __Unwind_RaiseException
- 0000000100001c36 T ___drake_raise_exception_from_here_with
+ 000000010000152b T ___drake_install_exception_handler
+ 00000001000016f4 T ___drake_raise_exception_from_here_with
  00000001000031d0 S ___drake_ref_call_chain
  0000000100003100 S ___drake_ref_install_exception_handler
  00000001000031c8 S ___drake_ref_traceback_information
+ 0000000100001500 T ___drake_set_signal_stack
  0000000100003220 D ___gl_default_stack_size
  0000000100003224 D ___gl_detect_blocking
  000000010000328c D ___gl_exception_tracebacks
@@ -153,27 +155,27 @@ But, try it in Darwin. ::
  000000010000324c D ___gl_time_slice_val
  0000000100003228 D ___gl_unreserve_all_interrupts
  000000010000324b D ___gl_wc_encoding
- 0000000100001f24 S ___gnat_ada_main_program_name
- 0000000100001761 T ___gnat_debug_raise_exception
- 00000001000013a4 T ___gnat_finalize
+ 0000000100001ea4 S ___gnat_ada_main_program_name
+ 0000000100001c1b T ___gnat_debug_raise_exception
+ 0000000100001308 T ___gnat_finalize
  0000000100003210 D ___gnat_finalize_library_objects
- 0000000100001394 T ___gnat_free
+ 00000001000012f8 T ___gnat_free
  0000000100003218 D ___gnat_handler_installed
- 00000001000013a5 T ___gnat_initialize
- 00000001000013a2 T ___gnat_install_handler
- 0000000100001348 T ___gnat_malloc
- 0000000100001b5d T ___gnat_unhandled_except_handler
+ 0000000100001309 T ___gnat_initialize
+ 0000000100001306 T ___gnat_install_handler
+ 00000001000012ac T ___gnat_malloc
+ 0000000100001c05 T ___gnat_unhandled_except_handler
  00000001000031f8 D ___progname
- 00000001000010a9 T __ada_nop
+ 000000010000100d T __ada_nop
                   U __dyld_get_image_header
  0000000100000000 A __mh_execute_header
                   U _abort
- 0000000100001e53 T _ada__exceptions__call_chain
+ 0000000100001dd4 T _ada__exceptions__call_chain
  0000000100003200 d _ada_main__is_elaborated
- 0000000100001f35 s _ada_main__local_interrupt_states
- 0000000100001f34 s _ada_main__local_priority_specific_dispatching
- 0000000100000f18 T _adafinal
- 0000000100000f3b T _adainit
+ 0000000100001eb5 s _ada_main__local_interrupt_states
+ 0000000100001eb4 s _ada_main__local_priority_specific_dispatching
+ 0000000100000e7c T _adafinal
+ 0000000100000e9f T _adainit
  00000001000031a0 S _constraint_error
  00000001000031f0 D _environ
                   U _exit
@@ -182,7 +184,7 @@ But, try it in Darwin. ::
  0000000100003298 S _gnat_argv
  0000000100003290 S _gnat_envp
  0000000100003258 D _gnat_exit_status
- 0000000100001038 T _main
+ 0000000100000f9c T _main
                   U _malloc
                   U _memcpy
                   U _memmove
@@ -199,87 +201,73 @@ But, try it in Darwin. ::
                   U _strsignal
                   U _syscall
  0000000100003260 D _system__exceptions__foreign_exception
- 00000001000010b1 T _system__formatting__address__image
- 0000000100001141 t _system__formatting__fill_digits__2
- 00000001000010f7 t _system__formatting__fill_padding
- 000000010000112d T _system__formatting__image
- 00000001000012a9 T _system__formatting__image__2
- 00000001000011b5 T _system__formatting__image__3
- 000000010000111f T _system__formatting__width__2
- 00000001000010d8 t _system__formatting__width_digits__2
- 0000000100001301 T _system__native_stack__fake_return_from_signal_handler
- 00000001000012d5 T _system__native_stack__get
- 000000010000131e T _system__runtime_context__get_main_task_local_storage
- 0000000100001326 T _system__runtime_context__get_task_local_storage
+ 0000000100001015 T _system__formatting__address__image
+ 00000001000010a5 t _system__formatting__fill_digits__2
+ 000000010000105b t _system__formatting__fill_padding
+ 0000000100001091 T _system__formatting__image
+ 000000010000120d T _system__formatting__image__2
+ 0000000100001119 T _system__formatting__image__3
+ 0000000100001083 T _system__formatting__width__2
+ 000000010000103c t _system__formatting__width_digits__2
+ 0000000100001265 T _system__native_stack__fake_return_from_signal_handler
+ 0000000100001239 T _system__native_stack__get
+ 0000000100001282 T _system__runtime_context__get_main_task_local_storage
+ 000000010000128a T _system__runtime_context__get_task_local_storage
  0000000100003208 D _system__runtime_context__get_task_local_storage_hook
  00000001000032c0 s _system__runtime_context__main_task_local_storage
- 0000000100001335 T _system__runtime_information__load_address
- 0000000100001fc0 s _system__standard_allocators__heap_exhausted
- 00000001000013a3 T _system__standard_library__adafinal
- 0000000100001401 T _system__termination__error_new_line
- 00000001000013cf T _system__termination__error_put
- 000000010000141d T _system__termination__force_abort
- 0000000100001426 T _system__unwind__exception_information
- 0000000100001fe0 S _system__unwind__foreign__foreign_exceptionE
- 00000001000015c7 T _system__unwind__mapping__install_exception_handler
- 000000010000159c T _system__unwind__mapping__set_signal_stack
- 00000001000014f0 t _system__unwind__mapping__sigaction_handler
+ 0000000100001299 T _system__runtime_information__load_address
+ 0000000100001f40 s _system__standard_allocators__heap_exhausted
+ 0000000100001307 T _system__standard_library__adafinal
+ 0000000100001365 T _system__termination__error_new_line
+ 0000000100001333 T _system__termination__error_put
+ 0000000100001381 T _system__termination__force_abort
+ 000000010000138a T _system__unwind__exception_information
+ 0000000100001f60 S _system__unwind__foreign__foreign_exceptionE
+ 0000000100001454 t _system__unwind__mapping__sigaction_handler
  0000000100003580 s _system__unwind__mapping__signal_stack
- 0000000100001762 T _system__unwind__raising__aaa
- 0000000100001b38 T _system__unwind__raising__last_chance_handler
+ 000000010000167a T _system__unwind__raising__aaa
+ 0000000100001fc0 s _system__unwind__raising__from_finalize
+ 0000000100001655 t _system__unwind__raising__last_chance_handler
  0000000100003288 D _system__unwind__raising__local_partition_id
- 00000001000016d9 T _system__unwind__raising__new_line
- 000000010000164d T _system__unwind__raising__put
- 0000000100001c02 T _system__unwind__raising__raise_exception
- 00000001000019ad T _system__unwind__raising__report
- 000000010000165b t _system__unwind__raising__report__put_upper.3918
- 000000010000198c T _system__unwind__raising__report_traceback
- 0000000100001b73 T _system__unwind__raising__separated__cleanupunwind_handlerXnn
- 0000000100001baf T _system__unwind__raising__separated__propagate_exceptionXnn
- 0000000100001b8a T _system__unwind__raising__separated__propagate_gcc_exceptionXnn
- 00000001000016e7 T _system__unwind__raising__separated__set_foreign_occurrenceXnn
- 000000010000171a T _system__unwind__raising__separated__setup_current_excepXnn
- 0000000100001772 T _system__unwind__raising__set_exception_message
- 0000000100001b54 T _system__unwind__raising__unhandled_exception_terminate
- 000000010000176a T _system__unwind__raising__zzz
- 0000000100001c4f t _system__unwind__representation__cleanup
- 0000000100001c60 T _system__unwind__representation__new_machine_occurrence
- 00000001000021a0 S _system__unwind__standard__constraint_error_name
- 0000000100002190 S _system__unwind__standard__program_error_name
- 0000000100002180 S _system__unwind__standard__storage_error_name
- 0000000100001e13 T _system__unwind__traceback__separated__get_tracebackXnn
- 0000000100001c9b T _system__unwind__traceback__separated__unwind_traceXnn
- 0000000100001d07 T _system__unwind__traceback__traceback_information
+ 0000000100001647 t _system__unwind__raising__new_line
+ 0000000100001715 T _system__unwind__raising__new_machine_occurrence
+ 0000000100001682 t _system__unwind__raising__propagate_machine_occurrence
+ 0000000100001639 t _system__unwind__raising__put
+ 00000001000016a0 T _system__unwind__raising__raise_exception
+ 0000000100001a59 T _system__unwind__raising__report
+ 00000001000019db t _system__unwind__raising__report__put_upper.4002
+ 0000000100001be4 T _system__unwind__raising__report_traceback
+ 0000000100001994 T _system__unwind__raising__save_current_occurrence
+ 00000001000015b1 T _system__unwind__raising__separated__cleanupXnn
+ 00000001000015c2 T _system__unwind__raising__separated__cleanupunwind_handlerXnn
+ 00000001000015d9 T _system__unwind__raising__separated__new_machine_occurrenceXnn
+ 0000000100001614 T _system__unwind__raising__separated__propagate_machine_occurrenceXnn
+ 0000000100001747 T _system__unwind__raising__set_exception_message
+ 0000000100001961 T _system__unwind__raising__set_foreign_occurrence
+ 0000000100001727 T _system__unwind__raising__set_traceback
+ 0000000100001671 t _system__unwind__raising__unhandled_exception_terminate
+ 000000010000170d T _system__unwind__raising__zzz
+ 0000000100002140 S _system__unwind__standard__constraint_error_name
+ 0000000100002130 S _system__unwind__standard__program_error_name
+ 0000000100002120 S _system__unwind__standard__storage_error_name
+ 0000000100001d94 T _system__unwind__traceback__separated__get_tracebackXnn
+ 0000000100001c1c T _system__unwind__traceback__separated__unwind_traceXnn
+ 0000000100001c88 T _system__unwind__traceback__traceback_information
                   U _write
                   U dyld_stub_binder
- 0000000100000edc T start
+ 0000000100000e40 T start
 
 The exception-handling mechanism is linked against my will.
-
-A workaround is that we can override the (weak) symbol. ::
-
-Prepare a dummy.
-
-.. code-block:: ada
-
- with System;
- package noeh is
- 
-    procedure Dummy_Install (SEH : System.Address) is null;
- 
-    Ref : constant System.Address := Dummy_Install'Address;
-    pragma Export (Ada, Ref, "__drake_ref_install_exception_handler");
- 
- end noeh;
-
-And link it. ::
+A workaround is that we can override the (weak) symbol.
+We need a dummy of ``___drake_ref_install_exception_handler``, and it's already prepared as nosig.o (the purpose of nosig.o is to suppress installing the signal handler. However it's applicable).
 
  % gcc -c noeh.ads
- % gnatmake --RTS=$DRAKE_RTS nop -largs -dead_strip noeh.o
+ % gnatmake --RTS=... nop -largs -dead_strip -lnosig.o
  % nm nop
- 0000000100000de6 s  stub helpers
+ 0000000100000df6 s  stub helpers
  0000000100001050 D _NXArgc
  0000000100001058 D _NXArgv
+ 0000000100000da9 T ___drake_install_exception_handler
  0000000100001048 S ___drake_ref_install_exception_handler
  0000000100001088 D ___gl_default_stack_size
  000000010000108c D ___gl_detect_blocking
@@ -296,31 +284,30 @@ And link it. ::
  00000001000010b4 D ___gl_time_slice_val
  0000000100001090 D ___gl_unreserve_all_interrupts
  00000001000010b3 D ___gl_wc_encoding
- 0000000100000dd4 S ___gnat_ada_main_program_name
- 0000000100000d9e T ___gnat_finalize
+ 0000000100000de4 S ___gnat_ada_main_program_name
+ 0000000100000dac T ___gnat_finalize
  0000000100001078 D ___gnat_finalize_library_objects
  0000000100001080 D ___gnat_handler_installed
- 0000000100000d9f T ___gnat_initialize
- 0000000100000d9c T ___gnat_install_handler
+ 0000000100000dad T ___gnat_initialize
+ 0000000100000daa T ___gnat_install_handler
  0000000100001068 D ___progname
- 0000000100000d94 T __ada_nop
+ 0000000100000da1 T __ada_nop
  0000000100000000 A __mh_execute_header
  0000000100001070 d _ada_main__is_elaborated
- 0000000100000de5 s _ada_main__local_interrupt_states
- 0000000100000de4 s _ada_main__local_priority_specific_dispatching
- 0000000100000bf8 T _adafinal
- 0000000100000c1b T _adainit
+ 0000000100000df5 s _ada_main__local_interrupt_states
+ 0000000100000df4 s _ada_main__local_priority_specific_dispatching
+ 0000000100000c10 T _adafinal
+ 0000000100000c33 T _adainit
  0000000100001060 D _environ
                   U _exit
  00000001000010d8 S _gnat_argc
  00000001000010d0 S _gnat_argv
  00000001000010c8 S _gnat_envp
  00000001000010c0 D _gnat_exit_status
- 0000000100000d18 T _main
- 0000000100000d89 T _noeh__dummy_install
+ 0000000100000d30 T _main
  0000000100001000 s _pvars
- 0000000100000d9d T _system__standard_library__adafinal
+ 0000000100000dab T _system__standard_library__adafinal
                   U dyld_stub_binder
- 0000000100000bbc T start
+ 0000000100000bd4 T start
 
 OK. :-)
