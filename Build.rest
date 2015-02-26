@@ -1,7 +1,7 @@
 .. contents::
 
-1. Download files
-*****************
+Download files
+**************
 
 **Step 1.** Clone this repository. ::
 
@@ -18,8 +18,8 @@
 
 If you are feeling lucky it may be possible to use drake on untested environments (like \*BSD other than FreeBSD that I use), but it will be difficult and adjustments may have to be made.
 
-2. Build drake
-**************
+Build drake
+***********
 
 Run make in ``source`` directory of drake ::
 
@@ -73,8 +73,8 @@ Use ``make tree`` to make only adainclude and stop before compilation. ::
  ^D
  $ make RTSDIR=$PWD/rts-drake ... # continue, use same options
 
-3. Build examples
-*****************
+Build examples
+**************
 
 If ``examples/import/(triplet)`` directory exists, it would be used. ::
 
@@ -112,3 +112,24 @@ Compile examples with Address Sanitizer
 Specify ``CFLAGS`` for gcc and ``LFLAGS`` for gnatlink. ::
 
  $ make CFLAGS=-fsanitize=address LFLAGS=-lasan
+
+Build your applications
+***********************
+
+Specify simply ``--RTS=...`` for gnatmake (or gprbuild). ::
+
+ $ gnatmake yourmain.adb --RTS=$PWD/rts-drake
+
+Suppress installing the signal handler
+++++++++++++++++++++++++++++++++++++++
+
+Drake (and original GNAT runtime, too) installs the signal handler (or the SEH handler in Windows) of themselves to convert signals (or hardware-exceptions handled by SEH) to Ada exceptions.
+
+SIGILL, SIGFPE, SIGBUS and SIGSEGV (or equivalent exceptions) would be handled by the runtime.
+
+Sometimes, this behavior may disturb our debugging.
+
+Pleace link adalib/nosig.o into your application in such cases.
+This object file suppress installing the signal handler.
+
+ $ gnatmake yourmain.adb --RTS=$PWD/rts-drake -largs -lnosig.o
