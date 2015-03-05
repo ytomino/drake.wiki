@@ -1,7 +1,3 @@
-===========
-Linux Notes
-===========
-
 This page is my memo about Linux.
 
 Truncate a file after it acquired lock
