@@ -88,6 +88,8 @@ What's new in gcc-5
 - pragma No_Tagged_Streams
 - pragma Restrictions (No_Multiple_Elaboration)
 - integer overflow checking is defaulted
+- imported function in Pure unit should be Pure_Function
+- Inline_Always and Intrinsic subprogram is not generated into object file
 - bug fixed:
   
   - static predicates for real and string types are now fully implemented.
