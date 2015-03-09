@@ -9,8 +9,10 @@ Downloads pre-translated headers
     <./import/x86_64-apple-darwin11.tar.bz2>`_
   - **current** `for MacOSX 10.6 (x86, 64bit)
     <./import/x86_64-apple-darwin10.tar.bz2>`_
-  - **obsolete** `for MacOSX 10.5 (x86, 32bit)
-    <./import/i686-apple-darwin9.tar.bz2>`_
+
+  - **obsolete** `MacOSX 10.5 (Darwin9)
+
+    - `i686-apple-darwin9 <https://gist.github.com/ytomino/7d66c6886038a402427d>`_
 
 - FreeBSD
   
