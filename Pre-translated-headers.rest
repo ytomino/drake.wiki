@@ -37,10 +37,8 @@ Downloads pre-translated headers
 
 - Windows (MinGW-w64)
   
-  - **experimental** `for Windows (x86, 64bit, from mingw-w64 headers)
-    <./import/x86_64-w64-mingw32.tar.bz2>`_
-  - **current** `for Windows (x86, 32bit, from mingw-w64 headers)
-    <./import/i686-w64-mingw32.tar.bz2>`_
+  - `i686-w64-mingw32 <https://gist.github.com/ytomino/0d13ed4cec5114630a79>`_
+  - `x86_64-w64-mingw32 <https://gist.github.com/ytomino/5ba9637ac95cd1abe77d>`_
 
 Command line examples for translating
 *************************************
