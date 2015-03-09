@@ -5,15 +5,16 @@ Downloads pre-translated headers
 
 - MacOSX (Darwin)
   
-  - **experimental** `for MacOSX 10.7 (x86, 64bit)
-    <./import/x86_64-apple-darwin11.tar.bz2>`_
+  - MacOSX 10.7 (Darwin11)
 
-  - **current** `for MacOSX 10.6 (Darwin10)
+    - `x86_64-apple-darwin11 <https://gist.github.com/ytomino/93b75b07b1c812afcaf0>`_
+
+  - **current** MacOSX 10.6 (Darwin10)
 
     - `i686-apple-darwin10 <https://gist.github.com/ytomino/d97440b449d8db495b58>`_
     - `x86_64-apple-darwin10 <https://gist.github.com/ytomino/ac78afc10e56d5366327>`_
 
-  - **obsolete** `MacOSX 10.5 (Darwin9)
+  - **obsolete** MacOSX 10.5 (Darwin9)
 
     - `i686-apple-darwin9 <https://gist.github.com/ytomino/7d66c6886038a402427d>`_
 
