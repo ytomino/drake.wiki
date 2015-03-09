@@ -18,6 +18,11 @@ Downloads pre-translated headers
     <./import/x86_64-pc-freebsd9.tar.bz2>`_
   - `for FreeBSD 9 (x86, 32bit)
     <./import/i686-pc-freebsd9.tar.bz2>`_
+  - FreeBSD8
+    
+    - `i686-pc-freebsd8 <https://gist.github.com/ytomino/339ab994f7e1232974f2>`_
+    - `x86_64-pc-freebsd8 <https://gist.github.com/ytomino/4fd4669e95008d0e7a99>`_
+    
   - **obsolete** `for FreeBSD 7 (x86, 32bit)
     <./import/i686-pc-freebsd7.tar.bz2>`_
 
