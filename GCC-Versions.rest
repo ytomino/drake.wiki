@@ -90,6 +90,7 @@ What's new in gcc-5
 - integer overflow checking is defaulted
 - imported function in Pure unit should be Pure_Function
 - Inline_Always and Intrinsic subprogram is not generated into object file
+- Inline is effective for renames-stub
 - bug fixed:
   
   - static predicates for real and string types are now fully implemented.
