@@ -34,12 +34,15 @@ What's new in gcc-4.7
 
 - Ada 2012 use all type is implemented a little, very very limited (only in initializing expressions).
 - Ada 2012 aliased arguments
-- More Ada 2012 aspects 'Default_Iterator, 'Constant_Indexing, 'Variable_Indexing and 'Implicit_Dereference.
+- more Ada 2012 aspects 'Default_Iterator, 'Constant_Indexing, 'Variable_Indexing and 'Implicit_Dereference.
 - Ada 2012 user-defined indexing, but 'Variable_Indexing is always used for variable view. (RM requires to use 'Constant_Indexing for right-hand side expressions.)
 - Ada 2012 subpool
-- Controlled objects do not have linked pointers now. (It's a big change for runtime! gcc-4.7 has many bugs related to this change.)
-- Protected objects use read-write lock instead of mutex, if available.
-- Any exceptions raised from other languages are mapped to ``System.Exceptions.Foreign_Exception``.
+- Ada 2005 pragma Assertion_Policy.
+- new pragma Remote_Access_Type, Simple_Storage_Pool_Type, Static_Elaboration_Desired and Test_Case.
+- new attribute 'Descriptor_Size, 'Elab_Subp_Body, 'Simple_Storage_Pool and 'System_Allocator_Alignment.
+- controlled objects do not have linked pointers now. (It's a big change for runtime! gcc-4.7 has many bugs related to this change.)
+- protected objects use read-write lock instead of mutex, if available.
+- any exceptions raised from other languages are mapped to ``System.Exceptions.Foreign_Exception``.
 - MKS system ???
 - bug fixed:
   
