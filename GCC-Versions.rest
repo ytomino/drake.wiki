@@ -130,7 +130,7 @@ What's new in gcc-5
   
 - SPARK:
   
-  new pragma Default_Initial_Condition.
+  - new pragma Default_Initial_Condition.
 
 Unresolved problems
 *******************
