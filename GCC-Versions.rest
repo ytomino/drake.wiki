@@ -54,12 +54,11 @@ What's new in gcc-4.8
 
 - -Og
 - More Ada 2012 aspects 'Overlaps_Storage, 'Import, 'Convention and etc.
-- [[pragma Loop_Optimize|http://gcc.gnu.org/onlinedocs/gnat_rm/Pragma-Loop_005fOptimize.html]] lets us to use auto-vectorize with Ada frontend.
-- pragma No_Inline
-- pragma Overflow_Checks
-- pragma Warnings controls some warnings reported by gcc backend.
-- System.Address does not require alignment, now.
+- new pragma Attribute_Definition, Check_Float_Overflow, Contract_Case, CPU, Default_Storage_Pool, Dispatching_Domain, Implementation_Defined, Independent, Independent_Components, [[Loop_Optimize|http://gcc.gnu.org/onlinedocs/gnat_rm/Pragma-Loop_005fOptimize.html]] (lets us to use auto-vectorize with Ada frontend), No_Inline, Overflow_Mode, Partition_Elaboration_Policy, Preelaborable_Initialization, Priority_Specific_Dispatching and Relative_Deadline.
 - pragma Lock_Free swithces protected objects from mutex (or read-write lock) to compare-and-swap. New unit System.Atomic_Primitives is used for this purpose.
+- pragma Warnings controls some warnings reported by gcc backend.
+- new attribute 'Scalar_Storage_Order and 'Valid_Scalars.
+- System.Address does not require alignment, now.
 - Tasks do not have the names of theirs entries, now.
 - bug fixed:
   
