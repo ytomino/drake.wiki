@@ -16,13 +16,18 @@ What's new in gcc-4.6
 - Ada 2012 generalized loop (like ``for E of Array``), but only with arrays.
 - Ada 2012 *in* (like ``E in X1 | Y1``), if/case expressions and quantified expressions
 - Ada 2012, no null statement is required after labels or pragma.
-- Tagged types have the abstract flag of itself.
 - gcc-4.6 compiles some builtin functions (like sin, cosh, nan or etc) to machine-code. The runtime library is not need.
 - gcc-4.6 checks prototype declarations of builtin functions now. (But this check is excess. Some right declarations are warned.)
-- A exception contains a column of source code.
+- new pragma Ada_2012 (Ada_12), Extensions_Allowed, Invariant, Ordered and Short_Descriptors (for VMS only).
+- pragma Implemented_By_Entry is changed to pragma Implemented.
+- tagged types have the abstract flag of itself.
+- an exception occurrence contains a column of source code.
+- meaning of the master-level values of tasks is changed.
 - bug fixed:
   
   - built-in place functions having no arguments are fixed.
+  - Wide_Character/Wide_Wide_Character'Image are fixed.
+  - array of aliased components can be packed.
 
 What's new in gcc-4.7
 +++++++++++++++++++++
