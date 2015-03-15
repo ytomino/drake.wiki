@@ -70,17 +70,16 @@ What's new in gcc-4.9
 +++++++++++++++++++++
 
 - GNAT switched to Ada 2012 instead of Ada 2005 by default.
-- pragma Allow_Integer_Address
-- pragma Implicit_Packing
-- pragma Provide_Shift_Operators
-- pragma Import accepts C++ Exceptions
-- A'Default_Component_Value
-- X'Has_Same_Storage
-- P’Library_Level
-- new aspect Iterable
 - raise expressions.
 - alignment is improved.
-- the run-time exception messages are lowercase.(?)
+- new pragma Abstract_State, Allow_Integer_Address, Assert_And_Cut, Assume, CIL_Constructor (.NET), Compiler_Unit_Warning, Depends, Disable_Atomic_Synchronization, Enable_Atomic_Synchronization, Global, Initial_Condition, Initializes, Java_Constructor (JVM), Java_Interface (JVM), Loop_Invariant, Loop_Variant, No_Run_Time, Overriding_Renamings, Post, Post_Class, Pre, Predicate, Preelaborate_05, Pre_Class, Profile_Warnings, Propagate_Exceptions, Provide_Shift_Operators, Pure_05, Pure_12, Ravenscar, Refined_State, Restricted_Run_Time, Reviewable, Share_Generic, SPARK_Mode, Suppress_Debug_Info, Type_Invariant, Type_Invariant_Class and Warning_As_Error.
+- pragma Contract_Case is changed to pragma Contract_Cases.
+- pragma Implicit_Packing
+- pragma Import accepts C++ Exceptions
+- new attribute 'Library_Level, 'Loop_Entry, 'Machine_Size, 'Ref, 'Restriction_Set and 'Update.
+- A'Default_Component_Value
+- X'Has_Same_Storage
+- new aspect Iterable
 - Stream_Element_Array/Storage_Element_Array'Read/Write are optimized.
 - bug fixed:
   
