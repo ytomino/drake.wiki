@@ -92,7 +92,6 @@ Avoidance 2 - Move the declaration as tagged to another package
 
 - Ada.Synchronous_Barriers.Synchronous_Barrier
 - Ada.Synchronous_Task_Control.Suspension_Object
-- Ada.Streams.Buffer_Storage_IO.Buffer
 - Ada.Streams.Overlaps_Storage_IO.Overlay
 
 I have already applied this technique to all other controlled types of drake except them.
