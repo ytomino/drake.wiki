@@ -10,6 +10,7 @@ Version-information of Ada frontend is missing in [[the changes page(s) of gcc|h
 What's new in gcc-4.6
 +++++++++++++++++++++
 
+- -fomit-frame-pointer is defaulted.
 - Ada 2012 function expressions. (like ``function Zero return Integer is (0);``)
 - Ada 2012 use all type is accepted, but it has no effect.
 - Ada 2012 aspect syntax is accepted, but there are no useful aspects.
