@@ -74,6 +74,7 @@ What's new in gcc-4.8
 - new pragma Attribute_Definition, Check_Float_Overflow, Lock_Free (swithces protected objects from mutex or read-write lock to compare-and-swap), [[Loop_Optimize|http://gcc.gnu.org/onlinedocs/gnat_rm/Pragma-Loop_005fOptimize.html]] (lets us to use auto-vectorize with Ada frontend), No_Inline, Overflow_Mode, Overriding_Renamings, Partition_Elaboration_Policy, and Rational.
 - pragma Warnings controls some warnings reported by gcc backend.
 - new attribute 'Atomic_Always_Lock_Free, 'Scalar_Storage_Order, 'Valid_Scalars, and 'Update.
+- new restriction No_Default_Initialization, No_Direct_Boolean_Operators, No_Exception_Propagation, No_Finalization, No_Implicit_Aliasing, No_Initialize_Scalars, No_Stream_Optimizations, and No_Tasking.
 - System.Address does not require alignment.
 - tasks do not have the names of theirs entries.
 - bug fixed:
@@ -116,7 +117,7 @@ What's new in gcc-5
 - Ada 2012 attribute 'Has_Same_Storage.
 - new pragma Default_Scalar_Storage_Order, No_Elaboration_Code_All, No_Tagged_Streams, Prefix_Exception_Messages, and Unevaluated_Use_Of_Old.
 - new attribute Default_Scalar_Storage_Order.
-- new restriction No_Multiple_Elaboration, No_Long_Long_Integers, and No_Use_Of_Entity.
+- new restriction No_Fixed_IO, No_Multiple_Elaboration, No_Long_Long_Integers, and No_Use_Of_Entity.
 - new intrinsic functions Compilation_Date, and Compilation_Time.
 - new builtin functions __builtin_add_overflow and similar operations
 - Inline_Always and Intrinsic subprogram is not generated into object file.
