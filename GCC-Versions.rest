@@ -2,10 +2,10 @@ This page is my memo about gcc.
 
 .. contents ::
 
-Language specific improvements of Ada frontend
-**********************************************
+Language specific improvements of the Ada front-end
+***************************************************
 
-Version-information of Ada frontend is missing in [[the changes page(s) of gcc|http://gcc.gnu.org/gcc-4.9/changes.html]].
+Version-information of the Ada frontend is missing in [[the changes page(s) of gcc|http://gcc.gnu.org/gcc-4.9/changes.html]].
 
 What's new in gcc-4.6
 +++++++++++++++++++++
@@ -136,20 +136,20 @@ What's new in gcc-5
 Unresolved problems
 *******************
 
-I want help to report them! (My English is poor as you see)
+I need help to report them! Also, my English is poor as you see so any help in that department is greatly appreciated :)
 
 Name-lookup bugs
 ++++++++++++++++
 
-GNAT has many bugs of name-lookup related to generics or renames.
+GNAT has many name-lookup bugs related to generics or renames.
 
-An instance of them is here: http://gcc.gnu.org/bugzilla/show_bug.cgi?id=48039
+Example here: http://gcc.gnu.org/bugzilla/show_bug.cgi?id=48039
 
 Prototype checking for intrinsic functions is too strong from gcc-4.6
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-AdaCore introduced prototype checking for intrinsic functions like below from gcc-4.6.
-But it's too strong, warns against right declarations.
+AdaCore introduced prototype checking for intrinsic functions from gcc-4.6.
+It's too strong, however, and warns against correct declarations.
 
 .. code-block:: ada
 
@@ -163,35 +163,33 @@ But it's too strong, warns against right declarations.
   pragma Import (Intrinsic, isinfl, "__builtin_isinfl"); -- ok
 
 Because ``double``-version builtin functions are declared as not ``DOUBLE`` but ``VAR`` in [[builtins.def|http://gcc.gnu.org/svn/gcc/trunk/gcc/builtins.def]].
-But the checker of Ada frontend does not take ``VAR`` correctly.
+The checker of Ada frontend does not take ``VAR`` correctly.
 
 Build-in-place bug from gcc-4.7
 +++++++++++++++++++++++++++++++
 
-AdaCore introduced new finalization-master mechanism and many bugs related to it from gcc-4.7.
+AdaCore introduced new finalization-master mechanism and many bugs with it from gcc-4.7.
 
-An instance of them is here: https://gist.github.com/ytomino/4239744
+Example here: https://gist.github.com/ytomino/4239744
 
 Class-wide precondition bug (misunderstanding)
 ++++++++++++++++++++++++++++++++++++++++++++++
 
 See [[https://groups.google.com/d/msg/comp.lang.ada/3wVf_dRpdX0/xKfxZDya7YUJ]].
 
-Preventive measures: We have not to use ``Pre'Class`` aspect.
+To avoid this Drake does not use the ``Pre'Class`` aspect.
 
-Ancestor part could not be aggregate
-++++++++++++++++++++++++++++++++++++
+Ancestor parts could not be aggregated
+++++++++++++++++++++++++++++++++++++++
 
-The parser could not parse ``(Parent_Type'(...) with ...)``.
+The parser cannot parse ``(Parent_Type'(...) with ...)`` and therefore a call to a built-in function cannot be in an ancestor part.
 
-It means that a calling of a build-in-place function could not be an ancestor part.
+The current preventive measure includes making an additional initialization-procedure.
 
-Preventive measures: Make an additional initialization-procedure.
+Formal types having discriminants cannot match any types
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Formal types having discriminants could not match any types
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-We can not use Ada2012-style user-defined references with generics!
+Drake cannot use Ada2012-style user-defined references with generics!
 
 I found the source location to fix.
 See [[Patch to match anonymous access discriminants of formal types]].
@@ -199,12 +197,10 @@ See [[Patch to match anonymous access discriminants of formal types]].
 Empty _elabs, _elabb and finalize_spec, finalize_body
 +++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-These are initialization/finalization routines of packages.
+These are initialization/finalization routines of packages, but sometimes gcc meaninglessly generates empty routines.
+These empty routines are get called from adainit/adafinal(finalize_library), get made into a executable file, and therefore increase runtime cost.
 
-But, sometimes gcc meaninglessly generates empty routines.
-These empty routines are too called from adainit/adafinal(finalize_library), make a exeutable file fat, and increase runtime cost.
-
-I want to remove these, and found the source locations to fix.
+I want to remove these routines, and find the source locations to fix.
 See [[Patch to remove empty _elabs _elabb]], [[Patch to remove empty finalize_spec finalize_body]].
 
 Unsupported Ada features of Ada frontend
@@ -213,7 +209,7 @@ Unsupported Ada features of Ada frontend
 for D'Machine_Radix use 10;
 +++++++++++++++++++++++++++
 
-It's no effect.
+Currently, it has no effect.
 
 ABI compatibility issues
 ************************
@@ -235,11 +231,10 @@ gcc emutls
  0000000000014170 s _emutls_size
 
 *emutls* is implemented after gcc-4.3.
-It seems no problem because drake supports after gcc-4.5.
+It seems no problem though because drake only supports versions after gcc-4.5.
 However, gcc-4.2 is the last version of GPLv2!
-gcc-4.2 is still installed in some (my main) platforms (MacOSX and FreeBSD).
-So, libgcc_s.so or .dylib of gcc-4.2 is used in these platforms.
-As a result, dyld reports an error that emutls functions are not found.
+Currently, gcc-4.2 is still installed in some (my main) platforms (MacOSX and FreeBSD).
+So, libgcc_s.so or .dylib of gcc-4.2 is used in these platforms so, as a result, dyld reports an error that emutls functions are not found.
 
 __builtin_nanl in FreeBSD7
 ++++++++++++++++++++++++++
@@ -249,10 +244,10 @@ So ld reports an error.
 
 gcc-4.6 compiles __builtin_nanl to machine-code.
 
-printf in 64bit environment
-+++++++++++++++++++++++++++
+printf in 64bit environments
+++++++++++++++++++++++++++++
 
-The code in below may crashes in 64bit environment.
+The code below may crash in a 64bit environment.
 
 .. code-block:: ada
 
@@ -263,7 +258,7 @@ The code in below may crashes in 64bit environment.
     printf ("Hello." & ASCII.NUL);
  end;
 
-But The rewritten code in below is OK.
+But The rewritten code in below is ok.
 
 .. code-block:: ada
 
@@ -276,12 +271,10 @@ But The rewritten code in below is OK.
     printf (Message'Address);
  end;
 
-Why?
-
-Answer: A *varargs* function of C only in 64-bit environment requires that eax(rax) shows the number of floating-point parameters.
-The *varargs* function takes SSE registers as parameters according to eax.
+This is because a variable argument function from C in 64-bit environment requires that eax(rax) contains the number of floating-point parameters.
+It takes SSE registers as parameters according to the eax value.
 But, A *varargs* function could not be declared in Ada.
-So eax shows a junk value. It causes the crash!
+So eax shows a junk value, therefore causing a crash!
 
 Additional note: The implicit conversion from array to pointer is effective in ``Import (C, ...)`` function.
 However, this conversion uses rax register!
@@ -292,8 +285,8 @@ After all, it's undefined behavior. We can NOT use printf in 64bit environment.
 Now analyzing
 *************
 
-_master
-+++++++
+_master variable
+++++++++++++++++
 
 An access type to class-wide of tagged limited type introduces ``_master`` variable and dynamic-elab. ::
  
@@ -318,11 +311,11 @@ An access type to class-wide of tagged limited type introduces ``_master`` varia
  	popq	%rbp
  	ret
 
-These are necessity for tasks contained by a derived type of the origin tagged limited type.
-However, use of task component is a rare cases. These variable and elab usually lead nowhere.
-So I want to remove these.
+These are necessities for tasks contained in a derived type of the origin tagged limited type.
+However, use of task component is a rare case. These variables and elabations usually lead nowhere.
+So I want to remove these cases.
 
-But ``for T'Storage_Size use 0;`` (or ``with Storage_Size => 0;``) is helpless to remove these.
+But for ``for T'Storage_Size use 0;`` (or ``with Storage_Size => 0;``) it is meaningless to remove these.
 
 ``sem_ch3.Expand_N_Full_Type_Declaration`` makes these *before* ``einfo.Set_No_Pool_Assigned`` is called.
-It's too earlier!
+Meaning it's too early!
