@@ -177,7 +177,7 @@ Class-wide precondition bug (misunderstanding)
 
 See [[https://groups.google.com/d/msg/comp.lang.ada/3wVf_dRpdX0/xKfxZDya7YUJ]].
 
-To avoid this Drake does not use the ``Pre'Class`` aspect.
+To avoid this we should not use the ``Pre'Class`` aspect.
 
 Ancestor parts could not be aggregated
 ++++++++++++++++++++++++++++++++++++++
@@ -189,7 +189,7 @@ The current preventive measure includes making an additional initialization-proc
 Formal types having discriminants cannot match any types
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Drake cannot use Ada2012-style user-defined references with generics!
+We cannot use Ada2012-style user-defined references with generics!
 
 I found the source location to fix.
 See [[Patch to match anonymous access discriminants of formal types]].
@@ -258,7 +258,7 @@ The code below may crash in a 64bit environment.
     printf ("Hello." & ASCII.NUL);
  end;
 
-But The rewritten code in below is ok.
+But the rewritten code in below is ok.
 
 .. code-block:: ada
 
@@ -271,7 +271,7 @@ But The rewritten code in below is ok.
     printf (Message'Address);
  end;
 
-This is because a variable argument function from C in 64-bit environment requires that eax(rax) contains the number of floating-point parameters.
+This is because a variadic-arguments (varargs) function from C in 64-bit environment requires that eax(rax) contains the number of floating-point parameters.
 It takes SSE registers as parameters according to the eax value.
 But, A *varargs* function could not be declared in Ada.
 So eax shows a junk value, therefore causing a crash!
@@ -281,6 +281,8 @@ However, this conversion uses rax register!
 ``'Address`` is OK if the compiler is in a good mood.
 
 After all, it's undefined behavior. We can NOT use printf in 64bit environment.
+
+`AI12-0028-1/03 Import of variadic C functions <http://www.ada-auth.org/cgi-bin/cvsweb.cgi/ai12s/ai12-0028-1.txt>`_ is proposed now.
 
 Now analyzing
 *************
