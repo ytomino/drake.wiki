@@ -32,7 +32,7 @@ What's new in gcc-4.6
 - meaning of the master-level values of tasks is changed.
 - bug fixed:
   
-  - built-in place functions having no arguments are fixed.
+  - built-in-place functions having no arguments are fixed.
   - Wide_Character/Wide_Wide_Character'Image are fixed.
   - array of aliased components can be packed.
 
@@ -183,7 +183,7 @@ To avoid this we should not use the ``Pre'Class`` aspect.
 Ancestor parts could not be aggregated
 ++++++++++++++++++++++++++++++++++++++
 
-The parser cannot parse ``(Parent_Type'(...) with ...)`` and therefore a call to a built-in function cannot be in an ancestor part.
+The parser cannot parse ``(Parent_Type'(...) with ...)`` and therefore a call to a built-in-place function cannot be in an ancestor part.
 
 The current preventive measure includes making an additional initialization-procedure.
 
