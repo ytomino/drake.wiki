@@ -1,8 +1,6 @@
-=============
-FreeBSD Notes
-=============
-
 This page is my memo about FreeBSD.
+
+.. contents::
 
 sigaltstack in FreeBSD7
 ***********************
@@ -23,3 +21,8 @@ gdbでバックトレースを見ると、Darwinではsigaltstackからのbtで�
 
 ……と思ったらuap(sigactionのハンドラの第3引数)は0でした！残念！
 他にシグナル発生元を辿る方法は無いでしょうか？
+
+Missing math functions
+**********************
+
+https://wiki.freebsd.org/Numerics
