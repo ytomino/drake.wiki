@@ -1,8 +1,6 @@
-============
-Darwin Notes
-============
-
 This page is my memo about Darwin.
+
+.. contents::
 
 posix_spawn_file_actions_addinherit_np
 **************************************
