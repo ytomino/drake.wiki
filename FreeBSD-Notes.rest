@@ -26,3 +26,10 @@ Missing math functions
 **********************
 
 https://wiki.freebsd.org/Numerics
+
+Long_Long_Float'Digits and 'Machine_Mantissa in 32bit FreeBSD
+*************************************************************
+
+Same as Long_Float'Digits and 'Machine_Mantissa.
+
+Long_Long_Float is stored as 80-bit floating-point number and 'Size is 96, but the precision is 64bit.
