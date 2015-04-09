@@ -149,6 +149,23 @@ If right operand can be negative, implicit jump is generated for the case of rig
 
 For example, there are ``X, Y : Integer;``, ``X rem Natural (Y)`` is better than ``X rem Y`` if you can assume ``Y >= 0``.
 
+Right operand of of shifting should be in 0 .. Left'Size - 1
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+On ``Shift_Left (Value, Amount)`` (or ``Value * 2 ** Amount``) and ``Shift_Right (Value, Amount)`` (or ``Value / 2 ** Amount``), if ``Amount`` is a variable:
+
+.. code-block:: ada
+  
+  subtype Bits is Natural range 0 .. 31;
+  Result := Shift_Left (Value, Bits (Amount));
+
+is better than:
+
+.. code-block:: ada
+  
+  subtype Bits is Natural range 0 .. 31;
+  Result := Shift_Left (Value, Amount);
+
 __builtin_clz
 ^^^^^^^^^^^^^
 
