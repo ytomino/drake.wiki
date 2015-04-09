@@ -156,14 +156,13 @@ On ``Shift_Left (Value, Amount)`` (or ``Value * 2 ** Amount``) and ``Shift_Right
 
 .. code-block:: ada
   
-  subtype Bits is Natural range 0 .. 31;
-  Result := Shift_Left (Value, Bits (Amount));
+  subtype Bit_Width is Natural range 0 .. 31;
+  Result := Shift_Left (Value, Bit_Width (Amount));
 
 is better than:
 
 .. code-block:: ada
   
-  subtype Bits is Natural range 0 .. 31;
   Result := Shift_Left (Value, Amount);
 
 __builtin_clz
