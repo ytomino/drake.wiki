@@ -25,7 +25,7 @@ What's new in gcc-4.6
 - new pragma from implementation-defined aspect Invariant.
 - pragma Implemented_By_Entry is changed to pragma Implemented.
 - new attribute Ref, and Type_Key.
-- some builtin functions (like sin, cosh, nan or etc) are compiled to machine-code. The runtime library is not need.
+- some builtin functions (like sin, cosh, nan or etc) are compiled to machine-code. The runtime library is not need. (some long double functions are important because FreeBSD does not have them.)
 - declared prototypes of builtin functions are checked. (but this check is excess. some right declarations are warned.)
 - tagged types have the abstract flag of itself.
 - an exception occurrence contains a column of source code.
@@ -236,14 +236,6 @@ It seems no problem though because drake only supports versions after gcc-4.5.
 However, gcc-4.2 is the last version of GPLv2!
 Currently, gcc-4.2 is still installed in some (my main) platforms (MacOSX and FreeBSD).
 So, libgcc_s.so or .dylib of gcc-4.2 is used in these platforms so, as a result, dyld reports an error that emutls functions are not found.
-
-__builtin_nanl in FreeBSD7
-++++++++++++++++++++++++++
-
-gcc-4.5 compiles __builtin_nanl to calling ``_nanl``. But FreeBSD7 does not have ``_nanl``.
-So ld reports an error.
-
-gcc-4.6 compiles __builtin_nanl to machine-code.
 
 printf in 64bit environments
 ++++++++++++++++++++++++++++
