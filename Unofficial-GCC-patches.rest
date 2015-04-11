@@ -14,6 +14,76 @@ Only for 4.9
 
 * [[Patch to place aliased constant objects into read-only section]]
 
+Unresolved problems
+-------------------
+
+I need help to report them! Also, my English is poor as you see so any help in that department is greatly appreciated :)
+
+Name-lookup bugs
+++++++++++++++++
+
+GNAT has many name-lookup bugs related to generics or renames.
+
+Example here: http://gcc.gnu.org/bugzilla/show_bug.cgi?id=48039
+
+Prototype checking for intrinsic functions is too strong from gcc-4.6
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+AdaCore introduced prototype checking for intrinsic functions from gcc-4.6.
+It's too strong, however, and warns against correct declarations.
+
+.. code-block:: ada
+
+  function isinff (x : Standard.Float) return Integer;
+  pragma Import (Intrinsic, isinff, "__builtin_isinff"); -- ok
+  
+  function isinf (x : Long_Float) return Integer;
+  pragma Import (Intrinsic, isinf, "__builtin_isinf"); -- it's right, but warned!
+
+  function isinfl (x : Long_Long_Float) return Integer;
+  pragma Import (Intrinsic, isinfl, "__builtin_isinfl"); -- ok
+
+Because ``double``-version builtin functions are declared as not ``DOUBLE`` but ``VAR`` in [[builtins.def|http://gcc.gnu.org/svn/gcc/trunk/gcc/builtins.def]].
+The checker of Ada frontend does not take ``VAR`` correctly.
+
+Build-in-place bug from gcc-4.7
++++++++++++++++++++++++++++++++
+
+AdaCore introduced new finalization-master mechanism and many bugs with it from gcc-4.7.
+
+Example here: https://gist.github.com/ytomino/4239744
+
+Class-wide precondition bug (misunderstanding)
+++++++++++++++++++++++++++++++++++++++++++++++
+
+See [[https://groups.google.com/d/msg/comp.lang.ada/3wVf_dRpdX0/xKfxZDya7YUJ]].
+
+To avoid this we should not use the ``Pre'Class`` aspect.
+
+Ancestor parts could not be aggregated
+++++++++++++++++++++++++++++++++++++++
+
+The parser cannot parse ``(Parent_Type'(...) with ...)`` and therefore a call to a built-in-place function cannot be in an ancestor part.
+
+The current preventive measure includes making an additional initialization-procedure.
+
+Formal types having discriminants cannot match any types
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+We cannot use Ada2012-style user-defined references with generics!
+
+I found the source location to fix.
+See [[Patch to match anonymous access discriminants of formal types]].
+
+Empty _elabs, _elabb and finalize_spec, finalize_body
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+These are initialization/finalization routines of packages, but sometimes gcc meaninglessly generates empty routines.
+These empty routines are get called from adainit/adafinal(finalize_library), get made into a executable file, and therefore increase runtime cost.
+
+I want to remove these routines, and find the source locations to fix.
+See [[Patch to remove empty _elabs _elabb]], [[Patch to remove empty finalize_spec finalize_body]].
+
 Now analyzing
 -------------
 
