@@ -70,6 +70,13 @@ The current preventive measure includes making an additional initialization-proc
 
 - https://gcc.gnu.org/bugzilla/show_bug.cgi?id=62230
 
+Coextensions
+++++++++++++
+
+The lifetime rule of coextensions is not implemented correctly.
+
+Please refere `Annotated RM <http://www.adaic.org/resources/add_content/standards/12aarm/html/AA-3-10-2.html>`_.
+
 Now analyzing
 -------------
 
