@@ -1,0 +1,15 @@
+There are my patches WITHOUT WARRANTY OF ANY KIND.
+
+.. contents::
+
+For 5 or shortly previous versions
+----------------------------------
+
+* [[Patch to remove empty _elabs _elabb]]
+* [[Patch to remove empty finalize_spec finalize_body]]
+* [[Patch to match anonymous access discriminants of formal types]]
+
+Only for 4.9
+------------
+
+* [[Patch to place aliased constant objects into read-only section]]
