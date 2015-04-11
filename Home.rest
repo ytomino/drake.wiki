@@ -26,11 +26,8 @@ Welcome to the drake wiki!
   - GCC Issues
   
     + [[GCC Versions|GCC-Versions]]
-    + [[Patch to remove empty _elabs _elabb]]
-    + [[Patch to remove empty finalize_spec finalize_body]]
-    + [[Patch to match anonymous access discriminants of formal types]]
-    + [[Patch to place aliased constant objects into read-only section]]
-
+    + [[Unofficial GCC patches]]
+  
   - [[Drake Notes|Drake-Notes]]
   - [[Unimplemented required entities]]
   - [[Known Issues and Limitations|Known-Issues-and-Limitations]]
