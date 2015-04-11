@@ -25,5 +25,5 @@ Should we call ``ftruncate`` after ``flock``?
 Linux terminal
 **************
 
-Linux terminal (``$TERM=Linux``) does not handle the escape sequences `CSI` .. `t`.
+Linux terminal (``$TERM=Linux``) does not handle the escape sequences ``CSI`` .. ``t``.
 
