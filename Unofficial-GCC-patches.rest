@@ -87,8 +87,8 @@ See [[Patch to remove empty _elabs _elabb]], [[Patch to remove empty finalize_sp
 Now analyzing
 -------------
 
-Implicit _master variable
-+++++++++++++++++++++++++
+Implicit \_master variable
+++++++++++++++++++++++++++
 
 An access type to class-wide of tagged limited type introduces ``_master`` variable and dynamic-elab. ::
  
