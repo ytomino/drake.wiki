@@ -22,9 +22,10 @@ I need help to report them! Also, my English is poor as you see so any help in t
 Name-lookup bugs
 ++++++++++++++++
 
-GNAT has many name-lookup bugs related to generics or renames.
+GNAT has many name-lookup bugs related to generics, renames or use type clauses.
 
-Example here: http://gcc.gnu.org/bugzilla/show_bug.cgi?id=48039
+- https://gcc.gnu.org/bugzilla/show_bug.cgi?id=48039
+- https://gcc.gnu.org/bugzilla/show_bug.cgi?id=64869
 
 Prototype checking for intrinsic functions is too strong from gcc-4.6
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -51,7 +52,7 @@ Build-in-place bug from gcc-4.7
 
 AdaCore introduced new finalization-master mechanism and many bugs with it from gcc-4.7.
 
-Example here: https://gist.github.com/ytomino/4239744
+- https://gcc.gnu.org/bugzilla/show_bug.cgi?id=55725 (example: https://gist.github.com/ytomino/4239744)
 
 Class-wide precondition bug (misunderstanding)
 ++++++++++++++++++++++++++++++++++++++++++++++
@@ -67,22 +68,7 @@ The parser cannot parse ``(Parent_Type'(...) with ...)`` and therefore a call to
 
 The current preventive measure includes making an additional initialization-procedure.
 
-Formal types having discriminants cannot match any types
-++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-We cannot use Ada2012-style user-defined references with generics!
-
-I found the source location to fix.
-See [[Patch to match anonymous access discriminants of formal types]].
-
-Empty _elabs, _elabb and finalize_spec, finalize_body
-+++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-These are initialization/finalization routines of packages, but sometimes gcc meaninglessly generates empty routines.
-These empty routines are get called from adainit/adafinal(finalize_library), get made into a executable file, and therefore increase runtime cost.
-
-I want to remove these routines, and find the source locations to fix.
-See [[Patch to remove empty _elabs _elabb]], [[Patch to remove empty finalize_spec finalize_body]].
+- https://gcc.gnu.org/bugzilla/show_bug.cgi?id=62230
 
 Now analyzing
 -------------
