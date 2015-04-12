@@ -1,4 +1,4 @@
-These are patches made for GCC for Drake and are presented *without warranty of any kind*!
+These are patches made for GCC and are presented *without warranty of any kind*!
 
 .. contents::
 
@@ -51,7 +51,8 @@ Build-in-place bug from gcc-4.7
 
 AdaCore introduced new finalization-master mechanism and many bugs with it in gcc-4.7.
 
-- https://gcc.gnu.org/bugzilla/show_bug.cgi?id=55725 (Example: https://gist.github.com/ytomino/4239744)
+- https://gcc.gnu.org/bugzilla/show_bug.cgi?id=55725
+(Example: https://gist.github.com/ytomino/4239744)
 
 Class-wide precondition bug (misunderstanding)
 ++++++++++++++++++++++++++++++++++++++++++++++
