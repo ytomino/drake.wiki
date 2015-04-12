@@ -1,4 +1,6 @@
-See `<https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65683>`_. ::
+See `<https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65683>`_.
+
+.. code-block:: diff
  
  diff --git gcc/ada/freeze.adb gcc/ada/freeze.adb
  index bfee655..459231b 100644
