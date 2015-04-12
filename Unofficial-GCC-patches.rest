@@ -1,4 +1,4 @@
-There are my patches WITHOUT WARRANTY OF ANY KIND.
+These are patches made for GCC for Drake and are presented *without warranty of any kind*!
 
 .. contents::
 
@@ -17,7 +17,7 @@ Only for 4.9
 Unresolved problems
 -------------------
 
-I need help to report them! Also, my English is poor as you see so any help in that department is greatly appreciated :)
+I need help to report them! Also, my English is poor, as you see, so any help in that department is greatly appreciated :)
 
 Name-lookup bugs
 ++++++++++++++++
@@ -27,10 +27,10 @@ GNAT has many name-lookup bugs related to generics, renames or use type clauses.
 - https://gcc.gnu.org/bugzilla/show_bug.cgi?id=48039
 - https://gcc.gnu.org/bugzilla/show_bug.cgi?id=64869
 
-Prototype checking for intrinsic functions is too strong from gcc-4.6
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Prototype checking for intrinsic functions is too strong in gcc-4.6
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-AdaCore introduced prototype checking for intrinsic functions from gcc-4.6.
+AdaCore introduced prototype checking for intrinsic functions in gcc-4.6 .
 It's too strong, however, and warns against correct declarations.
 
 .. code-block:: ada
@@ -44,25 +44,24 @@ It's too strong, however, and warns against correct declarations.
   function isinfl (x : Long_Long_Float) return Integer;
   pragma Import (Intrinsic, isinfl, "__builtin_isinfl"); -- ok
 
-Because ``double``-version builtin functions are declared as not ``DOUBLE`` but ``VAR`` in [[builtins.def|http://gcc.gnu.org/svn/gcc/trunk/gcc/builtins.def]].
-The checker of Ada frontend does not take ``VAR`` correctly.
+Because ``DOUBLE``-version builtin functions are declared as not ``DOUBLE``, but instead as ``VAR`` in [[builtins.def|http://gcc.gnu.org/svn/gcc/trunk/gcc/builtins.def]] the checker in the Ada frontend does not take ``VAR`` correctly.
 
 Build-in-place bug from gcc-4.7
 +++++++++++++++++++++++++++++++
 
-AdaCore introduced new finalization-master mechanism and many bugs with it from gcc-4.7.
+AdaCore introduced new finalization-master mechanism and many bugs with it in gcc-4.7.
 
-- https://gcc.gnu.org/bugzilla/show_bug.cgi?id=55725 (example: https://gist.github.com/ytomino/4239744)
+- https://gcc.gnu.org/bugzilla/show_bug.cgi?id=55725 (Example: https://gist.github.com/ytomino/4239744)
 
 Class-wide precondition bug (misunderstanding)
 ++++++++++++++++++++++++++++++++++++++++++++++
 
 See [[https://groups.google.com/d/msg/comp.lang.ada/3wVf_dRpdX0/xKfxZDya7YUJ]].
 
-To avoid this we should not use the ``Pre'Class`` aspect.
+To avoid this the ``Pre'Class`` aspect is not used.
 
-Ancestor parts could not be aggregated
-++++++++++++++++++++++++++++++++++++++
+Ancestor parts could not be aggregated bug
+++++++++++++++++++++++++++++++++++++++++++
 
 The parser cannot parse ``(Parent_Type'(...) with ...)`` and therefore a call to a built-in-place function cannot be in an ancestor part.
 
@@ -75,7 +74,7 @@ Coextensions
 
 The lifetime rule of coextensions is not implemented correctly.
 
-Please refere `Annotated RM <http://www.adaic.org/resources/add_content/standards/12aarm/html/AA-3-10-2.html>`_.
+Please refer to `Annotated RM <http://www.adaic.org/resources/add_content/standards/12aarm/html/AA-3-10-2.html>`_.
 
 Now analyzing
 -------------
@@ -107,8 +106,7 @@ An access type to class-wide of tagged limited type introduces ``_master`` varia
  	ret
 
 These are necessities for tasks contained in a derived type of the origin tagged limited type.
-However, use of task component is a rare case. These variables and elabations usually lead nowhere.
-So I want to remove these cases.
+However, use of a task component is a rare case. These variables and elaborations usually lead nowhere, so I want to remove these cases.
 
 But for ``for T'Storage_Size use 0;`` (or ``with Storage_Size => 0;``) it is meaningless to remove these.
 
