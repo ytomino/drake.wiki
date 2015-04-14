@@ -370,3 +370,10 @@ Ada.Exceptions.Exception_Information
 Drake added an extra colon(``':'``) after the column number of the default exception message.
 
 These differences should be fixed.
+
+Ada.Task_Identification
+-----------------------
+
+``Image (Environment_Task)`` returns ``"main_task_XXXXXXXXXXXXXXXX"`` in GNAT.
+
+It returns ``"*environment:XXXXXXXXXXXXXXXX"`` in drake.
