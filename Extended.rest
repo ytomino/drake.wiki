@@ -4835,14 +4835,14 @@ Ada.Directories.Less_File_Names
 Ada.Directories.Temporary
 -------------------------
 
-:file: `a-dirtem.ads <https://github.com/ytomino/drake/blob/master/source/directories/machine-apple-darwin/a-dirtem.ads>`_
+:file: `a-dirtem.ads <https://github.com/ytomino/drake/blob/master/source/directories/a-dirtem.ads>`_
 
 | There are subprograms to create temporary file or directory.
 
 Ada.Directories.Volumes
 -----------------------
 
-:file: `a-dirvol.ads <https://github.com/ytomino/drake/blob/master/source/directories/machine-apple-darwin/a-dirvol.ads>`_
+:file: `a-dirvol.ads <https://github.com/ytomino/drake/blob/master/source/directories/a-dirvol.ads>`_
 
 | File system information.
 
