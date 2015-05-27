@@ -28,7 +28,7 @@ Ada
        S : String;
        Source_Location : String := Debug.Source_Location;
        Enclosing_Entity : String := Debug.Enclosing_Entity)
-       return Boolean; -- always True to use in pragma Assert/Check
+       return Boolean -- always True to use in pragma Assert/Check;
  end Debug;
 
 Ada.Assertions
@@ -3809,13 +3809,13 @@ Ada.Text_IO
 .. code-block:: ada
 
  procedure Overloaded_Get (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Character);
  procedure Overloaded_Get (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Wide_Character);
  procedure Overloaded_Get (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Wide_Wide_Character);
  procedure Overloaded_Get (Item : out Character);
  procedure Overloaded_Get (Item : out Wide_Character);
@@ -3823,9 +3823,15 @@ Ada.Text_IO
 
 .. code-block:: ada
 
- procedure Overloaded_Put (File : File_Type; Item : Character);
- procedure Overloaded_Put (File : File_Type; Item : Wide_Character);
- procedure Overloaded_Put (File : File_Type; Item : Wide_Wide_Character);
+ procedure Overloaded_Put (
+    File : File_Type; -- Output_File_Type
+    Item : Character);
+ procedure Overloaded_Put (
+    File : File_Type; -- Output_File_Type
+    Item : Wide_Character);
+ procedure Overloaded_Put (
+    File : File_Type; -- Output_File_Type
+    Item : Wide_Wide_Character);
  procedure Overloaded_Put (Item : Character);
  procedure Overloaded_Put (Item : Wide_Character);
  procedure Overloaded_Put (Item : Wide_Wide_Character);
@@ -3833,15 +3839,15 @@ Ada.Text_IO
 .. code-block:: ada
 
  procedure Overloaded_Look_Ahead (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Character;
     End_Of_Line : out Boolean);
  procedure Overloaded_Look_Ahead (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Wide_Character;
     End_Of_Line : out Boolean);
  procedure Overloaded_Look_Ahead (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Wide_Wide_Character;
     End_Of_Line : out Boolean);
  procedure Overloaded_Look_Ahead (
@@ -3858,18 +3864,19 @@ Ada.Text_IO
 
 .. code-block:: ada
 
- procedure Skip_Ahead (File : File_Type);
+ procedure Skip_Ahead (
+    File : File_Type); -- Input_File_Type
 
 .. code-block:: ada
 
  procedure Overloaded_Get_Immediate (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Character);
  procedure Overloaded_Get_Immediate (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Wide_Character);
  procedure Overloaded_Get_Immediate (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Wide_Wide_Character);
  procedure Overloaded_Get_Immediate (Item : out Character);
  procedure Overloaded_Get_Immediate (Item : out Wide_Character);
@@ -3878,15 +3885,15 @@ Ada.Text_IO
 .. code-block:: ada
 
  procedure Overloaded_Get_Immediate (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Character;
     Available : out Boolean);
  procedure Overloaded_Get_Immediate (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Wide_Character;
     Available : out Boolean);
  procedure Overloaded_Get_Immediate (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Wide_Wide_Character;
     Available : out Boolean);
  procedure Overloaded_Get_Immediate (
@@ -3901,18 +3908,30 @@ Ada.Text_IO
 
 .. code-block:: ada
 
- procedure Overloaded_Get (File : File_Type; Item : out String);
- procedure Overloaded_Get (File : File_Type; Item : out Wide_String);
- procedure Overloaded_Get (File : File_Type; Item : out Wide_Wide_String);
+ procedure Overloaded_Get (
+    File : File_Type; -- Input_File_Type
+    Item : out String);
+ procedure Overloaded_Get (
+    File : File_Type; -- Input_File_Type
+    Item : out Wide_String);
+ procedure Overloaded_Get (
+    File : File_Type; -- Input_File_Type
+    Item : out Wide_Wide_String);
  procedure Overloaded_Get (Item : out String);
  procedure Overloaded_Get (Item : out Wide_String);
  procedure Overloaded_Get (Item : out Wide_Wide_String);
 
 .. code-block:: ada
 
- procedure Overloaded_Put (File : File_Type; Item : String);
- procedure Overloaded_Put (File : File_Type; Item : Wide_String);
- procedure Overloaded_Put (File : File_Type; Item : Wide_Wide_String);
+ procedure Overloaded_Put (
+    File : File_Type; -- Output_File_Type
+    Item : String);
+ procedure Overloaded_Put (
+    File : File_Type; -- Output_File_Type
+    Item : Wide_String);
+ procedure Overloaded_Put (
+    File : File_Type; -- Output_File_Type
+    Item : Wide_Wide_String);
  procedure Overloaded_Put (Item : String);
  procedure Overloaded_Put (Item : Wide_String);
  procedure Overloaded_Put (Item : Wide_Wide_String);
@@ -3920,15 +3939,15 @@ Ada.Text_IO
 .. code-block:: ada
 
  procedure Overloaded_Get_Line (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out String;
     Last : out Natural);
  procedure Overloaded_Get_Line (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Wide_String;
     Last : out Natural);
  procedure Overloaded_Get_Line (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Wide_Wide_String;
     Last : out Natural);
  procedure Overloaded_Get_Line (
@@ -3944,29 +3963,41 @@ Ada.Text_IO
 .. code-block:: ada
 
  procedure Overloaded_Get_Line (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out String_Access);
  procedure Overloaded_Get_Line (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Wide_String_Access);
  procedure Overloaded_Get_Line (
-    File : File_Type;
+    File : File_Type; -- Input_File_Type
     Item : out Wide_Wide_String_Access);
 
 .. code-block:: ada
 
- function Overloaded_Get_Line (File : File_Type) return String;
- function Overloaded_Get_Line (File : File_Type) return Wide_String;
- function Overloaded_Get_Line (File : File_Type) return Wide_Wide_String;
+ function Overloaded_Get_Line (
+    File : File_Type) -- Input_File_Type
+    return String;
+ function Overloaded_Get_Line (
+    File : File_Type) -- Input_File_Type
+    return Wide_String;
+ function Overloaded_Get_Line (
+    File : File_Type) -- Input_File_Type
+    return Wide_Wide_String;
  function Overloaded_Get_Line return String;
  function Overloaded_Get_Line return Wide_String;
  function Overloaded_Get_Line return Wide_Wide_String;
 
 .. code-block:: ada
 
- procedure Overloaded_Put_Line (File : File_Type; Item : String);
- procedure Overloaded_Put_Line (File : File_Type; Item : Wide_String);
- procedure Overloaded_Put_Line (File : File_Type; Item : Wide_Wide_String);
+ procedure Overloaded_Put_Line (
+    File : File_Type; -- Output_File_Type
+    Item : String);
+ procedure Overloaded_Put_Line (
+    File : File_Type; -- Output_File_Type
+    Item : Wide_String);
+ procedure Overloaded_Put_Line (
+    File : File_Type; -- Output_File_Type
+    Item : Wide_Wide_String);
  procedure Overloaded_Put_Line (Item : String);
  procedure Overloaded_Put_Line (Item : Wide_String);
  procedure Overloaded_Put_Line (Item : Wide_Wide_String);
@@ -4033,7 +4064,7 @@ Ada.Text_IO.Editing
 .. code-block:: ada
 
  procedure Overloaded_Put (
-    File : File_Type;
+    File : File_Type; -- Output_File_Type
     Item : Num;
     Pic : Picture;
     Currency : String;
@@ -4041,7 +4072,7 @@ Ada.Text_IO.Editing
     Separator : Character;
     Radix_Mark : Character);
  procedure Overloaded_Put (
-    File : File_Type;
+    File : File_Type; -- Output_File_Type
     Item : Num;
     Pic : Picture;
     Currency : Wide_String;
@@ -4049,7 +4080,7 @@ Ada.Text_IO.Editing
     Separator : Wide_Character;
     Radix_Mark : Wide_Character);
  procedure Overloaded_Put (
-    File : File_Type;
+    File : File_Type; -- Output_File_Type
     Item : Num;
     Pic : Picture;
     Currency : Wide_Wide_String;
@@ -4136,7 +4167,7 @@ Ada.Text_IO.Integer_IO
 .. code-block:: ada
 
  procedure Put (
-    File : File_Type;
+    File : File_Type; -- Output_File_Type
     Item : Num;
     Width : Field := Default_Width;
     Base : Number_Base := Default_Base;
@@ -4173,7 +4204,7 @@ Ada.Text_IO.Modular_IO
 .. code-block:: ada
 
  procedure Put (
-    File : File_Type;
+    File : File_Type; -- Output_File_Type
     Item : Num;
     Width : Field := Default_Width;
     Base : Number_Base := Default_Base;
@@ -4616,7 +4647,8 @@ Interfaces.C.Pointers
  function "-" (
     Left : not null Pointer;
     Right : not null access constant Element)
-    return ptrdiff_t;
+    return ptrdiff_t
+    with Convention => Intrinsic;
 
 .. code-block:: ada
 
@@ -4647,18 +4679,26 @@ Interfaces.C.Pointers
  for Constant_Pointer'Storage_Size use 0;
  
  function "+" (Left : not null Constant_Pointer; Right : ptrdiff_t)
-    return not null Constant_Pointer;
+    return not null Constant_Pointer
+    with Convention => Intrinsic;
  function "+" (Left : ptrdiff_t; Right : not null Constant_Pointer)
-    return not null Constant_Pointer;
+    return not null Constant_Pointer
+    with Convention => Intrinsic;
  function "-" (Left : not null Constant_Pointer; Right : ptrdiff_t)
-    return not null Constant_Pointer;
+    return not null Constant_Pointer
+    with Convention => Intrinsic;
  function "-" (
     Left : not null Constant_Pointer;
     Right : not null access constant Element)
-    return ptrdiff_t;
+    return ptrdiff_t
+    with Convention => Intrinsic;
  
- procedure Increment (Ref : in out not null Constant_Pointer);
- procedure Decrement (Ref : in out not null Constant_Pointer);
+ 
+ procedure Increment (Ref : in out not null Constant_Pointer)
+    with Convention => Intrinsic;
+ procedure Decrement (Ref : in out not null Constant_Pointer)
+    with Convention => Intrinsic;
+ 
  
 
 Interfaces.Fortran
@@ -4974,24 +5014,18 @@ Ada.Numerics.SFMT
 :file: `a-numsfm.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-numsfm.ads>`_
 :reference: `SFMT`
 
-Ada.Numerics.SFMT.Params_19937
-------------------------------
+Ada.Numerics.SFMT_19937
+-----------------------
 
-:file: `a-nspa19.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-nspa19.ads>`_
-:instantiation: `Random`
+:file: `a-nusf19.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-nusf19.ads>`_
+:instantiation: `SFMT`
 :reference: `SFMT`
 
-Ada.Numerics.SFMT.Params_216091
--------------------------------
-
-:file: `a-nspa21.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-nspa21.ads>`_
-:instantiation: `Random`
-:reference: `SFMT`
-
-Ada.Numerics.SFMT.Random
+Ada.Numerics.SFMT_216091
 ------------------------
 
-:file: `a-nusfra.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-nusfra.ads>`_
+:file: `a-nusf21.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-nusf21.ads>`_
+:instantiation: `SFMT`
 :reference: `SFMT`
 
 Ada.Processes
