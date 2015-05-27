@@ -28,7 +28,7 @@ Ada
        S : String;
        Source_Location : String := Debug.Source_Location;
        Enclosing_Entity : String := Debug.Enclosing_Entity)
-       return Boolean -- always True to use in pragma Assert/Check;
+       return Boolean; -- always True to use in pragma Assert/Check
  end Debug;
 
 Ada.Assertions
@@ -4647,8 +4647,7 @@ Interfaces.C.Pointers
  function "-" (
     Left : not null Pointer;
     Right : not null access constant Element)
-    return ptrdiff_t
-    with Convention => Intrinsic;
+    return ptrdiff_t;
 
 .. code-block:: ada
 
@@ -4679,25 +4678,19 @@ Interfaces.C.Pointers
  for Constant_Pointer'Storage_Size use 0;
  
  function "+" (Left : not null Constant_Pointer; Right : ptrdiff_t)
-    return not null Constant_Pointer
-    with Convention => Intrinsic;
+    return not null Constant_Pointer;
  function "+" (Left : ptrdiff_t; Right : not null Constant_Pointer)
-    return not null Constant_Pointer
-    with Convention => Intrinsic;
+    return not null Constant_Pointer;
  function "-" (Left : not null Constant_Pointer; Right : ptrdiff_t)
-    return not null Constant_Pointer
-    with Convention => Intrinsic;
+    return not null Constant_Pointer;
  function "-" (
     Left : not null Constant_Pointer;
     Right : not null access constant Element)
-    return ptrdiff_t
-    with Convention => Intrinsic;
+    return ptrdiff_t;
  
  
- procedure Increment (Ref : in out not null Constant_Pointer)
-    with Convention => Intrinsic;
- procedure Decrement (Ref : in out not null Constant_Pointer)
-    with Convention => Intrinsic;
+ procedure Increment (Ref : in out not null Constant_Pointer);
+ procedure Decrement (Ref : in out not null Constant_Pointer);
  
  
 
