@@ -106,7 +106,7 @@ Ada.Characters.Conversions
     return Wide_Character;
  function To_Wide_String (
     Item : String;
-    Substitute : Wide_Character := ' ') -- additional
+    Substitute : Wide_String := " ") -- additional
     return Wide_String;
 
 .. code-block:: ada
@@ -117,7 +117,7 @@ Ada.Characters.Conversions
     return Wide_Wide_Character;
  function To_Wide_Wide_String (
     Item : String;
-    Substitute : Wide_Wide_Character := ' ') -- additional
+    Substitute : Wide_Wide_String := " ") -- additional
     return Wide_Wide_String;
 
 .. code-block:: ada
@@ -128,8 +128,29 @@ Ada.Characters.Conversions
     return Wide_Wide_Character;
  function To_Wide_Wide_String (
     Item : Wide_String;
-    Substitute : Wide_Wide_Character := ' ') -- additional
+    Substitute : Wide_Wide_String := " ") -- additional
     return Wide_Wide_String;
+
+.. code-block:: ada
+
+ function To_String (
+    Item : Wide_String;
+    Substitute : String)
+    return String;
+
+.. code-block:: ada
+
+ function To_String (
+    Item : Wide_Wide_String;
+    Substitute : String)
+    return String;
+
+.. code-block:: ada
+
+ function To_Wide_String (
+    Item : Wide_Wide_String;
+    Substitute : Wide_String)
+    return Wide_String;
 
 | There are subprograms for code-point based decoding iteration.
 
@@ -1057,6 +1078,11 @@ Ada.Directories
 
  procedure Set_Modification_Time (Name : String; Time : Calendar.Time);
 
+.. code-block:: ada
+
+ function Is_Assigned (Directory_Entry : Directory_Entry_Type)
+    return Boolean;
+
 | Search_Type has its iterator. See below.
 
 .. code-block:: ada
@@ -1088,6 +1114,10 @@ Ada.Directories
 
 .. code-block:: ada
 
+ function Is_Open (Search : Search_Type) return Boolean;
+
+.. code-block:: ada
+
  procedure Search (
     Directory : String;
     Pattern : String := "*"; -- additional default
@@ -1101,18 +1131,21 @@ Ada.Directories
 
  type Cursor is private;
  function Has_Element (Position : Cursor) return Boolean;
- function Element (Container : Search_Type'Class; Position : Cursor)
+ function Element (
+    Container : Search_Type'Class; -- Open_Search_Type'Class
+    Position : Cursor)
     return Directory_Entry_Type;
  type Constant_Reference_Type (
     Element : not null access constant Directory_Entry_Type) is null record
     with Implicit_Dereference => Element;
  function Constant_Reference (
-    Container : aliased Search_Type;
+    Container : aliased Search_Type; -- Open_Search_Type
     Position : Cursor)
     return Constant_Reference_Type;
  package Search_Iterator_Interfaces is
     new Iterator_Interfaces (Cursor, Has_Element);
- function Iterate (Container : Search_Type'Class)
+ function Iterate (
+    Container : Search_Type'Class) -- Open_Search_Type'Class
     return Search_Iterator_Interfaces.Forward_Iterator'Class;
 
 Ada.Directories.Hierarchical_File_Names
@@ -1164,7 +1197,8 @@ Ada.Directories.Information
 .. code-block:: ada
 
  function Read_Symbolic_Link (Name : String) return String;
- function Read_Symbolic_Link (Directory_Entry : Directory_Entry_Type)
+ function Read_Symbolic_Link (
+    Directory_Entry : Directory_Entry_Type) -- Assigned_Directory_Entry_Type
     return String;
 
 | Unique file identifier.
@@ -1173,7 +1207,9 @@ Ada.Directories.Information
 
  type File_Id is mod 2 ** 64; -- 64bit inode
  function Identity (Name : String) return File_Id;
- function Identity (Directory_Entry : Directory_Entry_Type) return File_Id;
+ function Identity (
+    Directory_Entry : Directory_Entry_Type) -- Assigned_Directory_Entry_Type
+    return File_Id;
 
 Ada.Environment_Variables
 -------------------------
@@ -4380,7 +4416,7 @@ Interfaces.C
  function To_char_array (
     Item : String;
     Append_Nul : Boolean := True;
-    Substitute : char := '?') -- Windows only
+    Substitute : char_array := (0 => '?')) -- Windows only
     return char_array;
 
 .. code-block:: ada
@@ -4388,7 +4424,7 @@ Interfaces.C
  function To_C (
     Item : String;
     Append_Nul : Boolean := True;
-    Substitute : char := '?') -- additional
+    Substitute : char_array := (0 => '?')) -- additional
     return char_array
     renames To_char_array;
 
@@ -4397,7 +4433,7 @@ Interfaces.C
  function To_String (
     Item : char_array;
     Trim_Nul : Boolean := True;
-    Substitute : Character := '?') -- unreferenced
+    Substitute : String := "?") -- unreferenced
     return String;
 
 .. code-block:: ada
@@ -4405,7 +4441,7 @@ Interfaces.C
  function To_Ada (
     Item : char_array;
     Trim_Nul : Boolean := True;
-    Substitute : Character := '?') -- additional
+    Substitute : String := "?") -- additional
     return String
     renames To_String;
 
@@ -4416,7 +4452,7 @@ Interfaces.C
     Target : out char_array;
     Count : out size_t;
     Append_Nul : Boolean := True;
-    Substitute : char := '?'); -- Windows only
+    Substitute : char_array := (0 => '?')); -- Windows only
 
 .. code-block:: ada
 
@@ -4425,7 +4461,7 @@ Interfaces.C
     Target : out char_array;
     Count : out size_t;
     Append_Nul : Boolean := True;
-    Substitute : char := '?') -- additional
+    Substitute : char_array := (0 => '?')) -- additional
     renames To_char_array;
 
 .. code-block:: ada
@@ -4435,7 +4471,7 @@ Interfaces.C
     Target : out String;
     Count : out Natural;
     Trim_Nul : Boolean := True;
-    Substitute : Character := '?'); -- unreferenced
+    Substitute : String := "?"); -- unreferenced
 
 .. code-block:: ada
 
@@ -4444,7 +4480,7 @@ Interfaces.C
     Target : out String;
     Count : out Natural;
     Trim_Nul : Boolean := True;
-    Substitute : Character := '?') -- additional
+    Substitute : String := "?") -- additional
     renames To_String;
 
 .. code-block:: ada
@@ -4476,7 +4512,7 @@ Interfaces.C
  function To_wchar_array (
     Item : Wide_String;
     Append_Nul : Boolean := True;
-    Substitute : wchar_t := Wide_Character'Pos ('?')) -- POSIX only
+    Substitute : wchar_array := (0 => Character'Pos ('?'))) -- POSIX only
     return wchar_array;
 
 .. code-block:: ada
@@ -4484,7 +4520,7 @@ Interfaces.C
  function To_C (
     Item : Wide_String;
     Append_Nul : Boolean := True;
-    Substitute : wchar_t := Wide_Character'Pos ('?')) -- additional
+    Substitute : wchar_array := (0 => Character'Pos ('?'))) -- additional
     return wchar_array
     renames To_wchar_array;
 
@@ -4493,7 +4529,7 @@ Interfaces.C
  function To_Wide_String (
     Item : wchar_array;
     Trim_Nul : Boolean := True;
-    Substitute : Wide_Character := '?') -- POSIX only
+    Substitute : Wide_String := "?") -- POSIX only
     return Wide_String;
 
 .. code-block:: ada
@@ -4501,7 +4537,7 @@ Interfaces.C
  function To_Ada (
     Item : wchar_array;
     Trim_Nul : Boolean := True;
-    Substitute : Wide_Character := '?') -- additional
+    Substitute : Wide_String := "?") -- additional
     return Wide_String
     renames To_Wide_String;
 
@@ -4512,7 +4548,7 @@ Interfaces.C
     Target : out wchar_array;
     Count : out size_t;
     Append_Nul : Boolean := True;
-    Substitute : wchar_t := Wide_Character'Pos ('?')); -- POSIX only
+    Substitute : wchar_array := (0 => Character'Pos ('?'))); -- POSIX only
 
 .. code-block:: ada
 
@@ -4521,7 +4557,7 @@ Interfaces.C
     Target : out wchar_array;
     Count : out size_t;
     Append_Nul : Boolean := True;
-    Substitute : wchar_t := Wide_Character'Pos ('?')) -- additional
+    Substitute : wchar_array := (0 => Character'Pos ('?'))) -- additional
     renames To_wchar_array;
 
 .. code-block:: ada
@@ -4531,7 +4567,7 @@ Interfaces.C
     Target : out Wide_String;
     Count : out Natural;
     Trim_Nul : Boolean := True;
-    Substitute : Wide_Character := '?'); -- POSIX only
+    Substitute : Wide_String := "?"); -- POSIX only
 
 .. code-block:: ada
 
@@ -4540,7 +4576,7 @@ Interfaces.C
     Target : out Wide_String;
     Count : out Natural;
     Trim_Nul : Boolean := True;
-    Substitute : Wide_Character := '?') -- additional
+    Substitute : Wide_String := "?") -- additional
     renames To_Wide_String;
 
 | Wide Wide Character and Wide Wide String
@@ -4549,7 +4585,7 @@ Interfaces.C
 
  function To_wchar_t (
     Item : Wide_Wide_Character;
-    Substitute : wchar_t := Wide_Wide_Character'Pos ('?')) -- Windows only
+    Substitute : wchar_t := Character'Pos ('?')) -- Windows only
     return wchar_t;
 
 .. code-block:: ada
@@ -4564,7 +4600,7 @@ Interfaces.C
  function To_wchar_array (
     Item : Wide_Wide_String;
     Append_Nul : Boolean := True;
-    Substitute : wchar_t := Wide_Wide_Character'Pos ('?')) -- Windows only
+    Substitute : wchar_array := (0 => Character'Pos ('?'))) -- Windows only
     return wchar_array;
 
 .. code-block:: ada
@@ -4572,7 +4608,7 @@ Interfaces.C
  function To_Wide_Wide_String (
     Item : wchar_array;
     Trim_Nul : Boolean := True;
-    Substitute : Wide_Wide_Character := '?') -- Windows only
+    Substitute : Wide_Wide_String := "?") -- Windows only
     return Wide_Wide_String;
 
 .. code-block:: ada
@@ -4582,7 +4618,7 @@ Interfaces.C
     Target : out wchar_array;
     Count : out size_t;
     Append_Nul : Boolean := True;
-    Substitute : wchar_t := Wide_Wide_Character'Pos ('?')); -- Windows only
+    Substitute : wchar_array := (0 => Character'Pos ('?'))); -- Windows only
 
 .. code-block:: ada
 
@@ -4591,7 +4627,7 @@ Interfaces.C
     Target : out Wide_Wide_String;
     Count : out Natural;
     Trim_Nul : Boolean := True;
-    Substitute : Wide_Wide_Character := '?'); -- Windows only
+    Substitute : Wide_Wide_String := "?"); -- Windows only
 
 .. code-block:: ada
 
@@ -5365,6 +5401,20 @@ Ada.Text_IO.Terminal
 :file: `a-teiote.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-teiote.ads>`_
 
 | Additional terminal handling subprograms.
+
+Ada.Text_IO.Terminal.Colors
+---------------------------
+
+:file: `a-titeco.ads <https://github.com/ytomino/drake/blob/master/source/textio/a-titeco.ads>`_
+
+| Additional terminal-color handling subprograms.
+
+Ada.Text_IO.Terminal.Colors.Names
+---------------------------------
+
+:file: `a-titcna.ads <https://github.com/ytomino/drake/blob/master/source/textio/machine-apple-darwin/a-titcna.ads>`_
+
+| Constants for platform-depended system colors.
 
 Ada.Unchecked_Reallocation
 --------------------------
