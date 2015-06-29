@@ -8,8 +8,8 @@ Ada
 
 :file: `ada.ads <https://github.com/ytomino/drake/blob/master/source/ada.ads>`_
 
-| This is usable debug output.
-| It placed in package Ada directly, therefore it makes no necessary additonal "with" clause.
+| This package creates usable debug output.
+| It is placed in the package Ada directly, therefore it does force you to use any additional "with" clause.
 
 .. code-block:: ada
 
@@ -36,7 +36,7 @@ Ada.Assertions
 
 :file: `a-assert.ads <https://github.com/ytomino/drake/blob/master/source/a-assert.ads>`_
 
-| Assert reports the source location if it's called without message.
+| Assert reports the source location if it's called without a message.
 
 .. code-block:: ada
 
@@ -51,7 +51,7 @@ Ada.Calendar.Formatting
 
 :file: `a-calfor.ads <https://github.com/ytomino/drake/blob/master/source/calendar/a-calfor.ads>`_
 
-| This function returns seconds in a day including the offset of the time zone.
+| This function returns seconds in a day (including the offset of the time zone).
 
 .. code-block:: ada
 
@@ -70,7 +70,7 @@ Ada.Characters.Conversions
 
 :file: `a-chacon.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-chacon.ads>`_
 
-| This function returns False if Item is in UTF-8 multibyte sequence, otherwise True.
+| This function checks if Item is a UTF-8 multibyte sequence.
 
 .. code-block:: ada
 
@@ -217,7 +217,7 @@ Ada.Characters.Conversions
     Value : out Wide_Wide_Character;
     Is_Illegal_Sequence : out Boolean);
 
-| There are encoding subprograms.
+| Encoding subprograms:
 
 .. code-block:: ada
 
@@ -234,7 +234,7 @@ Ada.Characters.Conversions
     Item : out Wide_Wide_String;
     Last : out Natural);
 
-| Max lengthes of each one multi-byte character, and the rates of expansion.
+| Max lengths of each one multi-byte character, and the rates of expansion:
 
 .. code-block:: ada
 
@@ -286,7 +286,7 @@ Ada.Characters.Latin_1
 
 :file: `a-chlat1.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-chlat1.ads>`_
 
-| These constants are stored as UTF-8, not Character but String.
+| These constants are stored as UTF-8 as a String.
 
 Ada.Command_Line
 ----------------
@@ -309,7 +309,7 @@ Ada.Containers
 
 :file: `a-contai.ads <https://github.com/ytomino/drake/blob/master/source/a-contai.ads>`_
 
-| It's convenience to make a hash function.
+| A convenience to make hash functions.
 
 .. code-block:: ada
 
@@ -5514,4 +5514,3 @@ System.Storage_Pools.Unbounded
 :file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/machine-apple-darwin/s-stpoun.ads>`_
 
 | This package provides a separated stogae pool for local scope.
-
