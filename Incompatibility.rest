@@ -333,8 +333,8 @@ These I/O packages in drake use system calls directly. These do not use ``FILE *
 So, there is no way to access to ``FILE *``.
 
 If you want to use ``Text_IO.File_Type`` as a stream, please use ``Ada.Text_IO.Text_Streams`` package.
-If you want to do low-level operation, please see ``Inside`` packages.
-(Attention please. The packages named ``Inside`` are for implementation. I may change these more easily.)
+If you want to do low-level operation, please see ``Naked`` packages.
+(Attention please. The packages named ``Naked`` are for implementation. I may change these more easily.)
 
 Other packages
 ++++++++++++++
