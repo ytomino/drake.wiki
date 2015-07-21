@@ -9,7 +9,7 @@ Ada
 :file: `ada.ads <https://github.com/ytomino/drake/blob/master/source/ada.ads>`_
 
 | This package creates usable debug output.
-| It is placed in the package Ada directly, therefore it does force you to use any additional "with" clause.
+| It is placed in the package Ada directly, therefore it does not need to write any additional "with" clause.
 
 .. code-block:: ada
 
@@ -70,31 +70,31 @@ Ada.Characters.Conversions
 
 :file: `a-chacon.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-chacon.ads>`_
 
-| This function checks if Item is a UTF-8 multibyte sequence.
-
-.. code-block:: ada
-
- function Is_Wide_Character (Item : Character) return Boolean;
-
-| This function returns False if Item is not in BMP or surrogate pair, otherwise True.
+| Use Is_Wide_String instead of Is_Wide_Character for multi-byte sequence.
+| Is_Wide_String checks if all code-points of Item can be converted to UTF-16 Wide_String (each code-point is in BMP or surrogate pair).
 | These functions Is_XXX_String assume Item contains a legal sequence.
 
 .. code-block:: ada
 
+ function Is_Wide_Character (Item : Character) return Boolean;
  function Is_Wide_String (Item : String) return Boolean;
 
-| This function returns False if Item is in UTF-8 multibyte sequence, otherwise True.
+| Use Is_Wide_Wide_String instead of Is_Wide_Wide_Character for multi-byte sequence.
+| UTF-8 String can always be converted to UTF-32 Wide_Wide_String.
 
 .. code-block:: ada
 
  function Is_Wide_Wide_Character (Item : Character) return Boolean
     renames Is_Wide_Character;
+ --  function Is_Wide_Wide_String (Item : String) return Boolean; -- True
 
-| This function returns False if Item is in UTF-16 surrogate pair, otherwise True.
+| Do not use Is_Wide_Wide_Character for surrogate pair.
+| UTF-16 Wide_String can always be converted to UTF-32 Wide_Wide_String.
 
 .. code-block:: ada
 
  function Is_Wide_Wide_Character (Item : Wide_Character) return Boolean;
+ --  function Is_Wide_Wide_String (Item : Wide_String) return Boolean; -- True
 
 | These functions use Substitute if Item contains illegal byte sequence.
 
@@ -4730,6 +4730,57 @@ Interfaces.C.Pointers
  
  
 
+Interfaces.COBOL
+----------------
+
+:file: `i-cobol.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/i-cobol.ads>`_
+
+.. code-block:: ada
+
+ --  Ada_To_COBOL : array (Character) of COBOL_Character :=
+ --    implementation-defined;
+ function Ada_To_COBOL (
+    Item : Character;
+    Substitute : COBOL_Character := '?')
+    return COBOL_Character;
+
+.. code-block:: ada
+
+ --  COBOL_To_Ada : array (COBOL_Character) of Character :=
+ --    implementation-defined;
+ function COBOL_To_Ada (
+    Item : COBOL_Character;
+    Substitute : Character := '?')
+    return Character;
+
+.. code-block:: ada
+
+ function To_COBOL (
+    Item : String;
+    Substitute : Alphanumeric := "?") -- additional
+    return Alphanumeric;
+ --  modified
+ function To_Ada (
+    Item : Alphanumeric;
+    Substitute : String := "?") -- additional
+    return String;
+
+.. code-block:: ada
+
+ procedure To_COBOL (
+    Item : String;
+    Target : out Alphanumeric;
+    Last : out Natural;
+    Substitute : Alphanumeric := "?"); -- additional
+
+.. code-block:: ada
+
+ procedure To_Ada (
+    Item : Alphanumeric;
+    Target : out String;
+    Last : out Natural;
+    Substitute : String := "?"); -- additional
+
 Interfaces.Fortran
 ------------------
 
@@ -4741,6 +4792,44 @@ Interfaces.Fortran
  --  j : Imaginary renames Single_Precision_Complex_Types.j;
  function i return Imaginary renames Single_Precision_Complex_Types.i;
  function j return Imaginary renames Single_Precision_Complex_Types.j;
+
+.. code-block:: ada
+
+ function To_Fortran (
+    Item : Character;
+    Substitute : Character_Set := '?') -- additional
+    return Character_Set;
+ function To_Ada (
+    Item : Character_Set;
+    Substitute : Character := '?') -- additional
+    return Character;
+
+.. code-block:: ada
+
+ function To_Fortran (
+    Item : String;
+    Substitute : Fortran_Character := "?") -- additional
+    return Fortran_Character;
+ function To_Ada (
+    Item : Fortran_Character;
+    Substitute : String := "?") -- additional, and unreferenced
+    return String;
+
+.. code-block:: ada
+
+ procedure To_Fortran (
+    Item : String;
+    Target : out Fortran_Character;
+    Last : out Natural;
+    Substitute : Fortran_Character := "?"); -- additional
+
+.. code-block:: ada
+
+ procedure To_Ada (
+    Item : Fortran_Character;
+    Target : out String;
+    Last : out Natural;
+    Substitute : String := "?"); -- additional, and unreferenced
 
 System.Storage_Elements
 -----------------------
@@ -4878,6 +4967,8 @@ Ada.Containers.Murmur_Hash_3
 
 :file: `a-cmuha3.ads <https://github.com/ytomino/drake/blob/master/source/hash/a-cmuha3.ads>`_
 :reference: `MurmurHash3`
+
+| 32bit version MurmurHash3 that targets low latency for hash table use.
 
 Ada.Credentials
 ---------------
@@ -5037,25 +5128,33 @@ Ada.Numerics.MT19937
 :file: `a-nummt1.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-nummt1.ads>`_
 :reference: `MT19937`
 
+| Mersenne Twister.
+
 Ada.Numerics.SFMT
 -----------------
 
 :file: `a-numsfm.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-numsfm.ads>`_
 :reference: `SFMT`
 
+| SIMD-oriented Fast Mersenne Twister.
+
 Ada.Numerics.SFMT_19937
 -----------------------
 
 :file: `a-nusf19.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-nusf19.ads>`_
 :instantiation: `SFMT`
-:reference: `SFMT`
+:reference: `SFMT (SFMT-params19937.h)`
+
+| For normal use.
 
 Ada.Numerics.SFMT_216091
 ------------------------
 
 :file: `a-nusf21.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-nusf21.ads>`_
 :instantiation: `SFMT`
-:reference: `SFMT`
+:reference: `SFMT (SFMT-params216091.h)`
+
+| The largest periods.
 
 Ada.Processes
 -------------
@@ -5428,16 +5527,22 @@ Ada.Wide_Characters.Latin_1
 
 :file: `a-wchla1.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-wchla1.ads>`_
 
+| Wide_Character version of Ada.Characters.Latin_1.
+
 Ada.Wide_Wide_Characters.Latin_1
 --------------------------------
 
 :file: `a-zchla1.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-zchla1.ads>`_
+
+| Wide_Wide_Character version of Ada.Characters.Latin_1.
 
 Interfaces.C.Char_Pointers
 --------------------------
 
 :file: `i-cchpoi.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/i-cchpoi.ads>`_
 :instantiation: `Pointers`
+
+| The instance of Interfaces.C.Pointers for char.
 
 Interfaces.C.Generic_Strings
 ----------------------------
@@ -5451,17 +5556,23 @@ Interfaces.C.WChar_Pointers
 :file: `i-cwcpoi.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/i-cwcpoi.ads>`_
 :instantiation: `Pointers`
 
+| The instance of Interfaces.C.Pointers for wchar_t.
+
 Interfaces.C.Wide_WStrings
 --------------------------
 
 :file: `i-cwiwst.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/i-cwiwst.ads>`_
 :instantiation: `Generic_Strings`
 
+| Wide_String and wchar_t version of Interfaces.C.Strings.
+
 Interfaces.C.Wide_Wide_WStrings
 -------------------------------
 
 :file: `i-czwstr.ads <https://github.com/ytomino/drake/blob/master/source/interfaces/i-czwstr.ads>`_
 :instantiation: `Generic_Strings`
+
+| Wide_Wide_String and wchar_t version of Interfaces.C.Strings.
 
 System.Address_To_Constant_Access_Conversions
 ---------------------------------------------
@@ -5514,3 +5625,4 @@ System.Storage_Pools.Unbounded
 :file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/machine-apple-darwin/s-stpoun.ads>`_
 
 | This package provides a separated stogae pool for local scope.
+
