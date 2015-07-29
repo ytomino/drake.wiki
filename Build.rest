@@ -29,11 +29,26 @@ Run make in ``source`` directory of drake ::
 
 The mechanism of exception handling of the runtime library should be matched to your compiler. In drake, the default mechanism of exception handling is setjmp-and-longjmp (SjLj) for 32bit Windows, Win64 SEH for 64bit Windows, or Dwarf2 (ZCX) for other platforms. If you are using i686-w64-mingw32-gcc, check ``gcc -v`` and search the configure flag ``--disable-sjlj-exceptions`` or ``--enable-sjlj-exceptions``. Add ``EH=zcx`` if your gcc is configured to use ZCX.
 
-The makefile has some options.
+Also, the makefile has some options. See below.
+
+Debug level
++++++++++++
+
+Add ``DEBUG`` variable to specify the debug level and optimization.
+
+=========== ============== ================= ================
+DEBUG       for debugging  for optimization  runtime checking
+=========== ============== ================= ================
+0           no debugging   full optimization removed
+1           only backtrace full optimization removed
+2 (default) full debugging minimal           inserted
+=========== ============== ================= ================
 
 ``WITHF=1`` tells gcc [[-ffast-math|http://gcc.gnu.org/onlinedocs/gcc-4.7.2/gcc/Optimize-Options.html#index-ffast_002dmath-872]] and ``pragma Fast_Math;``. This option also suppresses some runtime checks against Ada RM.
 
 ``WITHL=1`` tells gcc [[-flto|http://gcc.gnu.org/onlinedocs/gcc-4.7.2/gcc/Optimize-Options.html#index-flto-859]] in an effort to link time optimization.
+
+Or, add your preferred options into ``CFLAGS``.
 
 Cross compile
 +++++++++++++
