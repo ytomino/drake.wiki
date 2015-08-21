@@ -3,7 +3,7 @@
 Try ACATS
 =========
 
-I have tried ACATS 3.0 for the purpose of finding bugs (but not to pass all tests).
+I have tried ACATS 3.1 for the purpose of finding bugs (but not to pass all tests).
 
 ::
 
@@ -14,8 +14,25 @@ I have tried ACATS 3.0 for the purpose of finding bugs (but not to pass all test
 
 It records failed test results into drake-result.txt, and succeeded tests are ignored on the next try.
 
-If you want to test the original GNAT runtime with ACATS 3.0, use the following command (results are written to gnat-result.txt).
+Status
+------
+
+Current status is in drake-expected.txt_, and this file is used as the expected results.
+
+.. _drake-expected.txt: https://github.com/ytomino/drake/blob/master/examples/acats/drake-expected.txt
+
+Try ACATS with GNAT runtime
+===========================
+
+If you want to test the original GNAT runtime with ACATS 3.1, use the following command in examples/acats directory (results are written to gnat-result.txt).
 
 ::
 
  make RTSDIR= # try with original GNAT runtime
+
+Status of GNAT runtime
+----------------------
+
+See gnat-expected.txt_.
+
+.. _gnat-expected.txt: https://github.com/ytomino/drake/blob/master/examples/acats/gnat-expected.txt
