@@ -121,7 +121,7 @@ Move a operator except relational operators to the beginning of a line.
  SHORTVAR_X := LONGEXPRESSION_A
     + LONGEXPRESSION_B;
 
-Note: This example has lower priority than below `example of a expression`_.
+Note: This example has lower priority than above `example of a expression`_.
 
 *Worse:*
 
