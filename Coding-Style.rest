@@ -1,13 +1,14 @@
-This style guide only serves to outline my preferences, and is not strict.
+This page is just only a memorandum of my preferences, is not strict, and is not guidance for anybody.
 
 .. contents::
 
 Using GNAT style checker
 ========================
 
-GNAT can force use of its style checker in the runtime library.
-This style checking for default rules can be achieved with ``-gnaty3abcefhiklmnprst``
-plus GNAT style rules ``-gnatydISux``.
+GNAT forces GNAT style in the runtime library.
+It's forcibly, not optionally.
+This style checking is the combination of default rules ``-gnaty3abcefhiklmnprst``
+plus additional GNAT style rules ``-gnatydISux``.
 
 To be honest, though, I do not like some of the default rules.
 More specifically I want to use TAB instead of three spaces, keep
@@ -15,7 +16,7 @@ indents in the blank lines, and do not want to write subprogram specs
 for the nested subprograms or to insert two spaces at the beginning of a comment.
 My preference is equivalent to ``-gnatyy-3chbs``.
 
-However, because it's complicated to apply a style option for the runtime library
+However, because it's complicated to apply a style option for the runtime library,
 I'm following GNAT style to simplify use.
 
 On the other hand, do not worry about applying it outside of the runtime library.
@@ -49,7 +50,7 @@ Expressions
 
 Keep a expression in one line, if possible.
 
-*Good:*
+*Good(more better):*
 
 .. code-block:: ada
 
@@ -86,7 +87,7 @@ Keep a sub-expression in one line.
  SHORTVAR_X := LONGEXPRESSION_A
     * (LONGEXPRESSION_B + LONGEXPRESSION_C);
 
-*Worse:*
+*Bad:*
 
 .. code-block:: ada
 
