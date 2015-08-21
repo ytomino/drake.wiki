@@ -1,0 +1,258 @@
+This style is not strict but just only my preference.
+
+.. contents::
+
+Using GNAT style checker
+========================
+
+GNAT forces to use its style checker in the runtime library.
+This checking is default rules ``-gnaty3abcefhiklmnprst``
+plus GNAT style rules ``-gnatydISux``.
+
+To be honest, I do not like some rules of them.
+I want to use TAB instead of three spaces,
+want to keep indents in the blank lines,
+do not want to write subprogram specs for the nested subprograms.
+and do not want to insert two spaces in the comment.
+My preference is equivalent to ``-gnatyy-3chbs``.
+
+However, it's complicated to apply a style option for the runtime library.
+Thus I'm following GNAT style to simplify use.
+
+On the other hand, it shall not be applied to outside of the runtime library.
+I'm enjoying the unrestricted.
+Actual examples are in the example directory. :-)
+
+Line break in the middle of a line
+==================================
+
+Subtypes
+--------
+
+Keep a subtype in one line.
+
+*Better*:
+
+.. code-block:: ada
+
+ subtype LONGSUBTYPE_T is
+    SHORTTYPE_U range SHORTFIRST_A .. SHORTLAST_A;
+
+*Worse*:
+
+.. code-block:: ada
+
+ subtype LONGSUBTYPE_T is SHORTTYPE_U range
+    SHORTFIRST_A .. SHORTLAST_A;
+
+Expressions
+-----------
+
+Keep a expression in one line, if possible.
+
+*More better:*
+
+.. code-block:: ada
+
+ LONGVAR_X :=
+    SHORTEXPRESSION_A * (SHORTEXPRESSION_B + SHORTEXPRESSION_C);
+
+.. code-block:: ada
+
+ LONGVAR_X :=
+    SHORTFUNCTION_P (SHORTEXPRESSION_A, SHORTEXPRESSION_B, SHORTEXPRESSION_C);
+
+.. _`example of a expression`:
+.. code-block:: ada
+
+ LONGVAR_X :=
+    SHORTEXPRESSION_A + SHORTEXPRESSION_B;
+
+Note: This example has higher priority than below `example of a operator`_.
+
+Sub-expressions
+---------------
+
+Keep a sub-expression in one line.
+
+*Better*:
+
+.. code-block:: ada
+
+ SHORTVAR_X := LONGEXPRESSION_A
+    * (LONGEXPRESSION_B + LONGEXPRESSION_C);
+
+*Worse*:
+
+.. code-block:: ada
+
+ SHORTVAR_X := LONGEXPRESSION_A * (LONGEXPRESSION_B
+    + LONGEXPRESSION_C);
+
+Operators
+---------
+
+Move a operator except relational operators to the beginning of a line.
+
+*Better:*
+
+.. code-block:: ada
+
+ if LONGEXPRESSION_A
+    and then LONGEXPRESSION_B
+ then
+
+.. code-block:: ada
+
+ for LONGINDEX_A in
+    SHORTFIRST_A .. SHORTLAST_B
+ loop
+
+.. code-block:: ada
+
+ for LONGINDEX_A in
+    LONGFIRST_A ..
+    LONGLAST_B
+ loop
+
+.. _`example of a operator`:
+.. code-block:: ada
+
+ SHORTVAR_X := LONGEXPRESSION_A
+    + LONGEXPRESSION_B;
+
+Note: This example has lower priority than below `example of a expression`_.
+
+*Worse:*
+
+.. code-block:: ada
+
+ if LONGEXPRESSION_A and then
+    LONGEXPRESSION_B
+ then
+
+.. code-block:: ada
+
+ for LONGINDEX_I
+    in SHORTFIRST_A .. SHORTLAST_B
+ loop
+
+.. code-block:: ada
+
+ for LONGINDEX_A in
+    LONGFIRST_A
+    .. LONGLAST_B
+ loop
+
+.. code-block:: ada
+
+ SHORTVAR_X := LONGEXPRESSION_A +
+    LONGEXPRESSION_B;
+
+Parameters and aspects
+----------------------
+
+Insert line breaks for each parameter if line break is inserted into one place.
+In addition, treat unnamed parameters and named parameters separately.
+
+*Better:*
+
+.. code-block:: ada
+
+ LONGPROCEDURE_P (
+    LONGEXPRESSION_A,
+    SHORTEXPRESSION_B,
+    SHORTEXPRESSION_C);
+
+.. code-block:: ada
+
+ SHORTPROCEDURE_P (SHORTEXPRESSION_A, SHORTEXPRESSION_B,
+    SHORTPARAMETER_C => EXPRESSION_C,
+    LONGPARAMETER_D => EXPRESSION_D);
+
+.. code-block:: ada
+
+ type LONGTYPE_T is private
+    with BOOLEANASPECT_A, BOOLEANASPECT_B,
+       SHORTASPECT_C => EXPRESSION_C, LONGASPECT_D => EXPRESSION_D;
+
+*Worse:*
+
+.. code-block:: ada
+
+ LONGPROCEDURE_P (
+    LONGEXPRESSION_A,
+    SHORTEXPRESSION_B, SHORTEXPRESSION_C);
+
+.. code-block:: ada
+
+ SHORTPROCEDURE_P (SHORTEXPRESSION_A, SHORTEXPRESSION_B, SHORTPARAMETER_C => EXPRESSION_C,
+    LONGPARAMETER_D => EXPRESSION_D);
+
+.. code-block:: ada
+
+ type LONGTYPE_T is private
+    with BOOLEANASPECT_A, BOOLEANASPECT_B, SHORTASPECT_C => EXPRESSION_C,
+       LONGASPECT_D => EXPRESSION_D;
+
+Pragmas for subprograms
+=======================
+
+Move pragmas for subprograms to the last of its group,
+and gather duplicated pragmas for overloaded subprograms in same group into one.
+
+*Better:*
+
+.. code-block:: ada
+
+ type TYPE_T is private; -- one group for TYPE_T
+ 
+ procedure PROCEDURE_A;
+ procedure OVERLOADEDPROCEDURE_X (PARAM : TYPE_T);
+ 
+ pragma Inline (PROCEDURE_A);
+ pragma Inline (OVERLOADEDPROCEDURE_X);
+
+ type TYPE_U is private; -- starting another group for TYPE_U
+ 
+ procedure PROCEDURE_B;
+ procedure OVERLOADEDPROCEDURE_X (PARAM : TYPE_U);
+ 
+ pragma Inline (PROCEDURE_B);
+ pragma Inline (OVERLOADEDPROCEDURE_X);
+
+.. code-block:: ada
+
+ procedure PROCEDURE_A;
+ procedure OVERLOADEDPROCEDURE_B (PARAM : TYPE_T);
+ procedure OVERLOADEDPROCEDURE_B (PARAM : TYPE_U);
+ 
+ pragma Inline (PROCEDURE_A);
+ pragma Inline (OVERLOADEDPROCEDURE_B);
+
+*Worse:*
+
+.. code-block:: ada
+
+ type TYPE_T is private; -- one group for TYPE_T
+ 
+ procedure PROCEDURE_A;
+ procedure OVERLOADEDPROCEDURE_X (PARAM : TYPE_T);
+ 
+ type TYPE_U is private; -- starting another group for TYPE_U
+ 
+ procedure PROCEDURE_B;
+ procedure OVERLOADEDPROCEDURE_X (PARAM : TYPE_U);
+ 
+ pragma Inline (PROCEDURE_A);
+ pragma Inline (PROCEDURE_B);
+ pragma Inline (OVERLOADEDPROCEDURE_X);
+
+.. code-block:: ada
+
+ procedure PROCEDURE_A;
+ pragma Inline (PROCEDURE_A);
+ procedure OVERLOADEDPROCEDURE_B (PARAM : TYPE_T);
+ pragma Inline (OVERLOADEDPROCEDURE_B);
+ procedure OVERLOADEDPROCEDURE_B (PARAM : TYPE_U);
+ pragma Inline (OVERLOADEDPROCEDURE_B);
