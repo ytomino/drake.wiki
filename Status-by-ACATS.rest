@@ -21,6 +21,18 @@ Current status is in drake-expected.txt_, and this file is used as the expected 
 
 .. _drake-expected.txt: https://github.com/ytomino/drake/blob/master/examples/acats/drake-expected.txt
 
+==== ==================================================================
+Mark Meaning
+==== ==================================================================
+P    Passed
+N    Not applicative (passed)
+T    Tentatively passed (passed)
+F    Failed
+C    Compile-time error (failed)
+A    Any unexpected exception is raised (failed)
+U    Untested (I set it not to executed for some reason like dead-lock)
+==== ==================================================================
+
 Try ACATS with GNAT runtime
 ===========================
 
