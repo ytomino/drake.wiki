@@ -1,4 +1,4 @@
-This style is not strict but just only my preference.
+This style guide only serves to outline my preferences, and is not strict.
 
 .. contents::
 
