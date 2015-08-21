@@ -32,6 +32,7 @@ Welcome to the drake wiki!
   - [[Unimplemented required entities]]
   - [[Known Issues and Limitations|Known-Issues-and-Limitations]]
   - [[Optimization Techniques|Optimization-Techniques]]
+  - [[Coding Style]]
   - [[License|License]]
 
 * [[Debugging with GDB]]
