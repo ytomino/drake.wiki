@@ -29,11 +29,11 @@ Welcome to the drake wiki!
     + [[GCC Versions|GCC-Versions]]
     + [[Unofficial GCC patches]]
   
-  - [[Drake Notes|Drake-Notes]]
   - [[Unimplemented required entities]]
   - [[Known Issues and Limitations|Known-Issues-and-Limitations]]
   - [[Optimization Techniques|Optimization-Techniques]]
   - [[Coding Style]]
+  - [[Generating documents]]
   - [[License|License]]
 
 * [[Debugging with GDB]]
