@@ -12,7 +12,7 @@ plus GNAT style rules ``-gnatydISux``.
 To be honest, I do not like some rules of them.
 I want to use TAB instead of three spaces,
 want to keep indents in the blank lines,
-do not want to write subprogram specs for the nested subprograms.
+do not want to write subprogram specs for the nested subprograms,
 and do not want to insert two spaces in the comment.
 My preference is equivalent to ``-gnatyy-3chbs``.
 
@@ -199,7 +199,7 @@ Pragmas for subprograms
 =======================
 
 Move pragmas for subprograms to the last of its group,
-and gather duplicated pragmas for overloaded subprograms in same group into one.
+and gather duplicated pragmas for overloaded subprograms in the same group into one.
 
 *Better:*
 
