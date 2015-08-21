@@ -79,10 +79,21 @@ Keep a sub-expression in one line.
 
 .. code-block:: ada
 
+ SHORTVAR_X := SHORTFUNCTION_P (
+    LONGFUNCTION_Q (SHORTEXPRESSION_A, SHORTEXPRESSION_B));
+
+.. code-block:: ada
+
  SHORTVAR_X := LONGEXPRESSION_A
     * (LONGEXPRESSION_B + LONGEXPRESSION_C);
 
 *Worse*:
+
+.. code-block:: ada
+
+ SHORTVAR_X := SHORTFUNCTION_P (LONGFUNCTION_Q (
+    SHORTEXPRESSION_A,
+    SHORTEXPRESSION_B));
 
 .. code-block:: ada
 
@@ -194,6 +205,26 @@ In addition, treat unnamed parameters and named parameters separately.
  type LONGTYPE_T is private
     with BOOLEANASPECT_A, BOOLEANASPECT_B, SHORTASPECT_C => EXPRESSION_C,
        LONGASPECT_D => EXPRESSION_D;
+
+Null procedures and abstract subprograms
+----------------------------------------
+
+Do not insert a line break for ``null`` or ``abstract``, if possible.
+
+*Better:*
+
+.. code-block:: ada
+
+ procedure PROCEDURE_P (
+    LONGPARAMETER_A : TYPE_T) is null;
+
+*Worse:*
+
+.. code-block:: ada
+
+ procedure PROCEDURE_P (
+    LONGPARAMETER_A : TYPE_T) is
+    null;
 
 Pragmas for subprograms
 =======================
