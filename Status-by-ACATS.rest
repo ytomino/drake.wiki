@@ -1,0 +1,21 @@
+.. contents::
+
+Try ACATS
+=========
+
+I have tried ACATS 3.0 for the purpose of finding bugs (but not to pass all tests).
+
+::
+
+ cd examples/acats
+ make # try all tests
+ make ONCE=xxxxxxx # try one test
+ make CONTINUE=xxxxxxx # try tests from xxxxxxx to last
+
+It records failed test results into drake-result.txt, and succeeded tests are ignored on the next try.
+
+If you want to test the original GNAT runtime with ACATS 3.0, use the following command (results are written to gnat-result.txt).
+
+::
+
+ make RTSDIR= # try with original GNAT runtime
