@@ -27,8 +27,8 @@ Run make in ``source`` directory of drake ::
    IMPORTDIR=~/Downloads/i686-apple-darwin9 \ # translated headers path
    RTSDIR=$PWD/rts-drake # destination path
 
-Selecting the mechanism of exception handling (Windows)
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Select the mechanism of exception handling (32bit Windows)
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 The mechanism of exception handling of the runtime library should be matched to your compiler. In drake, the default mechanism of exception handling is setjmp-and-longjmp (SjLj) for 32bit Windows, Win64 SEH for 64bit Windows, or Dwarf2 (ZCX) for other platforms. If you are using i686-w64-mingw32-gcc, check ``gcc -v`` and search the configure flag ``--disable-sjlj-exceptions`` or ``--enable-sjlj-exceptions``. Add ``EH=zcx`` if your gcc is configured to use ZCX.
 
