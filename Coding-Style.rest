@@ -230,6 +230,9 @@ Do not insert a line break for ``null`` or ``abstract``, if possible.
 Pragmas for subprograms
 =======================
 
+Grouped
+-------
+
 Move pragmas for subprograms to the end of its group declaration,
 and gather duplicated pragmas for overloaded subprograms from the same group into one.
 
@@ -288,3 +291,24 @@ and gather duplicated pragmas for overloaded subprograms from the same group int
  pragma Inline (OVERLOADEDPROCEDURE_B);
  procedure OVERLOADEDPROCEDURE_B (PARAM : TYPE_U);
  pragma Inline (OVERLOADEDPROCEDURE_B);
+
+Non-grouped
+-----------
+
+A blank line is unnecessary between single subprogram and its pragmas.
+This clause is intended to be consistent with library-unit subprograms.
+
+*Good:*
+
+.. code-block:: ada
+
+ procedure LIBRARYUNITPROCEDURE_A;
+ pragma Inline (LIBRARYUNITPROCEDURE_A);
+
+*Bad:*
+
+.. code-block:: ada
+
+ procedure LIBRARYUNITPROCEDURE_A;
+
+ pragma Inline (LIBRARYUNITPROCEDURE_A);
