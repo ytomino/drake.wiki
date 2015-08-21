@@ -5,22 +5,21 @@ This style is not strict but just only my preference.
 Using GNAT style checker
 ========================
 
-GNAT forces to use its style checker in the runtime library.
-This checking is default rules ``-gnaty3abcefhiklmnprst``
+GNAT can force use of its style checker in the runtime library.
+This style checking for default rules can be achieved with ``-gnaty3abcefhiklmnprst``
 plus GNAT style rules ``-gnatydISux``.
 
-To be honest, I do not like some rules of them.
-I want to use TAB instead of three spaces,
-want to keep indents in the blank lines,
-do not want to write subprogram specs for the nested subprograms,
-and do not want to insert two spaces in the comment.
+To be honest, though, I do not like some of the default rules.
+More specifically I want to use TAB instead of three spaces, keep
+indents in the blank lines, and do not want to write subprogram specs
+for the nested subprograms or to insert two spaces at the beginning of a comment.
 My preference is equivalent to ``-gnatyy-3chbs``.
 
-However, it's complicated to apply a style option for the runtime library.
-Thus I'm following GNAT style to simplify use.
+However, because it's complicated to apply a style option for the runtime library
+I'm following GNAT style to simplify use.
 
-On the other hand, it shall not be applied to outside of the runtime library.
-I'm enjoying the unrestricted.
+On the other hand, do not worry about applying it outside of the runtime library.
+I enjoy being unrestricted sometimes.
 Actual examples are in the example directory. :-)
 
 Line break in the middle of a line
@@ -31,14 +30,14 @@ Subtypes
 
 Keep a subtype in one line.
 
-*Better*:
+*Good:*
 
 .. code-block:: ada
 
  subtype LONGSUBTYPE_T is
     SHORTTYPE_U range SHORTFIRST_A .. SHORTLAST_A;
 
-*Worse*:
+*Bad:*
 
 .. code-block:: ada
 
@@ -50,7 +49,7 @@ Expressions
 
 Keep a expression in one line, if possible.
 
-*More better:*
+*Good:*
 
 .. code-block:: ada
 
@@ -68,14 +67,14 @@ Keep a expression in one line, if possible.
  LONGVAR_X :=
     SHORTEXPRESSION_A + SHORTEXPRESSION_B;
 
-Note: This example has higher priority than below `example of a operator`_.
+Note: This example has higher priority than the below `example of a operator`_.
 
 Sub-expressions
 ---------------
 
 Keep a sub-expression in one line.
 
-*Better*:
+*Good:*
 
 .. code-block:: ada
 
@@ -87,7 +86,7 @@ Keep a sub-expression in one line.
  SHORTVAR_X := LONGEXPRESSION_A
     * (LONGEXPRESSION_B + LONGEXPRESSION_C);
 
-*Worse*:
+*Worse:*
 
 .. code-block:: ada
 
@@ -103,9 +102,9 @@ Keep a sub-expression in one line.
 Operators
 ---------
 
-Move a operator except relational operators to the beginning of a line.
+Move a operator excluding relational operators to the beginning of a line.
 
-*Better:*
+*Good:*
 
 .. code-block:: ada
 
@@ -134,7 +133,7 @@ Move a operator except relational operators to the beginning of a line.
 
 Note: This example has lower priority than above `example of a expression`_.
 
-*Worse:*
+*Bad:*
 
 .. code-block:: ada
 
@@ -163,10 +162,10 @@ Note: This example has lower priority than above `example of a expression`_.
 Parameters and aspects
 ----------------------
 
-Insert line breaks for each parameter if line break is inserted into one place.
+Insert line breaks for each parameter if a line break is present between parameters.
 In addition, treat unnamed parameters and named parameters separately.
 
-*Better:*
+*Good:*
 
 .. code-block:: ada
 
@@ -187,7 +186,7 @@ In addition, treat unnamed parameters and named parameters separately.
     with BOOLEANASPECT_A, BOOLEANASPECT_B,
        SHORTASPECT_C => EXPRESSION_C, LONGASPECT_D => EXPRESSION_D;
 
-*Worse:*
+*Bad:*
 
 .. code-block:: ada
 
@@ -211,14 +210,14 @@ Null procedures and abstract subprograms
 
 Do not insert a line break for ``null`` or ``abstract``, if possible.
 
-*Better:*
+*Good:*
 
 .. code-block:: ada
 
  procedure PROCEDURE_P (
     LONGPARAMETER_A : TYPE_T) is null;
 
-*Worse:*
+*Bad:*
 
 .. code-block:: ada
 
@@ -229,10 +228,10 @@ Do not insert a line break for ``null`` or ``abstract``, if possible.
 Pragmas for subprograms
 =======================
 
-Move pragmas for subprograms to the last of its group,
-and gather duplicated pragmas for overloaded subprograms in the same group into one.
+Move pragmas for subprograms to the end of its group declaration,
+and gather duplicated pragmas for overloaded subprograms from the same group into one.
 
-*Better:*
+*Good:*
 
 .. code-block:: ada
 
@@ -261,7 +260,7 @@ and gather duplicated pragmas for overloaded subprograms in the same group into 
  pragma Inline (PROCEDURE_A);
  pragma Inline (OVERLOADEDPROCEDURE_B);
 
-*Worse:*
+*Bad:*
 
 .. code-block:: ada
 
