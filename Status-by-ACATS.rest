@@ -30,7 +30,7 @@ T    Tentatively passed (passed)
 F    Failed
 C    Compile-time error (failed)
 A    Any unexpected exception is raised (failed)
-U    Untested (I set it not to executed for some reason like dead-lock)
+U    Untested (I set it not to execute for some reason like deadlock)
 ==== ==================================================================
 
 Try ACATS with GNAT runtime
