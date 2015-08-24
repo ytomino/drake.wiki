@@ -1,4 +1,4 @@
-This page is just only a memorandum of my preferences, is not strict, and is not guidance for anybody.
+This page is only a memorandum of my preferences, it is not strict, and it is not meant to be guidance for anybody.
 Don't take it seriously.
 
 .. contents::
@@ -7,8 +7,8 @@ Using GNAT style checker
 ========================
 
 GNAT forces GNAT style in the runtime library.
-It's forcibly, not optionally.
-This style checking is the combination of default rules ``-gnaty3abcefhiklmnprst``
+It's forced, not optional.
+This style checking is the combination of the default rules ``-gnaty3abcefhiklmnprst``
 plus additional GNAT style rules ``-gnatydISux``.
 
 To be honest, though, I do not like some of the default rules.
@@ -18,7 +18,7 @@ for the nested subprograms or to insert two spaces at the beginning of a comment
 My preference is equivalent to ``-gnatyy-3chbs``.
 
 However, because it's complicated to apply a style option for the runtime library,
-I'm following GNAT style to simplify use.
+I'm following the GNAT style to simplify use.
 
 On the other hand, do not worry about applying it outside of the runtime library.
 I enjoy being unrestricted sometimes.
@@ -51,7 +51,7 @@ Expressions
 
 Keep a expression in one line, if possible.
 
-*Good(more better):*
+*Good(better):*
 
 .. code-block:: ada
 
