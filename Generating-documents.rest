@@ -17,4 +17,4 @@ Some special comments are parsed by ext_doc.
 
 ``--  modified`` and ``--  extended`` show next one entity to output.
 
-``--  extended from here`` shows all entities from its location to end of a package or a private parts.
+``--  extended from here`` and ``--  modified from here`` shows all entities from its location to end of a package, a private parts, or ``--  to here``.
