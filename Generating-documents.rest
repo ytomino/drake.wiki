@@ -8,8 +8,8 @@ The [[Extended features|Extended]] page of this wiki is generated from source co
 ::
 
  cd examples/
- make build/ext_doc # compile examples/ext_doc.adb to the executable file build/ext_doc
- build/ext_doc > Extended.rest
+ make ext_doc # compile examples/ext_doc.adb
+ bin/ext_doc > Extended.rest
 
 And, copy and paste the restructured text to this wiki.
 
