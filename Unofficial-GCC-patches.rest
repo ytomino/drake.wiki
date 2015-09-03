@@ -9,6 +9,7 @@ For 5 or shortly previous versions
 * [[Patch to remove empty finalize_spec finalize_body]]
 * [[Patch to match anonymous access discriminants of formal types]]
 * [[Patch to fix global buffer overflow reported by ASAN]]
+* [[Patch to always use Raise_From_Controlled_Operation]]
 
 Only for 5
 ----------
