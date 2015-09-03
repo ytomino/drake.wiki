@@ -1,0 +1,17 @@
+.. code-block: diff
+
+ diff --git gcc/ada/exp_ch7.adb gcc/ada/exp_ch7.adb
+ index 2c6683d..11fcfba 100644
+ --- gcc/ada/exp_ch7.adb
+ +++ gcc/ada/exp_ch7.adb
+ @@ -3335,9 +3347,7 @@ package body Exp_Ch7 is
+        --  Standard run-time and .NET/JVM targets use the specialized routine
+        --  Raise_From_Controlled_Operation.
+  
+ -      if Exception_Extra_Info
+ -        and then RTE_Available (RE_Raise_From_Controlled_Operation)
+ -      then
+ +      if RTE_Available (RE_Raise_From_Controlled_Operation) then
+           Stmt :=
+             Make_Procedure_Call_Statement (Data.Loc,
+                Name                   =>
