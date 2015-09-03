@@ -1,3 +1,5 @@
+** Untested. **
+
 Two subprograms for exceptions raised from controlled types are existing in GNAT runtime.
 
 First, ``__gnat_raise_from_controlled_operation`` is called implicitly for ``Finalize`` of controlled types:
