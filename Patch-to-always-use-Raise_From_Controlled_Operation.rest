@@ -1,4 +1,4 @@
-.. code-block: diff
+.. code-block:: diff
 
  diff --git gcc/ada/exp_ch7.adb gcc/ada/exp_ch7.adb
  index 2c6683d..11fcfba 100644
