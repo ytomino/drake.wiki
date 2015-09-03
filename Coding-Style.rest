@@ -316,7 +316,7 @@ This clause is intended to be consistent with library-unit subprograms.
 Avoiding special names
 ======================
 
-See `implementation-defined pragma Unreferenced <http://docs.adacore.com/gnat_rm-docs/html/gnat_rm/gnat_rm/implementation_defined_pragmas.html#pragma-unreferenced>`_.
+See `implementation-defined pragma Unreferenced <https://gcc.gnu.org/onlinedocs/gnat_rm/Pragma-Unreferenced.html>`_.
 
 The compiler does not report the unreferenced or unmodified warnings for names containing ``DISCARD``, ``DUMMY``, ``IGNORE``, ``JUNK``, or ``UNUSED``.
 
