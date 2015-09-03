@@ -14,7 +14,8 @@ First, ``__gnat_raise_from_controlled_operation`` is called implicitly as the ``
  --       __gnat_raise_from_controlled_operation (E);
     end Finalize;
 
-Possibly, it could also be called explicitly from ``__gnat_reraise_library_exception_if_any``.
+In addition, it is also called explicitly from ``__gnat_reraise_library_exception_if_any``.
+So this symbol usually be expected that will be linked into your executable file, unless controlled types are not used at all.
 
 Second, ``__gnat_rcheck_PE_Finalize_Raised_Exception`` is called implicitly as a consequence for using controlled types:
 
