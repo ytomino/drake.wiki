@@ -29,7 +29,7 @@ Second, ``__gnat_rcheck_PE_Finalize_Raised_Exception`` is called implicitly for 
  --       when others =>
  --          __gnat_rcheck_PE_Finalize_Raised_Exception;
  --    end;
- end;
+    end;
 
 ``__gnat_raise_from_controlled_operation`` keeps the exception messages, but ``__gnat_rcheck_PE_Finalize_Raised_Exception`` discards them.
 
