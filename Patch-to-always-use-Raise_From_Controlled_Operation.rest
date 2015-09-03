@@ -1,4 +1,4 @@
-** Untested. **
+**Untested.**
 
 Two subprograms for exceptions raised from controlled types are existing in GNAT runtime.
 
