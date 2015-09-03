@@ -312,3 +312,12 @@ This clause is intended to be consistent with library-unit subprograms.
  procedure LIBRARYUNITPROCEDURE_A;
 
  pragma Inline (LIBRARYUNITPROCEDURE_A);
+
+Avoiding special names
+======================
+
+See `implementation-defined pragma Unreferenced <http://docs.adacore.com/gnat_rm-docs/html/gnat_rm/gnat_rm/implementation_defined_pragmas.html#pragma-unreferenced>`_.
+
+The compiler does not report the unreferenced or unmodified warnings for names containing ``DISCARD``, ``DUMMY``, ``IGNORE``, ``JUNK``, or ``UNUSED``.
+
+Therefore, these names should be only used for local temporary variables, and should not be used for any other purposes.
