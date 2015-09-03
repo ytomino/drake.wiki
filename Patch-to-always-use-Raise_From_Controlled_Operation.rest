@@ -1,6 +1,6 @@
 Two subprograms for exceptions raised from controlled types are existing in GNAT runtime.
 
-``__gnat_raise_from_controlled_operation`` is called implicitly for ``Finalize`` of controlled types:
+First, ``__gnat_raise_from_controlled_operation`` is called implicitly for ``Finalize`` of controlled types:
 
 .. code-block:: ada
 
@@ -14,7 +14,7 @@ Two subprograms for exceptions raised from controlled types are existing in GNAT
 
 Or, it is also called explicitly from ``__gnat_reraise_library_exception_if_any``.
 
-``__gnat_rcheck_PE_Finalize_Raised_Exception`` is called implicitly for using controlled types:
+Second, ``__gnat_rcheck_PE_Finalize_Raised_Exception`` is called implicitly for using controlled types:
 
 .. code-block:: ada
 
