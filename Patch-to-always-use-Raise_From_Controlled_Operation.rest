@@ -1,3 +1,40 @@
+Two subprograms for exceptions raised from controlled types are existing in GNAT runtime.
+
+`__gnat_raise_from_controlled_operation` is called implicitly for `Finalize` of controlled types:
+
+.. code-block:: ada
+
+    procedure Finalize (Object : in out My_Controlled_Type) is
+    begin
+       ...
+ -- exception
+ --    when E : others =>
+ --       __gnat_raise_from_controlled_operation (E);
+    end Finalize;
+
+Or, it is also called explicitly from `__gnat_reraise_library_exception_if_any`.
+
+`__gnat_rcheck_PE_Finalize_Raised_Exception` is called implicitly for using controlled types:
+
+.. code-block:: ada
+
+    declare
+       X : My_Controlled_Type;
+    begin
+       ...
+ -- finally
+ --    begin
+ --       Finalize (X);
+ --    exception
+ --       when others =>
+ --          __gnat_rcheck_PE_Finalize_Raised_Exception;
+ --    end;
+ end;
+
+`__gnat_raise_from_controlled_operation` keeps the exception messages, but `__gnat_rcheck_PE_Finalize_Raised_Exception` discards them.
+
+If `-gnateE` is passed, it would be replaced by `__gnat_raise_from_controlled_operation`. But this switch inserts more additional code for more detailed error messages.
+
 .. code-block:: diff
 
  diff --git gcc/ada/exp_ch7.adb gcc/ada/exp_ch7.adb
