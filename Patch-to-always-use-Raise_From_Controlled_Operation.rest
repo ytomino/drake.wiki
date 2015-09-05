@@ -36,6 +36,18 @@ Second, ``__gnat_rcheck_PE_Finalize_Raised_Exception`` is called implicitly as a
 
 If ``-gnateE`` is passed, it will be replaced by ``__gnat_raise_from_controlled_operation``. But, this switch inserts additional code for detailed error messages.
 
+The outputs by an example raising My_Error from Finalize, with original: ::
+
+ % ./x
+ 
+ raised PROGRAM_ERROR : x.adb:4 finalize/adjust raised exception
+
+``-gnateE`` or patched: ::
+
+ % ./x 
+ 
+ raised PROGRAM_ERROR : adjust/finalize raised P.MY_ERROR: p.adb:4
+
 .. code-block:: diff
 
  diff --git a/gcc/ada/exp_ch7.adb b/gcc/ada/exp_ch7.adb
