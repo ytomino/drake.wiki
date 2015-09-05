@@ -2,17 +2,17 @@
 
 Currently there are two subprograms for exceptions raised from controlled types within the GNAT run-time.
 
-First, ``__gnat_raise_from_controlled_operation`` is called implicitly as the ``Finalize`` subprogram of controlled types:
+First, ``__gnat_raise_from_controlled_operation`` is called implicitly as the ``Assign`` subprogram of controlled types:
 
 .. code-block:: ada
 
-    procedure Finalize (Object : in out My_Controlled_Type) is
+    procedure Assign (Object : in out My_Controlled_Type) is
     begin
        ...
  -- exception
  --    when E : others =>
  --       __gnat_raise_from_controlled_operation (E);
-    end Finalize;
+    end Assign;
 
 In addition, it is also called explicitly from ``__gnat_reraise_library_exception_if_any``.
 So this symbol usually be expected that will be linked into your executable file, unless controlled types are not used at all.
