@@ -48,6 +48,8 @@ The outputs by an example raising My_Error from Finalize, with original: ::
  
  raised PROGRAM_ERROR : adjust/finalize raised P.MY_ERROR: p.adb:4
 
+Note: It's a worrisome problem whether to use this patch or not, because I found that the use of secondary stack is increased in the some cases. The phenomenon is slightly different depending on GNAT runtime or drake. 
+
 .. code-block:: diff
 
  diff --git a/gcc/ada/exp_ch7.adb b/gcc/ada/exp_ch7.adb
