@@ -99,6 +99,8 @@ This patch to always use ``__gnat_rcheck_PE_Finalize_Raised_Exception``.
 The exception messages will be always discarded.
 However, your executable file may be smaller a little.
 
+.. code-block:: diff
+
  diff --git gcc/ada/exp_ch7.adb gcc/ada/exp_ch7.adb
  index 2c6683d..62288a7 100644
  --- gcc/ada/exp_ch7.adb
