@@ -93,7 +93,7 @@ Note: It's a worrisome problem whether to use this patch or not, because I found
              Make_Procedure_Call_Statement (Data.Loc,
                 Name                   =>
 
-*Reversed patch:*
+**Reversed patch:**
 
 This patch to always use ``__gnat_rcheck_PE_Finalize_Raised_Exception``.
 The exception messages will be always discarded.
