@@ -30,7 +30,7 @@ ExFAT   21
 FAT     ?
 FAT32   ?
 NTFS    ?
-======= ======
+======= =======
 
 Compare filenames on HFS+
 *************************
