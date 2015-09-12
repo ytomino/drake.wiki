@@ -19,6 +19,19 @@ Refer [[バッファキャッシュとAIO（1）|http://www.oreilly.co.jp/commun
 
 A buffer size that's suitable for writing should be ``st_blksize`` returned by ``stat``.
 
+f_type
+******
+
+======= =======
+Format  f_type
+======= =======
+HFS+    17
+ExFAT   21
+FAT     ?
+FAT32   ?
+NTFS    ?
+======= ======
+
 Compare filenames on HFS+
 *************************
 
