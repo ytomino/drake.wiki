@@ -318,7 +318,7 @@ Unicode
 SOFT-HYPHEN
 -----------
 
-``Is_Special`` and ``Is_Graphic`` returns ``False`` for SOFT-HYPHEN (U+00AD).
+``Is_Special`` and ``Is_Graphic`` return ``False`` for SOFT-HYPHEN (U+00AD).
 ACATS CXA3001 requires ``True``, but it's an invisible character in Unicode.
 
 See `FAQ - Display of Unsupported Characters <http://unicode.org/faq/unsup_char.html>`_.
