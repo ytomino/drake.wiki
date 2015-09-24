@@ -318,7 +318,15 @@ Unicode
 SOFT-HYPHEN
 -----------
 
-``Is_Special`` and ``Is_Graphic`` return ``False`` for SOFT-HYPHEN (U+00AD).
+SOFT-HYPHEN (U+00AD) is a format character, is a kind of control characters.
+``Is_Special`` and ``Is_Graphic`` return ``False`` for it.
 ACATS CXA3001 requires ``True``, but it's an invisible character in Unicode.
 
 See `FAQ - Display of Unsupported Characters <http://unicode.org/faq/unsup_char.html>`_.
+
+Subscripts
+----------
+
+ª (00AA), ² (00B2), ³ (00B3), µ (00B5), ¹ (00B9), º (00BA), ¼ (00BC), ½ (00BD), ¾ (00BE) are not symbols but other letters (can not be classified to lower or upper, like KANJI) in Unicode.
+``Is_Special`` returns ``False`` and ``Is_Alphanumeric`` returns ``True`` for them.
+ACATS CXA3001 requires the reverse results.
