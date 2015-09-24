@@ -330,3 +330,10 @@ Subscripts
 ª (00AA), ² (00B2), ³ (00B3), µ (00B5), ¹ (00B9), º (00BA), ¼ (00BC), ½ (00BD), ¾ (00BE) are not symbols but other letters (can not be classified to lower or upper, like KANJI) in Unicode.
 ``Is_Special`` returns ``False`` and ``Is_Alphanumeric`` returns ``True`` for them.
 ACATS CXA3001 requires the reverse results.
+
+Upper-case
+----------
+
+ÿ (U+00FF) does not have upper-case form in Latin-1, but have in Unicode, as Ÿ (U+0170).
+``To_Upper ("ÿ")`` returns ``"Ÿ"``.
+However ACATS CXA3002 requires that ``To_Upper`` returns itself for it.
