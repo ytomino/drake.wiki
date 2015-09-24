@@ -311,3 +311,14 @@ We need a dummy of ``___drake_ref_install_exception_handler``, and it's already 
  0000000100000bd4 T start
 
 OK. :-)
+
+Unicode
+=======
+
+SOFT-HYPHEN
+-----------
+
+``Is_Graphic`` returns ``False`` for SOFT-HYPHEN (U+00AD).
+It's an invisible character in Unicode.
+
+See `FAQ - Display of Unsupported Characters <http://unicode.org/faq/unsup_char.html>`_.
