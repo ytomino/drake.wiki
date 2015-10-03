@@ -271,11 +271,74 @@ Ada.Characters.Handling
 
 :file: `a-chahan.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-chahan.ads>`_
 
+.. code-block:: ada
+
+ function Overloaded_Is_Control (Item : Character) return Boolean;
+ function Overloaded_Is_Control (Item : Wide_Character) return Boolean;
+ function Overloaded_Is_Control (Item : Wide_Wide_Character)
+    return Boolean;
+ function Overloaded_Is_Graphic (Item : Character) return Boolean;
+ function Overloaded_Is_Graphic (Item : Wide_Character) return Boolean;
+ function Overloaded_Is_Graphic (Item : Wide_Wide_Character)
+    return Boolean;
+ function Overloaded_Is_Letter (Item : Character) return Boolean;
+ function Overloaded_Is_Letter (Item : Wide_Character) return Boolean;
+ function Overloaded_Is_Letter (Item : Wide_Wide_Character) return Boolean;
+ function Overloaded_Is_Lower (Item : Character) return Boolean;
+ function Overloaded_Is_Lower (Item : Wide_Character) return Boolean;
+ function Overloaded_Is_Lower (Item : Wide_Wide_Character) return Boolean;
+ function Overloaded_Is_Upper (Item : Character) return Boolean;
+ function Overloaded_Is_Upper (Item : Wide_Character) return Boolean;
+ function Overloaded_Is_Upper (Item : Wide_Wide_Character) return Boolean;
+ function Overloaded_Is_Digit (Item : Character) return Boolean;
+ function Overloaded_Is_Digit (Item : Wide_Character) return Boolean;
+ function Overloaded_Is_Digit (Item : Wide_Wide_Character) return Boolean;
+ function Overloaded_Is_Hexadecimal_Digit (Item : Character)
+    return Boolean;
+ function Overloaded_Is_Hexadecimal_Digit (Item : Wide_Character)
+    return Boolean;
+ function Overloaded_Is_Hexadecimal_Digit (Item : Wide_Wide_Character)
+    return Boolean;
+ function Overloaded_Is_Alphanumeric (Item : Character) return Boolean;
+ function Overloaded_Is_Alphanumeric (Item : Wide_Character)
+    return Boolean;
+ function Overloaded_Is_Alphanumeric (Item : Wide_Wide_Character)
+    return Boolean;
+ function Overloaded_Is_Special (Item : Character) return Boolean;
+ function Overloaded_Is_Special (Item : Wide_Character) return Boolean;
+ function Overloaded_Is_Special (Item : Wide_Wide_Character)
+    return Boolean;
+
+.. code-block:: ada
+
+ function Overloaded_To_Lower (Item : Character) return Character;
+ function Overloaded_To_Lower (Item : Wide_Character)
+    return Wide_Character;
+ function Overloaded_To_Lower (Item : Wide_Wide_Character)
+    return Wide_Wide_Character;
+ function Overloaded_To_Upper (Item : Character) return Character;
+ function Overloaded_To_Upper (Item : Wide_Character)
+    return Wide_Character;
+ function Overloaded_To_Upper (Item : Wide_Wide_Character)
+    return Wide_Wide_Character;
+
 | Unicode case folding for comparison.
 
 .. code-block:: ada
 
- function To_Case_Folding (Item : Character) return Character;
+ function To_Case_Folding (Item : Character) return Character
+    renames To_Lower; -- same as To_Lower in ASCII
+
+.. code-block:: ada
+
+ function Overloaded_To_Lower (Item : String) return String;
+ function Overloaded_To_Lower (Item : Wide_String) return Wide_String;
+ function Overloaded_To_Lower (Item : Wide_Wide_String)
+    return Wide_Wide_String;
+ function Overloaded_To_Upper (Item : String) return String;
+ function Overloaded_To_Upper (Item : Wide_String) return Wide_String;
+ function Overloaded_To_Upper (Item : Wide_Wide_String)
+    return Wide_Wide_String;
 
 .. code-block:: ada
 
@@ -1104,6 +1167,10 @@ Ada.Directories
 
 .. code-block:: ada
 
+ function Is_Open (Search : Search_Type) return Boolean;
+
+.. code-block:: ada
+
  procedure Start_Search (
     Search : in out Search_Type;
     Directory : String;
@@ -1120,9 +1187,24 @@ Ada.Directories
     Filter : Filter_Type := (others => True))
     return Search_Type;
 
+| The function version of Get_Next_Entry.
+
 .. code-block:: ada
 
- function Is_Open (Search : Search_Type) return Boolean;
+ function Get_Next_Entry (
+    Search : aliased in out Search_Type) -- Open_Search_Type
+    return Directory_Entry_Type;
+
+| Get Directory_Entry_Type of one file to get plural information.
+
+.. code-block:: ada
+
+ procedure Get_Entry (
+    Name : String;
+    Directory_Entry : out Directory_Entry_Type);
+ function Get_Entry (
+    Name : String)
+    return Directory_Entry_Type;
 
 .. code-block:: ada
 
@@ -1206,6 +1288,15 @@ Ada.Directories.Information
 ---------------------------
 
 :file: `a-dirinf.ads <https://github.com/ytomino/drake/blob/master/source/directories/machine-apple-darwin/a-dirinf.ads>`_
+
+.. code-block:: ada
+
+ type Permission is (
+    Others_Execute, Others_Write, Others_Read,
+    Group_Execute, Group_Write, Group_Read,
+    Owner_Execute, Owner_Write, Owner_Read,
+    Sticky, -- additional
+    Set_Group_ID, Set_User_ID);
 
 | Read a target path of a symbolic link.
 
@@ -1312,7 +1403,7 @@ Ada.Locales
 
 :file: `a-locale.ads <https://github.com/ytomino/drake/blob/master/source/environment/a-locale.ads>`_
 
-| These are language code for ISO 639-1.
+| These are language code defined by ISO 639-1/2.
 | Ada RM requires alpha-3 in spite of that almost all the operating systems use alpha-2.
 
 .. code-block:: ada
@@ -1329,11 +1420,12 @@ Ada.Locales
  
  function To_Alpha_2 (Item : ISO_639_Alpha_3) return ISO_639_Alpha_2;
  function To_Alpha_3 (Item : ISO_639_Alpha_2) return ISO_639_Alpha_3;
+ 
  function Language return ISO_639_Alpha_2;
  function Language return ISO_639_Alpha_3;
  
 
-| These are country code for ISO 3166.
+| These are country code defined by ISO 3166-1.
 
 .. code-block:: ada
 
@@ -1408,7 +1500,7 @@ Ada.Streams.Stream_IO
  --  type Count is range 0 .. implementation-defined;
  subtype Count is Stream_Element_Count;
  subtype Positive_Count is Count range 1 .. Count'Last;
- --  Index into file, in stream elements
+    --  Index into file, in stream elements
 
 .. code-block:: ada
 
@@ -1902,7 +1994,7 @@ Ada.Strings.Fixed
     Source : in out String;
     Side : Trim_End;
     Blank : Character;
-    Justify : Alignment := Strings.Left;
+    Justify : Alignment := Left;
     Pad : Character := Space)
     renames Functions.Trim;
 
@@ -2093,6 +2185,7 @@ Ada.Strings.Maps.Constants
 .. code-block:: ada
 
  function Case_Folding_Map return Character_Mapping;
+ function Base_Map return Character_Mapping;
 
 Ada.Strings.UTF_Encoding
 ------------------------
@@ -2850,7 +2943,7 @@ Ada.Strings.Wide_Fixed
     Source : in out Wide_String;
     Side : Trim_End;
     Blank : Wide_Character;
-    Justify : Alignment := Strings.Left;
+    Justify : Alignment := Left;
     Pad : Wide_Character := Wide_Space)
     renames Wide_Functions.Trim;
 
@@ -2923,8 +3016,15 @@ Ada.Strings.Wide_Maps.Wide_Constants
 
 .. code-block:: ada
 
+ function Base_Set return Wide_Character_Set
+    renames Maps.Constants.Base_Set;
+
+.. code-block:: ada
+
  function Case_Folding_Map return Wide_Character_Mapping
     renames Maps.Constants.Case_Folding_Map;
+ function Base_Map return Wide_Character_Mapping
+    renames Maps.Constants.Base_Map;
 
 Ada.Strings.Wide_Unbounded
 --------------------------
@@ -3517,7 +3617,7 @@ Ada.Strings.Wide_Wide_Fixed
     Source : in out Wide_Wide_String;
     Side : Trim_End;
     Blank : Wide_Wide_Character;
-    Justify : Alignment := Strings.Left;
+    Justify : Alignment := Left;
     Pad : Wide_Wide_Character := Wide_Wide_Space)
     renames Wide_Wide_Functions.Trim;
 
@@ -3590,8 +3690,15 @@ Ada.Strings.Wide_Wide_Maps.Wide_Wide_Constants
 
 .. code-block:: ada
 
+ function Base_Set return Wide_Wide_Character_Set
+    renames Maps.Constants.Base_Set;
+
+.. code-block:: ada
+
  function Case_Folding_Map return Wide_Wide_Character_Mapping
     renames Maps.Constants.Case_Folding_Map;
+ function Base_Map return Wide_Wide_Character_Mapping
+    renames Maps.Constants.Base_Map;
 
 Ada.Strings.Wide_Wide_Unbounded
 -------------------------------
@@ -4067,6 +4174,44 @@ Ada.Text_IO
  procedure Overloaded_Put_Line (Item : String);
  procedure Overloaded_Put_Line (Item : Wide_String);
  procedure Overloaded_Put_Line (Item : Wide_Wide_String);
+
+Ada.Text_IO.Complex_IO
+----------------------
+
+:file: `a-ticoio.ads <https://github.com/ytomino/drake/blob/master/source/textio/a-ticoio.ads>`_
+
+.. code-block:: ada
+
+ procedure Overloaded_Get (
+    From : String;
+    Item : out Complex_Types.Complex;
+    Last : out Positive);
+ procedure Overloaded_Get (
+    From : Wide_String;
+    Item : out Complex_Types.Complex;
+    Last : out Positive);
+ procedure Overloaded_Get (
+    From : Wide_Wide_String;
+    Item : out Complex_Types.Complex;
+    Last : out Positive);
+
+.. code-block:: ada
+
+ procedure Overloaded_Put (
+    To : out String;
+    Item : Complex_Types.Complex;
+    Aft : Field := Default_Aft;
+    Exp : Field := Default_Exp);
+ procedure Overloaded_Put (
+    To : out Wide_String;
+    Item : Complex_Types.Complex;
+    Aft : Field := Default_Aft;
+    Exp : Field := Default_Exp);
+ procedure Overloaded_Put (
+    To : out Wide_Wide_String;
+    Item : Complex_Types.Complex;
+    Aft : Field := Default_Aft;
+    Exp : Field := Default_Exp);
 
 Ada.Text_IO.Editing
 -------------------
@@ -4798,7 +4943,9 @@ Interfaces.COBOL
     Item : String;
     Substitute : Alphanumeric := "?") -- additional
     return Alphanumeric;
- --  modified
+
+.. code-block:: ada
+
  function To_Ada (
     Item : Alphanumeric;
     Substitute : String := "?") -- additional
@@ -5525,6 +5672,18 @@ Ada.Tags.Delegating
 :file: `a-tagdel.ads <https://github.com/ytomino/drake/blob/master/source/a-tagdel.ads>`_
 
 | This package provides Delphi-like interface delegation.
+
+Ada.Text_IO.Generic_Bounded_IO
+------------------------------
+
+:file: `a-tigbio.ads <https://github.com/ytomino/drake/blob/master/source/textio/a-tigbio.ads>`_
+:reference: `Ada.Text_IO.Bounded_IO`
+
+Ada.Text_IO.Generic_Unbounded_IO
+--------------------------------
+
+:file: `a-tiguio.ads <https://github.com/ytomino/drake/blob/master/source/textio/a-tiguio.ads>`_
+:reference: `Ada.Text_IO.Unbounded_IO`
 
 Ada.Text_IO.Iterators
 ---------------------
