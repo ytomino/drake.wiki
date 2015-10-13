@@ -290,3 +290,36 @@ Finally, the following (Code C) is best.
        Do_Something (X (X'First + I), Y (Y'First + I));
     end loop;
  end;
+
+'Length
+^^^^^^^
+
+The attribute ``'Length`` has the cost.
+It may be expanded like ``Integer'Max (0, Item'Last - Item'First + 1)``.
+
+Pay attention to the number of use of ``'Length`` attribute in the one subprogram.
+If ``'Length`` is used twice or more, or used in loop, it should be replaced with single constant.
+On the other hand, if it is used once, it should be kept as use on the spot.
+
+Use in ``if`` statement is excluded. This pattern will be optimized by the compiler.
+
+.. code-block:: ada
+
+ procedure Add_Star_1 (S : String; D : out String) is
+ begin
+    if S'Length > 0 then -- optimized
+       D (D'First) := '*';
+       D (D'First + 1 .. D'First + S'Length) := S; -- count to one
+    end if;
+ end Add_Star_1;
+
+.. code-block:: ada
+
+ function Add_Star_2 (S : String) return String is
+   S_Length : constant Natural := S'Length;
+   Result : String (1 .. S_Length + 1); -- count to one
+ begin
+   Result (1) := '*';
+   Result (2 .. S_Length + 1) := S; -- count to two
+   return Result;
+ end Add_Star_2;
