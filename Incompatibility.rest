@@ -371,6 +371,25 @@ Drake added an extra colon(``':'``) after the column number of the default excep
 
 These differences should be fixed.
 
+Ada.Strings.Fixed.Move
+----------------------
+
+A minor difference is existing. like below.
+
+.. code-block:: ada
+
+ declare
+    Dest : String (1 .. 2);
+ begin
+    Ada.Strings.Fixed.Move (" ABCD ", Dest, Justify => Right, Drop => Right);
+ end;
+
+In GNAT, ``Dest`` will be ``" A"`` by ``Drop => Right``, and ``Justify`` will be ignored.
+
+In drake, ``Dest`` will be ``"AB"``, because the left spaces will be removed by ``Justify => Right`` at first, then, the right overflowed characters will be dropped by ``Drop => Right``.
+
+Both of them pass the tests of ACATS.
+
 Ada.Task_Identification
 -----------------------
 
