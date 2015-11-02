@@ -237,7 +237,7 @@ GNAT.Byte_Order_Mark                Ada.Strings.UTF_Encoding
 GNAT.Calendar                       Ada.Calendar.Formatting
 GNAT.Calendar.Time_IO               Ada.Calendar.Formatting
 GNAT.Case_Util                      Ada.Characters.ASCII.Handling
-GNAT.Debug_Utilities                System.Address_Image
+GNAT.Debug_Utilities                System.Storage_Elements.Formatting
 GNAT.Decode_String                  Ada.Characters.Conversions or Ada.Strings.UTF_Encoding
 GNAT.Decode_UTF8_String             Ada.Characters.Conversions or Ada.Strings.UTF_Encoding
 GNAT.Directory_Operations           Ada.Directories
