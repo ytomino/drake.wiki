@@ -364,17 +364,10 @@ Save your source code as UTF-8, and compile it while keeping the binary form by 
 
 Inevitably, we can't use unicode identifier since the compiler don't think source code as UTF-8.
 
-Ada.Exceptions.Exception_Information
-------------------------------------
-
-Drake added an extra colon(``':'``) after the column number of the default exception message.
-
-These differences should be fixed.
-
 Ada.Strings.Fixed.Move
 ----------------------
 
-A minor difference is existing. like below.
+A minor difference is existing, like below.
 
 .. code-block:: ada
 
