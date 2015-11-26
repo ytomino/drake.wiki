@@ -116,6 +116,7 @@ What's new in gcc-5
 - integer overflow checking is defaulted.
 - Ada 2012 attribute 'Has_Same_Storage.
 - new pragma Default_Scalar_Storage_Order, No_Elaboration_Code_All, No_Tagged_Streams, Prefix_Exception_Messages, and Unevaluated_Use_Of_Old.
+- pragma Suppress_Initialization accepts variables instead of types.
 - new attribute 'Default_Scalar_Storage_Order, and 'Deref.
 - new restriction No_Fixed_IO, No_Multiple_Elaboration, No_Long_Long_Integers, and No_Use_Of_Entity.
 - new intrinsic functions Compilation_Date, and Compilation_Time.
