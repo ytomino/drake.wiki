@@ -738,6 +738,11 @@ Ada.Containers.Indefinite_Ordered_Maps
  function Iterate (Container : Map'Class) -- not primitive
     return Map_Iterator_Interfaces.Reversible_Iterator'Class;
 
+.. code-block:: ada
+
+ function Iterate (Container : Map'Class; First, Last : Cursor)
+    return Map_Iterator_Interfaces.Reversible_Iterator'Class;
+
 Ada.Containers.Indefinite_Ordered_Sets
 --------------------------------------
 
@@ -763,6 +768,11 @@ Ada.Containers.Indefinite_Ordered_Sets
 .. code-block:: ada
 
  function Iterate (Container : Set'Class) -- not primitive
+    return Set_Iterator_Interfaces.Reversible_Iterator'Class;
+
+.. code-block:: ada
+
+ function Iterate (Container : Set'Class; First, Last : Cursor)
     return Set_Iterator_Interfaces.Reversible_Iterator'Class;
 
 Ada.Containers.Indefinite_Vectors
@@ -900,6 +910,11 @@ Ada.Containers.Ordered_Maps
  function Iterate (Container : Map'Class) -- not primitive
     return Map_Iterator_Interfaces.Reversible_Iterator'Class;
 
+.. code-block:: ada
+
+ function Iterate (Container : Map'Class; First, Last : Cursor)
+    return Map_Iterator_Interfaces.Reversible_Iterator'Class;
+
 Ada.Containers.Ordered_Sets
 ---------------------------
 
@@ -925,6 +940,11 @@ Ada.Containers.Ordered_Sets
 .. code-block:: ada
 
  function Iterate (Container : Set'Class) -- not primitive
+    return Set_Iterator_Interfaces.Reversible_Iterator'Class;
+
+.. code-block:: ada
+
+ function Iterate (Container : Set'Class; First, Last : Cursor)
     return Set_Iterator_Interfaces.Reversible_Iterator'Class;
 
 .. code-block:: ada
@@ -1111,31 +1131,6 @@ Ada.Directories
     return String
     renames Hierarchical_File_Names.Containing_Directory;
 
-| There are procedure version.
-
-.. code-block:: ada
-
- procedure Simple_Name (
-    Name : String;
-    First : out Positive;
-    Last : out Natural)
-    renames Hierarchical_File_Names.Simple_Name;
- procedure Containing_Directory (
-    Name : String;
-    First : out Positive;
-    Last : out Natural)
-    renames Hierarchical_File_Names.Containing_Directory;
- procedure Extension (
-    Name : String;
-    First : out Positive;
-    Last : out Natural)
-    renames Hierarchical_File_Names.Extension;
- procedure Base_Name (
-    Name : String;
-    First : out Positive;
-    Last : out Natural)
-    renames Hierarchical_File_Names.Base_Name;
-
 | File_Size is essentially same as Stream_Element_Count.
 
 .. code-block:: ada
@@ -1259,30 +1254,6 @@ Ada.Directories.Hierarchical_File_Names
     Raise_On_Error : Boolean := True) -- additional
     return String
     renames Directories.Containing_Directory;
-
-| There are procedure version.
-
-.. code-block:: ada
-
- procedure Initial_Directory (
-    Name : String;
-    First : out Positive;
-    Last : out Natural)
-    renames Ada.Hierarchical_File_Names.Initial_Directory;
- procedure Relative_Name (
-    Name : String;
-    First : out Positive;
-    Last : out Natural)
-    renames Ada.Hierarchical_File_Names.Relative_Name;
-
-| This function returns the relative name from the base directory.
-| For example: Relative_Name ("A", "B") = "../A", Relative_Name (Name, Initial_Directory (Name)) = Relative_Name (Name)
-
-.. code-block:: ada
-
- function Relative_Name (Name : String; From : String)
-    return String
-    renames Ada.Hierarchical_File_Names.Relative_Name;
 
 Ada.Directories.Information
 ---------------------------
@@ -1442,14 +1413,14 @@ Ada.Locales
 
  --  type Language_Code is new String (1 .. 3)
  --    with Dynamic_Predicate =>
- --       (for all E of Language_Code => E in 'a' .. 'z');
+ --       (for all E of Language_Code => E in 'a' .. 'z'); -- AI12-0037-1
  subtype Language_Code is ISO_639_Alpha_3;
 
 .. code-block:: ada
 
  --  type Country_Code is new String (1 .. 2)
  --    with Dynamic_Predicate =>
- --       (for all E of Country_Code => E in 'A' .. 'Z');
+ --       (for all E of Country_Code => E in 'A' .. 'Z'); -- AI12-0037-1
  subtype Country_Code is ISO_3166_1_Alpha_2;
 
 Ada.Numerics.Generic_Complex_Types
@@ -1605,7 +1576,7 @@ Ada.Strings.Bounded
     Mapping : not null access function (From : Character)
        return Character)
     return Natural
-    renames Maps.Index_Per_Element;
+    renames Maps.Index_Element;
  function Index (
     Source : Bounded_String;
     Pattern : String;
@@ -1653,7 +1624,7 @@ Ada.Strings.Bounded
     Mapping : not null access function (From : Character)
        return Character)
     return Natural
-    renames Maps.Index_Per_Element;
+    renames Maps.Index_Element;
  function Index (
     Source : Bounded_String;
     Pattern : String;
@@ -1695,7 +1666,7 @@ Ada.Strings.Bounded
     Mapping : not null access function (From : Character)
        return Character)
     return Natural
-    renames Maps.Count_Per_Element;
+    renames Maps.Count_Element;
  function Count (
     Source : Bounded_String;
     Pattern : String;
@@ -1732,7 +1703,7 @@ Ada.Strings.Bounded
     Mapping : not null access function (From : Character)
        return Character)
     return Bounded_String
-    renames Maps.Translate_Per_Element;
+    renames Maps.Translate_Element;
  function Translate (
     Source : Bounded_String;
     Mapping : not null access function (From : Wide_Wide_Character)
@@ -1750,7 +1721,7 @@ Ada.Strings.Bounded
     Source : in out Bounded_String;
     Mapping : not null access function (From : Character)
        return Character)
-    renames Maps.Translate_Per_Element;
+    renames Maps.Translate_Element;
  procedure Translate (
     Source : in out Bounded_String;
     Mapping : not null access function (From : Wide_Wide_Character)
@@ -1776,24 +1747,6 @@ Ada.Strings.Fixed
 -----------------
 
 :file: `a-strfix.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-strfix.ads>`_
-
-| These functions search signle character in string.
-
-.. code-block:: ada
-
- function Index (
-    Source : String;
-    Pattern : Character;
-    From : Positive;
-    Going : Direction := Forward)
-    return Natural
-    renames Functions.Index;
- function Index (
-    Source : String;
-    Pattern : Character;
-    Going : Direction := Forward)
-    return Natural
-    renames Functions.Index;
 
 .. code-block:: ada
 
@@ -1836,7 +1789,7 @@ Ada.Strings.Fixed
     Going : Direction := Forward;
     Mapping : not null access function (From : Character) return Character)
     return Natural
-    renames Functions.Maps.Index_Per_Element;
+    renames Functions.Maps.Index_Element;
  function Index (
     Source : String;
     Pattern : String;
@@ -1883,7 +1836,7 @@ Ada.Strings.Fixed
     Going : Direction := Forward;
     Mapping : not null access function (From : Character) return Character)
     return Natural
-    renames Functions.Maps.Index_Per_Element;
+    renames Functions.Maps.Index_Element;
  function Index (
     Source : String;
     Pattern : String;
@@ -1924,7 +1877,7 @@ Ada.Strings.Fixed
     Pattern : String;
     Mapping : not null access function (From : Character) return Character)
     return Natural
-    renames Functions.Maps.Count_Per_Element;
+    renames Functions.Maps.Count_Element;
  function Count (
     Source : String;
     Pattern : String;
@@ -1953,7 +1906,7 @@ Ada.Strings.Fixed
     Source : String;
     Mapping : not null access function (From : Character) return Character)
     return String
-    renames Functions.Maps.Translate_Per_Element;
+    renames Functions.Maps.Translate_Element;
  function Translate (
     Source : String;
     Mapping : not null access function (From : Wide_Wide_Character)
@@ -1969,7 +1922,7 @@ Ada.Strings.Fixed
  procedure Translate (
     Source : in out String;
     Mapping : not null access function (From : Character) return Character)
-    renames Functions.Maps.Translate_Per_Element;
+    renames Functions.Maps.Translate_Element;
  procedure Translate (
     Source : in out String;
     Mapping : not null access function (From : Wide_Wide_Character)
@@ -2140,22 +2093,22 @@ Ada.Strings.Maps
 
 .. code-block:: ada
 
- overriding function "=" (Left, Right : Character_Mapping) return Boolean;
+ function Overloaded_To_Domain (Map : Character_Mapping)
+    return Character_Sequence;
+ function Overloaded_To_Domain (Map : Character_Mapping)
+    return Wide_Character_Sequence;
+ function Overloaded_To_Domain (Map : Character_Mapping)
+    return Wide_Wide_Character_Sequence;
+ function Overloaded_To_Range (Map : Character_Mapping)
+    return Character_Sequence;
+ function Overloaded_To_Range (Map : Character_Mapping)
+    return Wide_Character_Sequence;
+ function Overloaded_To_Range (Map : Character_Mapping)
+    return Wide_Wide_Character_Sequence;
 
 .. code-block:: ada
 
- function Overloaded_To_Domain (Map : Character_Mapping)
-    return Character_Sequence;
- function Overloaded_To_Domain (Map : Character_Mapping)
-    return Wide_Character_Sequence;
- function Overloaded_To_Domain (Map : Character_Mapping)
-    return Wide_Wide_Character_Sequence;
- function Overloaded_To_Range (Map : Character_Mapping)
-    return Character_Sequence;
- function Overloaded_To_Range (Map : Character_Mapping)
-    return Wide_Character_Sequence;
- function Overloaded_To_Range (Map : Character_Mapping)
-    return Wide_Wide_Character_Sequence;
+ overriding function "=" (Left, Right : Character_Mapping) return Boolean;
 
 Ada.Strings.Maps.Constants
 --------------------------
@@ -2305,11 +2258,6 @@ Ada.Strings.Unbounded
 
 .. code-block:: ada
 
- procedure Set_Length (Source : in out Unbounded_String; Length : Natural)
-    renames Unbounded_Strings.Set_Length;
-
-.. code-block:: ada
-
  --  function Index (
  --    Source : Unbounded_String;
  --    Pattern : String;
@@ -2349,7 +2297,7 @@ Ada.Strings.Unbounded
     Going : Direction := Forward;
     Mapping : not null access function (From : Character) return Character)
     return Natural
-    renames Unbounded_Strings.Functions.Maps.Index_Per_Element;
+    renames Unbounded_Strings.Functions.Maps.Index_Element;
  function Index (
     Source : Unbounded_String;
     Pattern : String;
@@ -2396,7 +2344,7 @@ Ada.Strings.Unbounded
     Going : Direction := Forward;
     Mapping : not null access function (From : Character) return Character)
     return Natural
-    renames Unbounded_Strings.Functions.Maps.Index_Per_Element;
+    renames Unbounded_Strings.Functions.Maps.Index_Element;
  function Index (
     Source : Unbounded_String;
     Pattern : String;
@@ -2437,7 +2385,7 @@ Ada.Strings.Unbounded
     Pattern : String;
     Mapping : not null access function (From : Character) return Character)
     return Natural
-    renames Unbounded_Strings.Functions.Maps.Count_Per_Element;
+    renames Unbounded_Strings.Functions.Maps.Count_Element;
  function Count (
     Source : Unbounded_String;
     Pattern : String;
@@ -2456,7 +2404,7 @@ Ada.Strings.Unbounded
     Source : Unbounded_String;
     Mapping : not null access function (From : Character) return Character)
     return Unbounded_String
-    renames Unbounded_Strings.Functions.Maps.Translate_Per_Element;
+    renames Unbounded_Strings.Functions.Maps.Translate_Element;
  function Translate (
     Source : Unbounded_String;
     Mapping : not null access function (From : Wide_Wide_Character)
@@ -2472,7 +2420,7 @@ Ada.Strings.Unbounded
  procedure Translate (
     Source : in out Unbounded_String;
     Mapping : not null access function (From : Character) return Character)
-    renames Unbounded_Strings.Functions.Maps.Translate_Per_Element;
+    renames Unbounded_Strings.Functions.Maps.Translate_Element;
  procedure Translate (
     Source : in out Unbounded_String;
     Mapping : not null access function (From : Wide_Wide_Character)
@@ -2549,7 +2497,7 @@ Ada.Strings.Wide_Bounded
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
     return Natural
-    renames Maps.Index_Per_Element;
+    renames Maps.Index_Element;
  function Index (
     Source : Bounded_Wide_String;
     Pattern : Wide_String;
@@ -2597,7 +2545,7 @@ Ada.Strings.Wide_Bounded
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
     return Natural
-    renames Maps.Index_Per_Element;
+    renames Maps.Index_Element;
  function Index (
     Source : Bounded_Wide_String;
     Pattern : Wide_String;
@@ -2639,7 +2587,7 @@ Ada.Strings.Wide_Bounded
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
     return Natural
-    renames Maps.Count_Per_Element;
+    renames Maps.Count_Element;
  function Count (
     Source : Bounded_Wide_String;
     Pattern : Wide_String;
@@ -2676,7 +2624,7 @@ Ada.Strings.Wide_Bounded
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
     return Bounded_Wide_String
-    renames Maps.Translate_Per_Element;
+    renames Maps.Translate_Element;
  function Translate (
     Source : Bounded_Wide_String;
     Mapping : not null access function (From : Wide_Wide_Character)
@@ -2694,7 +2642,7 @@ Ada.Strings.Wide_Bounded
     Source : in out Bounded_Wide_String;
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
-    renames Maps.Translate_Per_Element;
+    renames Maps.Translate_Element;
  procedure Translate (
     Source : in out Bounded_Wide_String;
     Mapping : not null access function (From : Wide_Wide_Character)
@@ -2720,24 +2668,6 @@ Ada.Strings.Wide_Fixed
 ----------------------
 
 :file: `a-stwifi.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stwifi.ads>`_
-
-| These functions search signle character in string.
-
-.. code-block:: ada
-
- function Index (
-    Source : Wide_String;
-    Pattern : Wide_Character;
-    From : Positive;
-    Going : Direction := Forward)
-    return Natural
-    renames Wide_Functions.Index;
- function Index (
-    Source : Wide_String;
-    Pattern : Wide_Character;
-    Going : Direction := Forward)
-    return Natural
-    renames Wide_Functions.Index;
 
 .. code-block:: ada
 
@@ -2781,7 +2711,7 @@ Ada.Strings.Wide_Fixed
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
     return Natural
-    renames Wide_Functions.Maps.Index_Per_Element;
+    renames Wide_Functions.Maps.Index_Element;
  function Index (
     Source : Wide_String;
     Pattern : Wide_String;
@@ -2829,7 +2759,7 @@ Ada.Strings.Wide_Fixed
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
     return Natural
-    renames Wide_Functions.Maps.Index_Per_Element;
+    renames Wide_Functions.Maps.Index_Element;
  function Index (
     Source : Wide_String;
     Pattern : Wide_String;
@@ -2871,7 +2801,7 @@ Ada.Strings.Wide_Fixed
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
     return Natural
-    renames Wide_Functions.Maps.Count_Per_Element;
+    renames Wide_Functions.Maps.Count_Element;
  function Count (
     Source : Wide_String;
     Pattern : Wide_String;
@@ -2901,7 +2831,7 @@ Ada.Strings.Wide_Fixed
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
     return Wide_String
-    renames Wide_Functions.Maps.Translate_Per_Element;
+    renames Wide_Functions.Maps.Translate_Element;
  function Translate (
     Source : Wide_String;
     Mapping : not null access function (From : Wide_Wide_Character)
@@ -2918,7 +2848,7 @@ Ada.Strings.Wide_Fixed
     Source : in out Wide_String;
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
-    renames Wide_Functions.Maps.Translate_Per_Element;
+    renames Wide_Functions.Maps.Translate_Element;
  procedure Translate (
     Source : in out Wide_String;
     Mapping : not null access function (From : Wide_Wide_Character)
@@ -3039,13 +2969,6 @@ Ada.Strings.Wide_Unbounded
 
 .. code-block:: ada
 
- procedure Set_Length (
-    Source : in out Unbounded_Wide_String;
-    Length : Natural)
-    renames Unbounded_Wide_Strings.Set_Length;
-
-.. code-block:: ada
-
  --  function Index (
  --    Source : Unbounded_Wide_String;
  --    Pattern : Wide_String;
@@ -3086,7 +3009,7 @@ Ada.Strings.Wide_Unbounded
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
     return Natural
-    renames Unbounded_Wide_Strings.Functions.Maps.Index_Per_Element;
+    renames Unbounded_Wide_Strings.Functions.Maps.Index_Element;
  function Index (
     Source : Unbounded_Wide_String;
     Pattern : Wide_String;
@@ -3134,7 +3057,7 @@ Ada.Strings.Wide_Unbounded
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
     return Natural
-    renames Unbounded_Wide_Strings.Functions.Maps.Index_Per_Element;
+    renames Unbounded_Wide_Strings.Functions.Maps.Index_Element;
  function Index (
     Source : Unbounded_Wide_String;
     Pattern : Wide_String;
@@ -3176,7 +3099,7 @@ Ada.Strings.Wide_Unbounded
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
     return Natural
-    renames Unbounded_Wide_Strings.Functions.Maps.Count_Per_Element;
+    renames Unbounded_Wide_Strings.Functions.Maps.Count_Element;
  function Count (
     Source : Unbounded_Wide_String;
     Pattern : Wide_String;
@@ -3196,7 +3119,7 @@ Ada.Strings.Wide_Unbounded
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
     return Unbounded_Wide_String
-    renames Unbounded_Wide_Strings.Functions.Maps.Translate_Per_Element;
+    renames Unbounded_Wide_Strings.Functions.Maps.Translate_Element;
  function Translate (
     Source : Unbounded_Wide_String;
     Mapping : not null access function (From : Wide_Wide_Character)
@@ -3213,7 +3136,7 @@ Ada.Strings.Wide_Unbounded
     Source : in out Unbounded_Wide_String;
     Mapping : not null access function (From : Wide_Character)
        return Wide_Character)
-    renames Unbounded_Wide_Strings.Functions.Maps.Translate_Per_Element;
+    renames Unbounded_Wide_Strings.Functions.Maps.Translate_Element;
  procedure Translate (
     Source : in out Unbounded_Wide_String;
     Mapping : not null access function (From : Wide_Wide_Character)
@@ -3290,7 +3213,7 @@ Ada.Strings.Wide_Wide_Bounded
     Mapping : not null access function (From : Wide_Wide_Character)
        return Wide_Wide_Character)
     return Natural
-    renames Maps.Index;
+    renames Maps.Index_Element;
 
 .. code-block:: ada
 
@@ -3329,7 +3252,7 @@ Ada.Strings.Wide_Wide_Bounded
     Mapping : not null access function (From : Wide_Wide_Character)
        return Wide_Wide_Character)
     return Natural
-    renames Maps.Index;
+    renames Maps.Index_Element;
 
 .. code-block:: ada
 
@@ -3363,7 +3286,7 @@ Ada.Strings.Wide_Wide_Bounded
     Mapping : not null access function (From : Wide_Wide_Character)
        return Wide_Wide_Character)
     return Natural
-    renames Maps.Count;
+    renames Maps.Count_Element;
 
 .. code-block:: ada
 
@@ -3391,10 +3314,9 @@ Ada.Strings.Wide_Wide_Bounded
  function Translate (
     Source : Bounded_Wide_Wide_String;
     Mapping : not null access function (From : Wide_Wide_Character)
-       return Wide_Wide_Character;
-    Drop : Truncation := Error)
+       return Wide_Wide_Character)
     return Bounded_Wide_Wide_String
-    renames Maps.Translate;
+    renames Maps.Translate_Element;
 
 .. code-block:: ada
 
@@ -3404,9 +3326,8 @@ Ada.Strings.Wide_Wide_Bounded
  procedure Translate (
     Source : in out Bounded_Wide_Wide_String;
     Mapping : not null access function (From : Wide_Wide_Character)
-       return Wide_Wide_Character;
-    Drop : Truncation := Error)
-    renames Maps.Translate;
+       return Wide_Wide_Character)
+    renames Maps.Translate_Element;
 
 .. code-block:: ada
 
@@ -3427,24 +3348,6 @@ Ada.Strings.Wide_Wide_Fixed
 
 :file: `a-stzfix.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stzfix.ads>`_
 
-| These functions search signle character in string.
-
-.. code-block:: ada
-
- function Index (
-    Source : Wide_Wide_String;
-    Pattern : Wide_Wide_Character;
-    From : Positive;
-    Going : Direction := Forward)
-    return Natural
-    renames Wide_Wide_Functions.Index;
- function Index (
-    Source : Wide_Wide_String;
-    Pattern : Wide_Wide_Character;
-    Going : Direction := Forward)
-    return Natural
-    renames Wide_Wide_Functions.Index;
-
 .. code-block:: ada
 
  --  function Index (
@@ -3488,7 +3391,7 @@ Ada.Strings.Wide_Wide_Fixed
     Mapping : not null access function (From : Wide_Wide_Character)
        return Wide_Wide_Character)
     return Natural
-    renames Wide_Wide_Functions.Maps.Index;
+    renames Wide_Wide_Functions.Maps.Index_Element;
 
 .. code-block:: ada
 
@@ -3528,7 +3431,7 @@ Ada.Strings.Wide_Wide_Fixed
     Mapping : not null access function (From : Wide_Wide_Character)
        return Wide_Wide_Character)
     return Natural
-    renames Wide_Wide_Functions.Maps.Index;
+    renames Wide_Wide_Functions.Maps.Index_Element;
 
 .. code-block:: ada
 
@@ -3563,7 +3466,7 @@ Ada.Strings.Wide_Wide_Fixed
     Mapping : not null access function (From : Wide_Wide_Character)
        return Wide_Wide_Character)
     return Natural
-    renames Wide_Wide_Functions.Maps.Count;
+    renames Wide_Wide_Functions.Maps.Count_Element;
 
 .. code-block:: ada
 
@@ -3586,7 +3489,7 @@ Ada.Strings.Wide_Wide_Fixed
     Mapping : not null access function (From : Wide_Wide_Character)
        return Wide_Wide_Character)
     return Wide_Wide_String
-    renames Wide_Wide_Functions.Maps.Translate;
+    renames Wide_Wide_Functions.Maps.Translate_Element;
 
 .. code-block:: ada
 
@@ -3596,11 +3499,8 @@ Ada.Strings.Wide_Wide_Fixed
  procedure Translate (
     Source : in out Wide_Wide_String;
     Mapping : not null access function (From : Wide_Wide_Character)
-       return Wide_Wide_Character;
-    Drop : Truncation := Error; -- additional
-    Justify : Alignment := Left; -- additional
-    Pad : Wide_Wide_Character := Wide_Wide_Space) -- additional
-    renames Wide_Wide_Functions.Maps.Translate;
+       return Wide_Wide_Character)
+    renames Wide_Wide_Functions.Maps.Translate_Element;
 
 .. code-block:: ada
 
@@ -3713,13 +3613,6 @@ Ada.Strings.Wide_Wide_Unbounded
 
 .. code-block:: ada
 
- procedure Set_Length (
-    Source : in out Unbounded_Wide_Wide_String;
-    Length : Natural)
-    renames Unbounded_Wide_Wide_Strings.Set_Length;
-
-.. code-block:: ada
-
  --  function Index (
  --    Source : Unbounded_Wide_Wide_String;
  --    Pattern : Wide_Wide_String;
@@ -3761,7 +3654,7 @@ Ada.Strings.Wide_Wide_Unbounded
     Mapping : not null access function (From : Wide_Wide_Character)
        return Wide_Wide_Character)
     return Natural
-    renames Unbounded_Wide_Wide_Strings.Functions.Maps.Index;
+    renames Unbounded_Wide_Wide_Strings.Functions.Maps.Index_Element;
 
 .. code-block:: ada
 
@@ -3801,7 +3694,7 @@ Ada.Strings.Wide_Wide_Unbounded
     Mapping : not null access function (From : Wide_Wide_Character)
        return Wide_Wide_Character)
     return Natural
-    renames Unbounded_Wide_Wide_Strings.Functions.Maps.Index;
+    renames Unbounded_Wide_Wide_Strings.Functions.Maps.Index_Element;
 
 .. code-block:: ada
 
@@ -3836,7 +3729,7 @@ Ada.Strings.Wide_Wide_Unbounded
     Mapping : not null access function (From : Wide_Wide_Character)
        return Wide_Wide_Character)
     return Natural
-    renames Unbounded_Wide_Wide_Strings.Functions.Maps.Count;
+    renames Unbounded_Wide_Wide_Strings.Functions.Maps.Count_Element;
 
 .. code-block:: ada
 
@@ -3849,7 +3742,7 @@ Ada.Strings.Wide_Wide_Unbounded
     Mapping : not null access function (From : Wide_Wide_Character)
        return Wide_Wide_Character)
     return Unbounded_Wide_Wide_String
-    renames Unbounded_Wide_Wide_Strings.Functions.Maps.Translate;
+    renames Unbounded_Wide_Wide_Strings.Functions.Maps.Translate_Element;
 
 .. code-block:: ada
 
@@ -3860,7 +3753,7 @@ Ada.Strings.Wide_Wide_Unbounded
     Source : in out Unbounded_Wide_Wide_String;
     Mapping : not null access function (From : Wide_Wide_Character)
        return Wide_Wide_Character)
-    renames Unbounded_Wide_Wide_Strings.Functions.Maps.Translate;
+    renames Unbounded_Wide_Wide_Strings.Functions.Maps.Translate_Element;
 
 .. code-block:: ada
 
@@ -4838,67 +4731,31 @@ Interfaces.C.Pointers
 
 .. code-block:: ada
 
- --  function Value (Ref : Pointer; Terminator : Element := Default_Terminator)
- --    return Element_Array;
- function Value (
-    Ref : access constant Element; -- CXB3014 requires null
-    Terminator : Element := Default_Terminator)
-    return Element_Array;
+ type Constant_Pointer is access constant Element;
+ for Constant_Pointer'Storage_Size use 0;
 
 .. code-block:: ada
 
- --  function Value (Ref : Pointer; Length : ptrdiff_t)
- --    return Element_Array;
- function Value (
-    Ref : access constant Element; -- CXB3014 requires null
-    Length : ptrdiff_t)
-    return Element_Array;
+ function "+" (
+    Left : ptrdiff_t;
+    Right : not null Pointer) -- null exclusion
+    return not null Pointer;
 
 .. code-block:: ada
 
  --  function "-" (Left : Pointer; Right : Pointer) return ptrdiff_t;
  function "-" (
-    Left : not null Pointer;
+    Left : not null Pointer; -- null exclusion
     Right : not null access constant Element)
     return ptrdiff_t;
 
 .. code-block:: ada
 
- --  function Virtual_Length (
- --    Ref : Pointer;
- --    Terminator : Element := Default_Terminator)
- --    return ptrdiff_t;
- function Virtual_Length (
-    Ref : access constant Element; -- CXB3016 requires null
-    Terminator : Element := Default_Terminator)
-    return ptrdiff_t;
-
-| This overloaded version Virtual_Length gets the length of Ref less than or equal to Limit.
+ procedure Increment (
+    Ref : in out not null Pointer); -- null exclusion
 
 .. code-block:: ada
 
- function Virtual_Length (
-    Ref : not null access constant Element;
-    Limit : ptrdiff_t;
-    Terminator : Element := Default_Terminator)
-    return ptrdiff_t;
-
-.. code-block:: ada
-
- --  procedure Copy_Array (
- --    Source : Pointer;
- --    Target : Pointer;
- --    Length : ptrdiff_t);
- procedure Copy_Array (
-    Source : access constant Element; -- CXB3016 requires null
-    Target : access Element;
-    Length : ptrdiff_t);
-
-.. code-block:: ada
-
- type Constant_Pointer is access constant Element;
- for Constant_Pointer'Storage_Size use 0;
- 
  function "+" (Left : not null Constant_Pointer; Right : ptrdiff_t)
     return not null Constant_Pointer;
  function "+" (Left : ptrdiff_t; Right : not null Constant_Pointer)
@@ -4913,6 +4770,16 @@ Interfaces.C.Pointers
  procedure Increment (Ref : in out not null Constant_Pointer);
  procedure Decrement (Ref : in out not null Constant_Pointer);
  
+
+| This overloaded version Virtual_Length gets the length of Ref less than or equal to Limit.
+
+.. code-block:: ada
+
+ function Virtual_Length (
+    Ref : not null access constant Element;
+    Limit : ptrdiff_t;
+    Terminator : Element := Default_Terminator)
+    return ptrdiff_t;
 
 Interfaces.COBOL
 ----------------
@@ -5457,13 +5324,13 @@ Ada.Strings.Bounded_Strings.Functions
 -------------------------------------
 
 :file: `a-sbstfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbstfu.ads>`_
-:instantiation: `Generic_Functions`
+:instantiation: `Generic_Functions (Strings.Functions)`
 
 Ada.Strings.Bounded_Strings.Functions.Maps
 ------------------------------------------
 
 :file: `a-sbsfma.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbsfma.ads>`_
-:instantiation: `Generic_Maps`
+:instantiation: `Generic_Maps (Strings.Functions.Maps)`
 
 Ada.Strings.Bounded_Wide_Strings
 --------------------------------
@@ -5475,13 +5342,13 @@ Ada.Strings.Bounded_Wide_Strings.Functions
 ------------------------------------------
 
 :file: `a-sbwsfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbwsfu.ads>`_
-:instantiation: `Generic_Functions`
+:instantiation: `Generic_Functions (Wide_Functions)`
 
 Ada.Strings.Bounded_Wide_Strings.Functions.Maps
 -----------------------------------------------
 
 :file: `a-sbwsfm.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbwsfm.ads>`_
-:instantiation: `Generic_Maps`
+:instantiation: `Generic_Maps (Wide_Functions.Maps)`
 
 Ada.Strings.Bounded_Wide_Wide_Strings
 -------------------------------------
@@ -5493,13 +5360,13 @@ Ada.Strings.Bounded_Wide_Wide_Strings.Functions
 -----------------------------------------------
 
 :file: `a-sbzsfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbzsfu.ads>`_
-:instantiation: `Generic_Functions`
+:instantiation: `Generic_Functions (Wide_Wide_Functions)`
 
 Ada.Strings.Bounded_Wide_Wide_Strings.Functions.Maps
 ----------------------------------------------------
 
 :file: `a-sbzsfm.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbzsfm.ads>`_
-:instantiation: `Generic_Maps`
+:instantiation: `Generic_Maps (Wide_Wide_Functions.Maps)`
 
 Ada.Strings.Composites
 ----------------------
@@ -5519,7 +5386,7 @@ Ada.Strings.Functions
 ---------------------
 
 :file: `a-strfun.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-strfun.ads>`_
-:instantiation: `Generic_Fixed`
+:instantiation: `Generic_Functions`
 
 Ada.Strings.Functions.Maps
 --------------------------
@@ -5539,10 +5406,10 @@ Ada.Strings.Generic_Equal_Case_Insensitive
 :file: `a-sgecin.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sgecin.ads>`_
 :reference: `Ada.Strings.Equal_Case_Insensitive`
 
-Ada.Strings.Generic_Fixed
--------------------------
+Ada.Strings.Generic_Functions
+-----------------------------
 
-:file: `a-stgefi.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgefi.ads>`_
+:file: `a-stgefu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgefu.ads>`_
 :reference: `Ada.Strings.Fixed`
 
 Ada.Strings.Generic_Hash
@@ -5598,13 +5465,13 @@ Ada.Strings.Unbounded_Strings.Functions
 ---------------------------------------
 
 :file: `a-sustfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sustfu.ads>`_
-:instantiation: `Generic_Functions`
+:instantiation: `Generic_Functions (Strings.Functions)`
 
 Ada.Strings.Unbounded_Strings.Functions.Maps
 --------------------------------------------
 
 :file: `a-susfma.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-susfma.ads>`_
-:instantiation: `Generic_Maps`
+:instantiation: `Generic_Maps (Strings.Functions.Maps)`
 
 Ada.Strings.Unbounded_Wide_Strings
 ----------------------------------
@@ -5616,13 +5483,13 @@ Ada.Strings.Unbounded_Wide_Strings.Functions
 --------------------------------------------
 
 :file: `a-suwsfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suwsfu.ads>`_
-:instantiation: `Generic_Functions`
+:instantiation: `Generic_Functions (Wide_Functions)`
 
 Ada.Strings.Unbounded_Wide_Strings.Functions.Maps
 -------------------------------------------------
 
 :file: `a-suwsfm.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suwsfm.ads>`_
-:instantiation: `Generic_Maps`
+:instantiation: `Generic_Maps (Wide_Functions.Maps)`
 
 Ada.Strings.Unbounded_Wide_Wide_Strings
 ---------------------------------------
@@ -5634,19 +5501,19 @@ Ada.Strings.Unbounded_Wide_Wide_Strings.Functions
 -------------------------------------------------
 
 :file: `a-suzsfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suzsfu.ads>`_
-:instantiation: `Generic_Functions`
+:instantiation: `Generic_Functions (Wide_Wide_Functions)`
 
 Ada.Strings.Unbounded_Wide_Wide_Strings.Functions.Maps
 ------------------------------------------------------
 
 :file: `a-suzsfm.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suzsfm.ads>`_
-:instantiation: `Generic_Maps`
+:instantiation: `Generic_Maps (Wide_Wide_Functions.Maps)`
 
 Ada.Strings.Wide_Functions
 --------------------------
 
 :file: `a-stwifu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stwifu.ads>`_
-:instantiation: `Generic_Fixed`
+:instantiation: `Generic_Functions`
 
 Ada.Strings.Wide_Functions.Maps
 -------------------------------
@@ -5658,7 +5525,7 @@ Ada.Strings.Wide_Wide_Functions
 -------------------------------
 
 :file: `a-stzfun.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stzfun.ads>`_
-:instantiation: `Generic_Fixed`
+:instantiation: `Generic_Functions`
 
 Ada.Strings.Wide_Wide_Functions.Maps
 ------------------------------------
@@ -5823,4 +5690,3 @@ System.Storage_Pools.Unbounded
 :file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/machine-apple-darwin/s-stpoun.ads>`_
 
 | This package provides a separated stogae pool for local scope.
-
