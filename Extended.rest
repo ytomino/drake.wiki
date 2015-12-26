@@ -5324,13 +5324,13 @@ Ada.Strings.Bounded_Strings.Functions
 -------------------------------------
 
 :file: `a-sbstfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbstfu.ads>`_
-:instantiation: `Generic_Functions (Strings.Functions)`
+:instantiation: `Generic_Functions`
 
 Ada.Strings.Bounded_Strings.Functions.Maps
 ------------------------------------------
 
 :file: `a-sbsfma.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbsfma.ads>`_
-:instantiation: `Generic_Maps (Strings.Functions.Maps)`
+:instantiation: `Generic_Maps`
 
 Ada.Strings.Bounded_Wide_Strings
 --------------------------------
@@ -5342,13 +5342,13 @@ Ada.Strings.Bounded_Wide_Strings.Functions
 ------------------------------------------
 
 :file: `a-sbwsfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbwsfu.ads>`_
-:instantiation: `Generic_Functions (Wide_Functions)`
+:instantiation: `Generic_Functions`
 
 Ada.Strings.Bounded_Wide_Strings.Functions.Maps
 -----------------------------------------------
 
 :file: `a-sbwsfm.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbwsfm.ads>`_
-:instantiation: `Generic_Maps (Wide_Functions.Maps)`
+:instantiation: `Generic_Maps`
 
 Ada.Strings.Bounded_Wide_Wide_Strings
 -------------------------------------
@@ -5360,13 +5360,13 @@ Ada.Strings.Bounded_Wide_Wide_Strings.Functions
 -----------------------------------------------
 
 :file: `a-sbzsfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbzsfu.ads>`_
-:instantiation: `Generic_Functions (Wide_Wide_Functions)`
+:instantiation: `Generic_Functions`
 
 Ada.Strings.Bounded_Wide_Wide_Strings.Functions.Maps
 ----------------------------------------------------
 
 :file: `a-sbzsfm.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sbzsfm.ads>`_
-:instantiation: `Generic_Maps (Wide_Wide_Functions.Maps)`
+:instantiation: `Generic_Maps`
 
 Ada.Strings.Composites
 ----------------------
@@ -5465,13 +5465,13 @@ Ada.Strings.Unbounded_Strings.Functions
 ---------------------------------------
 
 :file: `a-sustfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sustfu.ads>`_
-:instantiation: `Generic_Functions (Strings.Functions)`
+:instantiation: `Generic_Functions`
 
 Ada.Strings.Unbounded_Strings.Functions.Maps
 --------------------------------------------
 
 :file: `a-susfma.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-susfma.ads>`_
-:instantiation: `Generic_Maps (Strings.Functions.Maps)`
+:instantiation: `Generic_Maps`
 
 Ada.Strings.Unbounded_Wide_Strings
 ----------------------------------
@@ -5483,13 +5483,13 @@ Ada.Strings.Unbounded_Wide_Strings.Functions
 --------------------------------------------
 
 :file: `a-suwsfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suwsfu.ads>`_
-:instantiation: `Generic_Functions (Wide_Functions)`
+:instantiation: `Generic_Functions`
 
 Ada.Strings.Unbounded_Wide_Strings.Functions.Maps
 -------------------------------------------------
 
 :file: `a-suwsfm.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suwsfm.ads>`_
-:instantiation: `Generic_Maps (Wide_Functions.Maps)`
+:instantiation: `Generic_Maps`
 
 Ada.Strings.Unbounded_Wide_Wide_Strings
 ---------------------------------------
@@ -5501,13 +5501,13 @@ Ada.Strings.Unbounded_Wide_Wide_Strings.Functions
 -------------------------------------------------
 
 :file: `a-suzsfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suzsfu.ads>`_
-:instantiation: `Generic_Functions (Wide_Wide_Functions)`
+:instantiation: `Generic_Functions`
 
 Ada.Strings.Unbounded_Wide_Wide_Strings.Functions.Maps
 ------------------------------------------------------
 
 :file: `a-suzsfm.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suzsfm.ads>`_
-:instantiation: `Generic_Maps (Wide_Wide_Functions.Maps)`
+:instantiation: `Generic_Maps`
 
 Ada.Strings.Wide_Functions
 --------------------------
