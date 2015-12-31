@@ -425,7 +425,8 @@ Ada.Containers.Doubly_Linked_Lists
  function Find (
     Container : List;
     Item : Element_Type;
-    Position : Cursor) return Cursor;
+    Position : Cursor)
+    return Cursor;
 
 .. code-block:: ada
 
@@ -518,6 +519,13 @@ Ada.Containers.Hashed_Sets
 
 .. code-block:: ada
 
+ generic
+    type Index_Type is (<>);
+    type Element_Array is array (Index_Type range <>) of Element_Type;
+ function Generic_Array_To_Set (S : Element_Array) return Set;
+
+.. code-block:: ada
+
  procedure Iterate (
     Container : Set'Class; -- not primitive
     Process : not null access procedure (Position : Cursor));
@@ -526,13 +534,6 @@ Ada.Containers.Hashed_Sets
 
  function Iterate (Container : Set'Class) -- not primitive
     return Set_Iterator_Interfaces.Forward_Iterator'Class;
-
-.. code-block:: ada
-
- generic
-    type Index_Type is (<>);
-    type Element_Array is array (Index_Type range <>) of Element_Type;
- function Generic_Array_To_Set (S : Element_Array) return Set;
 
 Ada.Containers.Indefinite_Doubly_Linked_Lists
 ---------------------------------------------
@@ -565,7 +566,8 @@ Ada.Containers.Indefinite_Doubly_Linked_Lists
  function Find (
     Container : List;
     Item : Element_Type;
-    Position : Cursor) return Cursor;
+    Position : Cursor)
+    return Cursor;
 
 .. code-block:: ada
 
@@ -927,6 +929,13 @@ Ada.Containers.Ordered_Sets
 
 .. code-block:: ada
 
+ generic
+    type Index_Type is (<>);
+    type Element_Array is array (Index_Type range <>) of Element_Type;
+ function Generic_Array_To_Set (S : Element_Array) return Set;
+
+.. code-block:: ada
+
  procedure Iterate (
     Container : Set'Class; -- not primitive
     Process : not null access procedure (Position : Cursor));
@@ -947,13 +956,6 @@ Ada.Containers.Ordered_Sets
  function Iterate (Container : Set'Class; First, Last : Cursor)
     return Set_Iterator_Interfaces.Reversible_Iterator'Class;
 
-.. code-block:: ada
-
- generic
-    type Index_Type is (<>);
-    type Element_Array is array (Index_Type range <>) of Element_Type;
- function Generic_Array_To_Set (S : Element_Array) return Set;
-
 Ada.Containers.Vectors
 ----------------------
 
@@ -968,6 +970,12 @@ Ada.Containers.Vectors
 
  --  Empty_Vector : constant Vector;
  function Empty_Vector return Vector;
+
+.. code-block:: ada
+
+ generic
+    type Element_Array is array (Index_Type range <>) of Element_Type;
+ function Generic_Array_To_Vector (S : Element_Array) return Vector;
 
 .. code-block:: ada
 
@@ -1046,6 +1054,8 @@ Ada.Containers.Vectors
  function Iterate (Container : Vector'Class; First, Last : Cursor)
     return Vector_Iterator_Interfaces.Reversible_Iterator'Class;
 
+| These functions provides a convenient way to directly access.
+
 .. code-block:: ada
 
  type Element_Array is array (Index_Type range <>) of aliased Element_Type;
@@ -1056,26 +1066,10 @@ Ada.Containers.Vectors
  function Constant_Reference (
     Container : aliased Vector)
     return Slicing.Constant_Reference_Type;
- function Constant_Reference (
-    Container : aliased Vector;
-    First_Index : Index_Type;
-    Last_Index : Extended_Index)
-    return Slicing.Constant_Reference_Type;
  function Reference (
     Container : aliased in out Vector)
     return Slicing.Reference_Type;
- function Reference (
-    Container : aliased in out Vector;
-    First_Index : Index_Type;
-    Last_Index : Extended_Index)
-    return Slicing.Reference_Type;
  
-
-.. code-block:: ada
-
- generic
-    type Element_Array is array (Index_Type range <>) of Element_Type;
- function Generic_Array_To_Vector (S : Element_Array) return Vector;
 
 Ada.Directories
 ---------------
@@ -5690,3 +5684,4 @@ System.Storage_Pools.Unbounded
 :file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/machine-apple-darwin/s-stpoun.ads>`_
 
 | This package provides a separated stogae pool for local scope.
+
