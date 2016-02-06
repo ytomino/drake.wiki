@@ -157,7 +157,7 @@ What's new in gcc-6
   - multiple predicates are now fully implemented, for AI12-0071.
   - null procedures allowed in protected bodies.
   - unnecessary Access_Check is removed for not null access.
-  - functions taking System.Address as a parameter, and in a Pure unit, is not pure now.
+  - a function taking System.Address as its parameter, and declared in a Pure unit, is not pure now.
   - Constant_Indexing is selected for right-hand expressions preferentially over Variable_Indexing according with RM 4.1.6 (12-15).
   - `empty _elabs/_elabb by generic instantiation is removed <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=48013>`_ ([[My patch|Patch to remove empty _elabs _elabb]] is no longer needed!)
 
