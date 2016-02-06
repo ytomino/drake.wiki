@@ -135,6 +135,36 @@ What's new in gcc-5
   
   - new pragma Default_Initial_Condition.
 
+What's new in gcc-6
++++++++++++++++++++
+
+- SSE is enabled by default for x86 32bit environments.
+- Ada 201Y attribute Predicate_Failure.
+- new pragma Ignore_Pragma.
+- new pragma/aspect Volatile_Full_Access.
+- new aspect Disable_Controlled.
+- new restriction No_Dynamic_Sized_Objects, No_Implicit_Protected_Object_Allocations, No_Implicit_Task_Allocations, and No_Task_At_Interrupt_Priority.
+- new check-identifiers Container_Checks, and Tampering_Check.
+- Alignment_Check is suppressed for the environments that can accept non-strict alignment.
+- Use of secondary stack is avoided for fixed-size types having discriminants. (ex. Reference_Type)
+- More complex-layouted objects can be initialized statically (?)
+- "for .. of" loops can be optimized by non-standard expansion with Pseudo_Reference and Get_Element_Access.
+- A# and JGNAT features (including pragma and attribute) are removed from gcc.
+- handling .gpr is separated from gnatmake, unified to gprbuild.
+- the symbolic tracebacks option (-Es) is added into gnatbind, but unimplemented now.
+- bug fixed:
+  
+  - multiple predicates are now fully implemented, for AI12-0071.
+  - null procedures allowed in protected bodies.
+  - unnecessary Access_Check is removed for not null access.
+  - functions taking System.Address as a parameter, and in a Pure unit, is not pure now.
+  - Constant_Indexing is selected for right-hand expressions preferentially over Variable_Indexing according with RM 4.1.6 (12-15).
+  - `empty _elabs/_elabb by generic instantiation is removed <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=48013>`_ ([[My patch|Patch to remove empty _elabs _elabb]] is no longer needed!)
+
+- SPARK:
+
+  - new pragma Constant_After_Elaboration.
+
 Unsupported Ada features of Ada frontend
 ****************************************
 
