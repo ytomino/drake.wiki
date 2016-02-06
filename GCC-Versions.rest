@@ -139,7 +139,7 @@ What's new in gcc-6
 +++++++++++++++++++
 
 - SSE is enabled by default for x86 32bit environments.
-- Ada 201Y attribute Predicate_Failure.
+- Ada 201Y aspect Predicate_Failure.
 - new pragma Ignore_Pragma.
 - new pragma/aspect Volatile_Full_Access.
 - new aspect Disable_Controlled.
