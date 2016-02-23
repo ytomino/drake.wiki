@@ -16,47 +16,51 @@ shared (locking mode)
 
 When ``In_File``,
 
-===================================== ===============================================================
-Form (when In_File)                   Locking mode
-===================================== ===============================================================
-"shared=allow" or "shared=yes"        no locking / enable others to read/write
-"shared=read", "shared=no" or default trying to acquire O_SHLOCK / disable others for writing
-"shared=deny"                         trying to acquire O_EXLOCK / disable others for reading/writing
-===================================== ===============================================================
+======================================= =======================================
+Form (when In_File)                     Which locking flag does Create/Open try
+======================================= =======================================
+"shared=allow" or "shared=yes"          0, FILE_SHARE_READ or FILE_SHARE_WRITE
+"shared=read", "shared=no" or default   O_SHLOCK, FILE_SHARE_READ
+"shared=deny"                           O_EXLOCK, 0
+======================================= =======================================
 
 When ``Out_File`` or ``Append_File`` (or ``Inout_File`` of ``Ada.Direct_IO``),
 
-===================================== ===============================================================
-Form (when Out_File or Append_File)   Locking mode
-===================================== ===============================================================
-"shared=allow" or "shared=yes"        no locking / enable others to read/write
-"shared=read"                         trying to acquire O_SHLOCK / disable others for writing
-"shared=deny", "shared=no" or default trying to acquire O_EXLOCK / disable others for reading/writing
-===================================== ===============================================================
+======================================= =======================================
+Form (when Out_File or Append_File)     Which locking flag does Create/Open try
+======================================= =======================================
+"shared=allow" or "shared=yes"          0, FILE_SHARE_READ or FILE_SHARE_WRITE
+"shared=read"                           O_SHLOCK, FILE_SHARE_READ
+"shared=deny", "shared=no" or default   O_EXLOCK, 0
+======================================= =======================================
+
+In POSIX, the locking flags are 0 (does not care, allows others to read/write), ``O_SHLOCK`` (allows others only to read) or ``O_EXLOCK`` (disallows others from reading/writing).
+
+In Windows, the locking flags are the combinations of ``FILE_SHARE_READ`` (allows others to read) and ``FILE_SHARE_WRITE`` (allows others to write).
 
 .. _wait:
 
 wait (when the lock could not acquired)
 +++++++++++++++++++++++++++++++++++++++
 
-======================= ========================================
-Form                    When a race condition
-======================= ========================================
-"wait=false" or default raising a exception immediately
-"wait=true"             waiting until the lock has been acquired
-======================= ========================================
+======================= =========================================
+Form                    What does Create/Open do in that case
+======================= =========================================
+"wait=false" or default raises Task_Error immediately
+"wait=true"             waits until the lock has been acquired
+======================= =========================================
 
 .. _overwrite:
 
 overwrite
 +++++++++
 
-=========================== =============================
-Form                        What Create do
-=========================== =============================
-"overwrite=false"           fails if the file has existed
-"overwrite=true" or default always crate new empty file
-=========================== =============================
+============================ ==============================
+Form                         What does Create do
+============================ ==============================
+"overwrite=false"            fails if the file has existed
+"overwrite=true" or default  always create new empty file
+============================ ==============================
 
 Ada.Direct_IO
 *************
@@ -164,7 +168,7 @@ overwrite
 +++++++++
 
 ============================================= =============================
-Form                                          What Copy_File do
+Form                                          What does Copy_File do
 ============================================= =============================
 "overwrite=false" or "mode=copy"              fails if the file has existed
 "overwrite=true", "mode=overwrite" or default overwrites the existing file
