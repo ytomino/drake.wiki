@@ -1,7 +1,3 @@
-=============
-Windows Notes
-=============
-
 This page is my memo about Windows.
 
 .. contents ::
