@@ -143,8 +143,9 @@ What's new in gcc-6
 - new pragma Ignore_Pragma.
 - new pragma/aspect Volatile_Full_Access.
 - new aspect Disable_Controlled.
-- new restriction No_Dynamic_Sized_Objects, No_Implicit_Protected_Object_Allocations, No_Implicit_Task_Allocations, and No_Task_At_Interrupt_Priority.
+- new restriction No_Dynamic_Sized_Objects, No_Implicit_Protected_Object_Allocations, No_Implicit_Task_Allocations, No_Task_At_Interrupt_Priority, and Pure_Barriers.
 - new check-identifiers Container_Checks, and Tampering_Check.
+- new intrinsic subprogram Compilation_ISO_Date.
 - Alignment_Check is suppressed for the environments that can accept non-strict alignment.
 - Use of secondary stack is avoided for fixed-size types having discriminants. (ex. Reference_Type)
 - More complex-layouted objects can be initialized statically (?)
