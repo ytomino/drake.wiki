@@ -413,6 +413,28 @@ Ada.Containers.Doubly_Linked_Lists
 
 .. code-block:: ada
 
+ procedure Delete_First (
+    Container : in out List'Class; -- not primitive
+    Count : Count_Type := 1);
+
+.. code-block:: ada
+
+ procedure Delete_Last (
+    Container : in out List'Class; -- not primitive
+    Count : Count_Type := 1);
+
+.. code-block:: ada
+
+ function First_Element (Container : List'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
+ function Last_Element (Container : List'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
  --  function Find (
  --    Container : List;
  --    Item : Element_Type;
@@ -494,7 +516,8 @@ Ada.Containers.Hashed_Maps
 
  function Element (
     Container : Map'Class; -- not primitive
-    Key : Key_Type) return Element_Type;
+    Key : Key_Type)
+    return Element_Type;
 
 .. code-block:: ada
 
@@ -551,6 +574,28 @@ Ada.Containers.Indefinite_Doubly_Linked_Lists
     Container : in out List'Class; -- not primitive
     Position : Cursor;
     Process : not null access procedure (Element : in out Element_Type));
+
+.. code-block:: ada
+
+ procedure Delete_First (
+    Container : in out List'Class; -- not primitive
+    Count : Count_Type := 1);
+
+.. code-block:: ada
+
+ procedure Delete_Last (
+    Container : in out List'Class; -- not primitive
+    Count : Count_Type := 1);
+
+.. code-block:: ada
+
+ function First_Element (Container : List'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
+ function Last_Element (Container : List'Class) -- not primitive
+    return Element_Type;
 
 .. code-block:: ada
 
@@ -635,7 +680,8 @@ Ada.Containers.Indefinite_Hashed_Maps
 
  function Element (
     Container : Map'Class; -- not primitive
-    Key : Key_Type) return Element_Type;
+    Key : Key_Type)
+    return Element_Type;
 
 .. code-block:: ada
 
@@ -718,6 +764,34 @@ Ada.Containers.Indefinite_Ordered_Maps
 
 .. code-block:: ada
 
+ procedure Delete_First (Container : in out Map'Class); -- not primitive
+
+.. code-block:: ada
+
+ procedure Delete_Last (Container : in out Map'Class); -- not primitive
+
+.. code-block:: ada
+
+ function First_Element (Container : Map'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
+ function First_Key (Container : Map'Class) -- not primitive
+    return Key_Type;
+
+.. code-block:: ada
+
+ function Last_Element (Container : Map'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
+ function Last_Key (Container : Map'Class) -- not primitive
+    return Key_Type;
+
+.. code-block:: ada
+
  function Element (
     Container : Map'Class; -- not primitive
     Key : Key_Type)
@@ -754,6 +828,24 @@ Ada.Containers.Indefinite_Ordered_Sets
 
  --  Empty_Set : constant Set;
  function Empty_Set return Set;
+
+.. code-block:: ada
+
+ procedure Delete_First (Container : in out Set'Class); -- not primitive
+
+.. code-block:: ada
+
+ procedure Delete_Last (Container : in out Set'Class); -- not primitive
+
+.. code-block:: ada
+
+ function First_Element (Container : Set'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
+ function Last_Element (Container : Set'Class) -- not primitive
+    return Element_Type;
 
 .. code-block:: ada
 
@@ -794,6 +886,13 @@ Ada.Containers.Indefinite_Vectors
 
 .. code-block:: ada
 
+ function To_Cursor (
+    Container : Vector'Class; -- not primitive
+    Index : Extended_Index)
+    return Cursor;
+
+.. code-block:: ada
+
  function Element (
     Container : Vector'Class; -- not primitive
     Index : Index_Type)
@@ -810,8 +909,55 @@ Ada.Containers.Indefinite_Vectors
 
  procedure Update_Element (
     Container : in out Vector'Class; -- not primitive
-    Index : Index_Type;
+    Position : Cursor;
     Process : not null access procedure (Element : in out Element_Type));
+
+.. code-block:: ada
+
+ procedure Insert_Space (
+    Container : in out Vector'Class; -- not primitive
+    Before : Extended_Index;
+    Count : Count_Type := 1);
+
+.. code-block:: ada
+
+ procedure Delete_First (
+    Container : in out Vector'Class; -- not primitive
+    Count : Count_Type := 1);
+
+.. code-block:: ada
+
+ procedure Delete_Last (
+    Container : in out Vector'Class; -- not primitive
+    Count : Count_Type := 1);
+
+.. code-block:: ada
+
+ function First_Index (Container : Vector'Class) -- not primitive
+    return Index_Type;
+
+.. code-block:: ada
+
+ function First_Element (Container : Vector'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
+ function Last_Index (Container : Vector'Class) -- not primitive
+    return Extended_Index;
+
+.. code-block:: ada
+
+ function Last_Element (Container : Vector'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
+ function Find_Index (
+    Container : Vector'Class; -- not primitive
+    Item : Element_Type;
+    Index : Index_Type := Index_Type'First)
+    return Extended_Index;
 
 .. code-block:: ada
 
@@ -829,6 +975,14 @@ Ada.Containers.Indefinite_Vectors
     Item : Element_Type;
     Position : Cursor)
     return Cursor;
+
+.. code-block:: ada
+
+ function Reverse_Find_Index (
+    Container : Vector'Class; -- not primitive
+    Item : Element_Type;
+    Index : Index_Type := Index_Type'Last)
+    return Extended_Index;
 
 .. code-block:: ada
 
@@ -890,6 +1044,34 @@ Ada.Containers.Ordered_Maps
 
 .. code-block:: ada
 
+ procedure Delete_First (Container : in out Map'Class); -- not primitive
+
+.. code-block:: ada
+
+ procedure Delete_Last (Container : in out Map'Class); -- not primitive
+
+.. code-block:: ada
+
+ function First_Element (Container : Map'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
+ function First_Key (Container : Map'Class) -- not primitive
+    return Key_Type;
+
+.. code-block:: ada
+
+ function Last_Element (Container : Map'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
+ function Last_Key (Container : Map'Class) -- not primitive
+    return Key_Type;
+
+.. code-block:: ada
+
  function Element (
     Container : Map'Class; -- not primitive
     Key : Key_Type)
@@ -936,6 +1118,24 @@ Ada.Containers.Ordered_Sets
 
 .. code-block:: ada
 
+ procedure Delete_First (Container : in out Set'Class); -- not primitive
+
+.. code-block:: ada
+
+ procedure Delete_Last (Container : in out Set'Class); -- not primitive
+
+.. code-block:: ada
+
+ function First_Element (Container : Set'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
+ function Last_Element (Container : Set'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
  procedure Iterate (
     Container : Set'Class; -- not primitive
     Process : not null access procedure (Position : Cursor));
@@ -979,6 +1179,13 @@ Ada.Containers.Vectors
 
 .. code-block:: ada
 
+ function To_Cursor (
+    Container : Vector'Class; -- not primitive
+    Index : Extended_Index)
+    return Cursor;
+
+.. code-block:: ada
+
  function Element (
     Container : Vector'Class; -- not primitive
     Index : Index_Type)
@@ -995,8 +1202,55 @@ Ada.Containers.Vectors
 
  procedure Update_Element (
     Container : in out Vector'Class; -- not primitive
-    Index : Index_Type;
+    Position : Cursor;
     Process : not null access procedure (Element : in out Element_Type));
+
+.. code-block:: ada
+
+ procedure Insert_Space (
+    Container : in out Vector'Class; -- not primitive
+    Before : Extended_Index;
+    Count : Count_Type := 1);
+
+.. code-block:: ada
+
+ procedure Delete_First (
+    Container : in out Vector'Class; -- not primitive
+    Count : Count_Type := 1);
+
+.. code-block:: ada
+
+ procedure Delete_Last (
+    Container : in out Vector'Class; -- not primitive
+    Count : Count_Type := 1);
+
+.. code-block:: ada
+
+ function First_Index (Container : Vector'Class) -- not primitive
+    return Index_Type;
+
+.. code-block:: ada
+
+ function First_Element (Container : Vector'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
+ function Last_Index (Container : Vector'Class) -- not primitive
+    return Extended_Index;
+
+.. code-block:: ada
+
+ function Last_Element (Container : Vector'Class) -- not primitive
+    return Element_Type;
+
+.. code-block:: ada
+
+ function Find_Index (
+    Container : Vector'Class; -- not primitive
+    Item : Element_Type;
+    Index : Index_Type := Index_Type'First)
+    return Extended_Index;
 
 .. code-block:: ada
 
@@ -1014,6 +1268,14 @@ Ada.Containers.Vectors
     Item : Element_Type;
     Position : Cursor)
     return Cursor;
+
+.. code-block:: ada
+
+ function Reverse_Find_Index (
+    Container : Vector'Class; -- not primitive
+    Item : Element_Type;
+    Index : Index_Type := Index_Type'Last)
+    return Extended_Index;
 
 .. code-block:: ada
 
@@ -1114,16 +1376,15 @@ Ada.Directories
     Target_Name : String;
     Overwrite : Boolean := True);
 
-| It's specified that Containing_Directory raises Use_Error when Name is a simple name.
-| If the additional parameter Raise_On_Error = False, Containing_Directory returns null string when Name is a simple name.
-
 .. code-block:: ada
 
- function Containing_Directory (
+ function Compose (
+    Containing_Directory : String := "";
     Name : String;
-    Raise_On_Error : Boolean := True) -- additional
-    return String
-    renames Hierarchical_File_Names.Containing_Directory;
+    Extension : String := "";
+    Path_Delimiter : Hierarchical_File_Names.Path_Delimiter_Type :=
+       Hierarchical_File_Names.Default_Path_Delimiter) -- additional
+    return String;
 
 | File_Size is essentially same as Stream_Element_Count.
 
@@ -1239,15 +1500,16 @@ Ada.Directories.Hierarchical_File_Names
 
 :file: `a-dhfina.ads <https://github.com/ytomino/drake/blob/master/source/directories/a-dhfina.ads>`_
 
-| See Ada.Directories.Containing_Directory.
-
 .. code-block:: ada
 
- function Containing_Directory (
-    Name : String;
-    Raise_On_Error : Boolean := True) -- additional
+ function Compose (
+    Directory : String := "";
+    Relative_Name : String;
+    Extension : String := "";
+    Path_Delimiter : Ada.Hierarchical_File_Names.Path_Delimiter_Type :=
+       Ada.Hierarchical_File_Names.Default_Path_Delimiter) -- additional
     return String
-    renames Directories.Containing_Directory;
+    renames Ada.Hierarchical_File_Names.Compose;
 
 Ada.Directories.Information
 ---------------------------
@@ -4437,15 +4699,6 @@ Ada.Wide_Wide_Text_IO.Text_Streams
     New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target)
     renames Text_IO.Text_Streams.Open;
 
-Interfaces
-----------
-
-:file: `interfac.ads <https://github.com/ytomino/drake/blob/master/source/interfac.ads>`_
-
-| Builtin-functions of gcc.
-
-*(over 100 lines)*
-
 Interfaces.C
 ------------
 
@@ -4699,7 +4952,75 @@ Interfaces.C
 
 .. code-block:: ada
 
+ function To_C (
+    Item : Wide_String;
+    Append_Nul : Boolean := True;
+    Substitute : char16_array := "?") -- additional, and unreferenced
+    return char16_array;
+
+.. code-block:: ada
+
+ function To_Ada (
+    Item : char16_array;
+    Trim_Nul : Boolean := True;
+    Substitute : Wide_String := "?") -- additional, and unreferenced
+    return Wide_String;
+
+.. code-block:: ada
+
+ procedure To_C (
+    Item : Wide_String;
+    Target : out char16_array;
+    Count : out size_t;
+    Append_Nul : Boolean := True;
+    Substitute : char16_array := "?"); -- additional, and unreferenced
+
+.. code-block:: ada
+
+ procedure To_Ada (
+    Item : char16_array;
+    Target : out Wide_String;
+    Count : out Natural;
+    Trim_Nul : Boolean := True;
+    Substitute : Wide_String := "?"); -- additional, and unreferenced
+
+.. code-block:: ada
+
  function Length (Item : char32_array) return size_t;
+
+.. code-block:: ada
+
+ function To_C (
+    Item : Wide_Wide_String;
+    Append_Nul : Boolean := True;
+    Substitute : char32_array := "?") -- additional, and unreferenced
+    return char32_array;
+
+.. code-block:: ada
+
+ function To_Ada (
+    Item : char32_array;
+    Trim_Nul : Boolean := True;
+    Substitute : Wide_Wide_String := "?") -- additional, and unreferenced
+    return Wide_Wide_String;
+
+.. code-block:: ada
+
+ procedure To_C (
+    Item : Wide_Wide_String;
+    Target : out char32_array;
+    Count : out size_t;
+    Append_Nul : Boolean := True;
+    Substitute : char32_array := "?"); -- additional, and unreferenced
+
+.. code-block:: ada
+
+ procedure To_Ada (
+    Item : char32_array;
+    Target : out Wide_Wide_String;
+    Count : out Natural;
+    Trim_Nul : Boolean := True;
+    Substitute : Wide_Wide_String := "?"); -- additional, and unreferenced
 
 | Common to instances of Interfaces.C.Pointers.
 
