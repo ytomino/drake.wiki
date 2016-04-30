@@ -5,27 +5,27 @@ These are patches made for GCC and are presented *without warranty of any kind*!
 Patches
 -------
 
-================================================================== === === === === === === ===
-Patch \\ GCC Version                                               4.5 4.6 4.7 4.8 4.9  5   6 
-================================================================== === === === === === === ===
-[[Patch to match anonymous access discriminants of formal types]]  *Y* *Y* *Y* *Y* *Y* *Y* *Y*
-[[Patch to always use Raise_From_Controlled_Operation]]            *Y* *Y* *Y* *Y* *Y* *Y* *Y*
-[[Patch to remove empty finalize_spec finalize_body]]              *N* *N* *Y* *Y* *Y* *Y* *Y*
-[[Patch to fix global buffer overflow reported by ASAN]]           *N* *N* *N* *Y* *Y* *Y* *Y*
-[[Patch to remove _master of access types across limited with]]    *N* *N* *N* *N* *N* *Y* *Y*
-================================================================== === === === === === === ===
+.. csv-table::
+ :header: "Patch \\ GCC Version", 4.5, 4.6, 4.7, 4.8, 4.9, 5, 6
+ :widths: 65, 5, 5, 5, 5, 5, 5, 5
+ 
+ [[Patch to match anonymous access discriminants of formal types]], *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*
+ [[Patch to always use Raise_From_Controlled_Operation]],           *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*
+ [[Patch to remove empty finalize_spec finalize_body]],             *N*, *N*, *Y*, *Y*, *Y*, *Y*, *Y*
+ [[Patch to fix global buffer overflow reported by ASAN]],          *N*, *N*, *N*, *Y*, *Y*, *Y*, *Y*
+ [[Patch to remove _master of access types across limited with]],   *N*, *N*, *N*, *N*, *N*, *Y*, *Y*
 
 (*Y* means applicable the patch, *N* means not applicable the patch.)
 
 Fixed on latest GCC
 -------------------
 
-================================================================== === === === === === === ===
-Patch \\ GCC Version                                               4.5 4.6 4.7 4.8 4.9  5   6 
-================================================================== === === === === === === ===
-[[Patch to remove empty _elabs _elabb]]                            *Y* *Y* *Y* *Y* *Y* *Y* *N*
-[[Patch to place aliased constant objects into read-only section]] *N* *N* *N* *N* *Y* *N* *N*
-================================================================== === === === === === === ===
+.. csv-table::
+ :header: "Patch \\ GCC Version", 4.5, 4.6, 4.7, 4.8, 4.9, 5, 6
+ :widths: 65, 5, 5, 5, 5, 5, 5, 5
+ 
+ [[Patch to remove empty _elabs _elabb]],                            *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *N*
+ [[Patch to place aliased constant objects into read-only section]], *N*, *N*, *N*, *N*, *Y*, *N*, *N*
 
 Unresolved problems
 -------------------
