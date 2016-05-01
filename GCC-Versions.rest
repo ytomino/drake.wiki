@@ -145,7 +145,6 @@ What's new in gcc-6
 - new aspect Disable_Controlled.
 - new restriction No_Dynamic_Sized_Objects, No_Implicit_Protected_Object_Allocations, No_Implicit_Task_Allocations, No_Task_At_Interrupt_Priority, and Pure_Barriers.
 - new check-identifiers Container_Checks, and Tampering_Check.
-- new intrinsic subprogram Compilation_ISO_Date.
 - Alignment_Check is suppressed for the environments that can accept non-strict alignment.
 - Use of secondary stack is avoided for fixed-size types having discriminants. (ex. Reference_Type)
 - More complex-layouted objects can be initialized statically (?)
@@ -165,6 +164,13 @@ What's new in gcc-6
 - SPARK:
 
   - new pragma Constant_After_Elaboration.
+
+.. comment
+
+ What's new in gcc-7
+ +++++++++++++++++++
+ 
+ - new intrinsic subprogram Compilation_ISO_Date.
 
 Unsupported Ada features of Ada frontend
 ****************************************
