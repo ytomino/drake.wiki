@@ -227,6 +227,28 @@ Do not insert a line break for ``null`` or ``abstract``, if possible.
     LONGPARAMETER_A : TYPE_T) is
     null;
 
+Exceptional Two-level indents
+=============================
+
+Normally, indents are grown one-level by one-level.
+However, Increasing two-level sometimes becomes better.
+
+.. code-block:: ada
+
+ if LONG_DISCRETE_EXPRESSION_A in
+       FIRST_EXPRESSION_B .. LAST_EXPRESSION_C
+    or else ANOTHER_BOOLEAN_EXPRESSION_D
+ then
+
+.. code-block:: ada
+
+ type TYPE_T is range
+    FIRST_A ..
+    TYPE_U'Max (
+          LONG_EXPRESSION_X,
+          LONG_EXPRESSION_Y)
+       + EXPRESSION_Z;
+
 Pragmas for subprograms
 =======================
 
