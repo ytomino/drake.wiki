@@ -33,3 +33,15 @@ Long_Long_Float'Digits and 'Machine_Mantissa in 32bit FreeBSD
 Same as Long_Float'Digits and 'Machine_Mantissa.
 
 Long_Long_Float is stored as 80-bit floating-point number and 'Size is 96, but the precision is 64bit.
+
+F_GETPATH equivalence in FreeBSD
+********************************
+
+http://stackoverflow.com/questions/28516839/how-to-get-a-path-from-an-inode-on-freebsd-zfs-and-ufs
+https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=197695
+
+``KERN_PROC_FILEDESC`` is broken in FreeBSD 10.
+
+https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=198570
+
+``F_GETPATH`` is proposed, but there is no reaction.
