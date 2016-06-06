@@ -372,20 +372,26 @@ Ada.Command_Line
     return Iterator_Interfaces.Reversible_Iterator'Class;
  
 
+| A non-abstract type of the above iterator.
+| It's useful for some workarounds, and will be removed in the future.
+
+.. code-block:: ada
+
+ type Concrete_Iterator is
+    limited new Iterator_Interfaces.Forward_Iterator with null record;
+ 
+
 Ada.Containers
 --------------
 
 :file: `a-contai.ads <https://github.com/ytomino/drake/blob/master/source/a-contai.ads>`_
 
-| A convenience to make hash functions.
+| Shift_Left, Shift_Right, Shift_Right_Arithmetic, Rotate_Left, and Rotate_Right.
+| These subprograms are convenience to make hash functions.
 
 .. code-block:: ada
 
- function Shift_Left (Value : Hash_Type; Amount : Natural) return Hash_Type;
- function Shift_Right (Value : Hash_Type; Amount : Natural) return Hash_Type;
- function Rotate_Left (Value : Hash_Type; Amount : Natural) return Hash_Type;
- function Rotate_Right (Value : Hash_Type; Amount : Natural)
-    return Hash_Type;
+ pragma Provide_Shift_Operators (Hash_Type);
 
 | Count_Type is essentially same as Natural.
 
@@ -5204,16 +5210,12 @@ System.Storage_Elements
 
 :file: `s-stoele.ads <https://github.com/ytomino/drake/blob/master/source/s-stoele.ads>`_
 
+| Shift_Left, Shift_Right, Shift_Right_Arithmetic, Rotate_Left, and Rotate_Right.
+
 .. code-block:: ada
 
- function Shift_Left (Value : Storage_Element; Amount : Natural)
-    return Storage_Element;
- function Shift_Left (Value : Integer_Address; Amount : Natural)
-    return Integer_Address;
- function Shift_Right (Value : Storage_Element; Amount : Natural)
-    return Storage_Element;
- function Shift_Right (Value : Integer_Address; Amount : Natural)
-    return Integer_Address;
+ pragma Provide_Shift_Operators (Storage_Element);
+ pragma Provide_Shift_Operators (Integer_Address);
 
 System.Storage_Pools.Subpools
 -----------------------------
@@ -5228,6 +5230,13 @@ System.Storage_Pools.Subpools
 
 Additional packages
 *******************
+
+Ada.Bind_Time_Variables
+-----------------------
+
+:file: `a-bitiva.ads <https://github.com/ytomino/drake/blob/master/source/environment/a-bitiva.ads>`_
+
+| This is similar to Ada.Environment_Variables, but reads bind-time variables set by gnatbind -Vkey=val.
 
 Ada.Characters.ASCII
 --------------------
@@ -5293,12 +5302,19 @@ Ada.Containers.Forward_Iterators
 
 | This package makes a normal forward iterator from a non-rollbackable forward iterator (input iterator).
 
-Ada.Containers.Generic_Arrays
------------------------------
+Ada.Containers.Generic_Array_Access_Types
+-----------------------------------------
 
-:file: `a-cogear.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-cogear.ads>`_
+:file: `a-cgaaty.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-cgaaty.ads>`_
 
 | There are utilities like Vectors for access-to-array types.
+
+Ada.Containers.Generic_Array_Types
+----------------------------------
+
+:file: `a-cgarty.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-cgarty.ads>`_
+
+| There are utilities like Vectors for array types.
 
 Ada.Containers.Limited_Doubly_Linked_Lists
 ------------------------------------------
@@ -5877,7 +5893,7 @@ Ada.Text_IO.Iterators
 Ada.Text_IO.Terminal
 --------------------
 
-:file: `a-teiote.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-teiote.ads>`_
+:file: `a-teiote.ads <https://github.com/ytomino/drake/blob/master/source/textio/a-teiote.ads>`_
 
 | Additional terminal handling subprograms.
 
@@ -6005,4 +6021,3 @@ System.Storage_Pools.Unbounded
 :file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/machine-apple-darwin/s-stpoun.ads>`_
 
 | This package provides a separated stogae pool for local scope.
-
