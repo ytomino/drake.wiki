@@ -1,0 +1,14 @@
+**Step 1.** Clone this repository. ::
+
+ git clone git://github.com/ytomino/drake.git # for gcc-5
+ git clone git://github.com/ytomino/drake.git -b gcc-4.9 # for old gcc
+
+*Attention, I sometimes reformat old commits to merge branches for old gcc, or other more trivial reasons (like fixing typos)... If you see the message* ``(forced update)`` *when using commands like* ``git fetch`` *or* ``git pull`` *, using* ``git reset origin/master`` *may fix the issue.*
+
+**Alternative step 1.** Or click the "Download ZIP" button in github.
+
+**Step 2.** Download [[pre-translated headers|Pre-translated-headers]] for your environment.
+
+**Alternative step 2.** Or install [[headmaster|https://github.com/ytomino/headmaster]] to translate headers at build time.
+
+If you are feeling lucky it may be possible to use drake on untested environments (like \*BSD other than FreeBSD that I use), but it will be difficult and adjustments may have to be made.
