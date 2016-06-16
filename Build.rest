@@ -7,24 +7,37 @@ See [[download page|Download]].
 
 In the following description, it assumes that drake is cloned to `~/Downloads/drake`, and the pre-translated headers are cloned to `~/Downloads/(target-triplet)` like `~/Downloads/x86_64-apple-darwin10`.
 
+The target-triplet of your gcc is printed by:
+
+ $ gcc -dumpmachine
+
 Build drake
 ***********
 
-Run make in ``source`` directory of drake ::
+Run make in `source` directory of drake ::
 
  $ make -C ~/Downloads/drake/source \ # drake source path
-   IMPORTDIR=~/Downloads/i686-apple-darwin9 \ # translated headers path
+   IMPORTDIR=~/Downloads/x86_64-apple-darwin10 \ # translated headers path
    RTSDIR=$PWD/rts-drake # destination path
 
-Also, the makefile has some options. See below.
+Also, the `Makefile` has some optional variables.
+See below.
 
 Select the mechanism of exception handling (32bit Windows)
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-The mechanism of exception handling of the runtime library should be matched to your compiler. In drake, the default mechanism of exception handling is setjmp-and-longjmp (SjLj) for 32bit Windows, Win64 SEH for 64bit Windows, or Dwarf2 (ZCX) for other platforms. If you are using i686-w64-mingw32-gcc, check ``gcc -v`` and search the configure flag ``--disable-sjlj-exceptions`` or ``--enable-sjlj-exceptions``. Add ``EH=zcx`` if your gcc is configured to use ZCX.
+The mechanism of exception handling of the runtime library should be matched to your compiler.
+In drake, the default mechanism of exception handling is setjmp-and-longjmp (SjLj) for 32bit Windows, Win64 SEH for 64bit Windows, or Dwarf2 (ZCX) for other platforms.
 
-Debug level
-+++++++++++
+Especially, the variations, SjLj and ZCX are available for 32bit Windows.
+
+If your target is 32bit Windows (the target-triplet is like i686-w64-mingw32), check ``gcc -v`` and search the configure flag ``--disable-sjlj-exceptions`` or ``--enable-sjlj-exceptions``.
+Add ``EH=zcx`` if your gcc is configured with ``--disable-sjlj-exceptions``.
+
+The other environments including 64bit Windows do not have the variations in fact.
+
+Debug level and optimization
+++++++++++++++++++++++++++++
 
 Add ``DEBUG`` variable to specify the debug level and optimization.
 
@@ -38,34 +51,52 @@ DEBUG       for debugging  for optimization  runtime checking
 
 Additionally,
 
-``WITHF=1`` tells gcc [[-ffast-math|http://gcc.gnu.org/onlinedocs/gcc-4.7.2/gcc/Optimize-Options.html#index-ffast_002dmath-872]] and ``pragma Fast_Math;``. This option also suppresses some runtime checks against Ada RM.
+``WITHF=1`` tells gcc [[-ffast-math|http://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html#index-ffast-math-906]] and ``pragma Fast_Math;``.
+This option also suppresses some runtime checks against Ada RM.
 
-``WITHL=1`` tells gcc [[-flto|http://gcc.gnu.org/onlinedocs/gcc-4.7.2/gcc/Optimize-Options.html#index-flto-859]] in an effort to link time optimization.
+``WITHL=1`` tells gcc [[-flto|http://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html#index-flto-891]] in an effort to link time optimization.
 
 Or, add your preferred options into ``CFLAGS``.
+
+Compile with suffixed gcc
++++++++++++++++++++++++++
+
+By some reason like that plural gcc are installed, if your gcc is suffixed, add ``GCCSUFFIX`` variable.
+
+Especially, in Linux, gcc installed from the pacakges are suffixed with their version numbers. ::
+
+ $ make GCCSUFFIX="-6" ...
+
+The runtime library file also have to be suffixed as `libgnat-6.a` instead of `libgnat.a`, in this case.
+
+The log of building drake on Ubuntu exists in `Semaphore <https://semaphoreci.com/ytomino/drake>`_.
+It might be helpful if you encounter some trouble.
 
 Cross compile
 +++++++++++++
 
 At first, setup binutils and gcc for the target environment.
 
-Then, add ``TARGET`` variable to make drake. For example ::
+Then, add ``TARGET`` variable to make drake.
+For example ::
 
  $ make -C ~/Downloads/drake/source \ # drake source path
-   TARGET=i686-pc-freebsd7 \ # target triplet
-   IMPORTDIR=~/Downloads/i686-pc-freebsd7 \ # translated headers path
+   TARGET=x86_64-pc-freebsd9 \ # target-triplet
+   IMPORTDIR=~/Downloads/x86_64-pc-freebsd9 \ # translated headers path
    RTSDIR=$PWD/rts-drake-freebsd # destination path
 
-If the headmaster is installed, header files will be translated automatically. It's more simpler, but takes longer. ::
+If the headmaster is installed, header files will be translated automatically.
+It's more simpler, but takes longer. ::
 
  $ make -C ~/Downloads/drake/source \ # drake source path
-   TARGET=i686-pc-freebsd7 \ # target triplet
+   TARGET=x86_64-pc-freebsd9 \ # target-triplet
    RTSDIR=$PWD/rts-drake-freebsd # destination path
 
-In this case, ``i686-pc-freebsd7-gcc`` and ``i686-pc-freebsd7-ar`` would be used.
+In this case, `x86_64-pc-freebsd9-gcc` and `x86_64-pc-freebsd9-ar` would be used.
+You can override the prefix of gcc by ``GCCPREFIX`` variable.
 
 Compile into a 32 bit binary in a 64 bit OS (and vice versa)
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 Use ``-m32`` or ``-m64`` option of gcc. ::
 
@@ -85,28 +116,25 @@ Use ``make tree`` to make only adainclude and stop before compilation. ::
 Build examples
 **************
 
-If ``examples/import/(triplet)`` directory exists, it would be used. ::
+Specify ``IMPORTDIR`` variable. ::
 
  $ cd ~/Downloads/drake/examples
- $ mkdir -p import/i686-apple-darwin9
- $ tar xjf -C import/i686-apple-darwin9 ~/Downloads/i686-apple-darwin9.tar.bz2 # if your OS is Leopard
+ $ make IMPORTDIR=~/Downloads/x86_64-apple-darwin10
+
+Or, if `examples/import/(target-triplet)` directory exists, it would be used. ::
+
+ $ cd ~/Downloads/drake/examples
+ $ mkdir import
+ $ ln -s ~/Downloads/x86_64-apple-darwin10 import/x86_64-apple-darwin10
  $ make
 
-Or specify ``IMPORTDIR`` variable. ::
-
- $ cd ~/Downloads/drake/examples
- $ make IMPORTDIR=~/Downloads/i686-apple-darwin9 # already unarchived
-
-If the headmaster is installed, header files will be translated automatically. It's more simpler, but takes longer. ::
+Or, if the headmaster is installed, header files will be translated automatically. It's more simpler, but takes longer. ::
 
  $ cd ~/Downloads/drake/examples
  $ make
 
-All object files of drake runtime and examples would be built in ``examples/(triplet).build`` directory.
-
- You may feel that having the full path in error messages is cumbersome. One technique to fold ``$PWD/`` to ``./`` is ::
-
-  make 2>&1 | sed s/`echo $PWD/ | sed s/\\\\\//\\\\\\\\\\\\//g`/.\\//g
+Specifying ``RTSDIR`` variable is not necessary for building examples.
+All object files of drake runtime and examples would be built in `examples/(target-triplet).build` directory.
 
 Compile examples into a 32 bit binary in a 64 bit OS (and vice versa)
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
