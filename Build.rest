@@ -5,7 +5,7 @@ Download files
 
 See [[download page|Download]].
 
-In the following description, it assumes that drake is cloned to `~/Downloads/drake`, and the pre-translated headers are cloned to `~/Downloads/(target-triplet)` like `~/Downloads/x86_64-apple-darwin10`.
+In the following description, it assumes that drake is cloned to `~/Downloads/drake`, and the [[pre-translated headers|Pre-translated-headers]] are cloned to `~/Downloads/(target-triplet)` like `~/Downloads/x86_64-apple-darwin10`.
 
 The target-triplet of your gcc is printed by: ::
 
