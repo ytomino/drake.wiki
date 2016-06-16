@@ -166,7 +166,7 @@ SIGILL, SIGFPE, SIGBUS and SIGSEGV (or equivalent exceptions) would be handled b
 
 Sometimes, this behavior may disturb our debugging.
 
-Pleace link adalib/nosig.o into your application in such cases.
+Pleace link `adalib/nosig.o` into your application in such cases.
 This object file suppress installing the signal handler. ::
 
  $ gnatmake yourmain.adb --RTS=$PWD/rts-drake -largs -lnosig.o
