@@ -105,7 +105,7 @@ Use ``-m32`` or ``-m64`` option of gcc. ::
 Edit configuration pragmas or something before compilation
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Use ``make tree`` to make only adainclude and stop before compilation. ::
+Use ``make tree`` to make only `adainclude` and stop before compilation. ::
 
  $ make tree RTSDIR=$PWD/rts-drake ... # make ./rts-drake/adainclude
  $ cat > rts-drake/adainclude/gnat.adc # create gnat.adc
