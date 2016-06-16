@@ -63,7 +63,7 @@ Compile with suffixed gcc
 
 By some reason like that plural gcc are installed, if your gcc is suffixed, add ``GCCSUFFIX`` variable.
 
-Especially, in Linux, gcc installed from the pacakges are suffixed with their version numbers. ::
+Especially, in Linux, gcc installed from the packages are suffixed with their version numbers. ::
 
  $ make GCCSUFFIX="-6" ...
 
