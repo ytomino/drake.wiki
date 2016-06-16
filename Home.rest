@@ -1,6 +1,6 @@
 Welcome to the drake wiki!
 
-* Downloads
+* [[Download]]
 
   - [[Pre-translated headers|Pre-translated-headers]]
 
