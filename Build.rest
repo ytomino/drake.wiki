@@ -5,7 +5,7 @@ Download files
 
 See [[download page|Download]].
 
-In the following description, it assumes that drake is cloned to `~/Downloads/drake`, and the [[pre-translated headers|Pre-translated-headers]] are cloned to `~/Downloads/(target-triplet)` like `~/Downloads/x86_64-apple-darwin10`.
+In the following description, it assumes that drake is cloned to *~/Downloads/drake*, and the [[pre-translated headers|Pre-translated-headers]] are cloned to *~/Downloads/(target-triplet)* like *~/Downloads/x86_64-apple-darwin10*.
 
 The target-triplet of your gcc is printed by: ::
 
@@ -14,13 +14,13 @@ The target-triplet of your gcc is printed by: ::
 Build drake
 ***********
 
-Run make in `source` directory of drake ::
+Run make in *source* directory of drake ::
 
  $ make -C ~/Downloads/drake/source \ # drake source path
    IMPORTDIR=~/Downloads/x86_64-apple-darwin10 \ # translated headers path
    RTSDIR=$PWD/rts-drake # destination path
 
-Also, the `Makefile` has some optional variables.
+Also, the *Makefile* has some optional variables.
 See below.
 
 Select the mechanism of exception handling (32bit Windows)
@@ -51,10 +51,10 @@ DEBUG       for debugging  for optimization  runtime checking
 
 Additionally,
 
-``WITHF=1`` tells gcc [[-ffast-math|http://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html#index-ffast-math-906]] and ``pragma Fast_Math;``.
+``WITHF=1`` tells gcc `-ffast-math <http://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html#index-ffast-math-906>`_ and ``pragma Fast_Math;``.
 This option also suppresses some runtime checks against Ada RM.
 
-``WITHL=1`` tells gcc [[-flto|http://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html#index-flto-891]] in an effort to link time optimization.
+``WITHL=1`` tells gcc `-flto <http://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html#index-flto-891>`_ in an effort to link time optimization.
 
 Or, add your preferred options into ``CFLAGS``.
 
@@ -67,7 +67,7 @@ Especially, in Linux, gcc installed from the packages are suffixed with their ve
 
  $ make GCCSUFFIX="-6" ...
 
-The runtime library file also have to be suffixed as `libgnat-6.a` instead of `libgnat.a`, in this case.
+The library archive file also have to be suffixed as *adalib/libgnat-6.a* instead of *adalib/libgnat.a*, in this case.
 
 The log of building drake on Ubuntu exists in `Semaphore <https://semaphoreci.com/ytomino/drake>`_.
 It might be helpful if you encounter some trouble.
@@ -92,8 +92,8 @@ It's more simpler, but takes longer. ::
    TARGET=x86_64-pc-freebsd9 \ # target-triplet
    RTSDIR=$PWD/rts-drake-freebsd # destination path
 
-In this case, `x86_64-pc-freebsd9-gcc` and `x86_64-pc-freebsd9-ar` would be used.
-You can override the prefix of gcc by ``GCCPREFIX`` variable.
+In this case, *x86_64-pc-freebsd9-gcc* and *x86_64-pc-freebsd9-ar* would be used.
+You can override the prefix of gcc by ``GCCPREFIX`` variable, or specify ``GCC`` and ``AR`` directly.
 
 Compile into a 32 bit binary in a 64 bit OS (and vice versa)
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -105,7 +105,7 @@ Use ``-m32`` or ``-m64`` option of gcc. ::
 Edit configuration pragmas or something before compilation
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-Use ``make tree`` to make only `adainclude` and stop before compilation. ::
+Use ``make tree`` to make only *adainclude* and stop before compilation. ::
 
  $ make tree RTSDIR=$PWD/rts-drake ... # make ./rts-drake/adainclude
  $ cat > rts-drake/adainclude/gnat.adc # create gnat.adc
@@ -121,7 +121,7 @@ Specify ``IMPORTDIR`` variable. ::
  $ cd ~/Downloads/drake/examples
  $ make IMPORTDIR=~/Downloads/x86_64-apple-darwin10
 
-Or, if `examples/import/(target-triplet)` directory exists, it would be used. ::
+Or, if *examples/import/(target-triplet)* directory exists, it would be used. ::
 
  $ cd ~/Downloads/drake/examples
  $ mkdir import
@@ -134,7 +134,7 @@ Or, if the headmaster is installed, header files will be translated automaticall
  $ make
 
 Specifying ``RTSDIR`` variable is not necessary for building examples.
-All object files of drake runtime and examples would be built in `examples/(target-triplet).build` directory.
+All object files of drake runtime and examples would be built in *examples/(target-triplet).build* directory.
 
 Compile examples into a 32 bit binary in a 64 bit OS (and vice versa)
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -166,7 +166,7 @@ SIGILL, SIGFPE, SIGBUS and SIGSEGV (or equivalent exceptions) would be handled b
 
 Sometimes, this behavior may disturb our debugging.
 
-Pleace link `adalib/nosig.o` into your application in such cases.
+Pleace link *adalib/nosig.o* into your application in such cases.
 This object file suppress installing the signal handler. ::
 
  $ gnatmake yourmain.adb --RTS=$PWD/rts-drake -largs -lnosig.o
