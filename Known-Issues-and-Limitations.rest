@@ -337,3 +337,62 @@ Upper-case
 ÿ (U+00FF) does not have upper-case form in Latin-1, but have in Unicode, as Ÿ (U+0170).
 ``To_Upper ("ÿ")`` returns ``"Ÿ"``.
 However ACATS CXA3002 requires that ``To_Upper`` returns itself for it.
+
+abort suppresses Program_Error from Finalize excessively
+========================================================
+
+Please look the below examples:
+
+.. code-block:: ada
+
+ declare
+    
+    type Another_Controlled is new Ada.Finalization.Controlled with null record;
+    overriding procedure Finalize (Object : in out Another_Controlled);
+    
+    overriding procedure Finalize (Object : in out Another_Controlled) is
+    begin
+       raise Constraint_Error; -- should be replaced by Program_Error
+    end Finalize;
+    
+    type Some_Controlled is new Ada.Finalization.Controlled with null record;
+    overriding procedure Finalize (Object : in out Some_Controlled);
+    
+    overriding procedure Finalize (Object : in out Some_Controlled) is
+    begin
+       declare
+          Nested_Object : Another_Controlled;
+       begin
+          null;
+       end; -- calls Finalize (Nested_Object), and propagates Program_Error
+    exception
+       when Program_Error => -- should be caught here
+          Ada.Text_IO.Put_Line ("OK");
+    end Finalize;
+    
+    task T is
+       entry Rendezvous;
+    end T;
+    
+    task body T is
+       Object : Some_Controlled;
+    begin
+       accept Rendezvous; -- will be aborted here
+    end T; -- calls Finalize (Object)
+ 
+ begin
+    abort T;
+ end;
+
+It should output ``"OK"``.
+
+If the task is aborted, it propagates ``Standard'Abort_Signal`` to call the finalizers and exit from the task body.
+In this sequence, any other exceptions can not replace ``Standard'Abort_Signal`` that takes priority.
+
+On the other hand, in the nested block, it should work normally.
+So ``Program_Error`` should be caught in the above example.
+
+However, it does not output ``"OK"`` in fact.
+The current implementation of drake (and GNAT runtime, too) can not distinguish the nested block from the finalizers.
+
+Of course, it is desirable that all finalizers do not raise any exceptions in practical applications.
