@@ -2,6 +2,18 @@ This page is my memo about FreeBSD.
 
 .. contents::
 
+libgcc.so and exception handling in FreeBSD (important!)
+********************************************************
+
+FreeBSDにプリインストールされているlibgcc.soは未だにgcc 4.2(GPL2の最終バージョン)のものです。
+その後もDwarfのバージョンはどんどん上がっており、最新のlibgccでないとまともに例外処理が動きません。
+
+リンカに `-lgcc_eh` を渡せば、例外処理の部分だけをスタティックリンクし、それ以外はlibgcc.soを使うようになります。
+(libgcc_eh.a は /usr/local/lib/gcc/$TRIPLET/$VERSION/libgcc_eh.a にあります)
+
+LTOを使った時など、それでも動かない場合もあるようです。
+その場合でも `-static-libgcc` でlibgcc自体をスタティックリンクしてしまえば解決します。恐らく。
+
 sigaltstack in FreeBSD7
 ***********************
 
