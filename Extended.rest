@@ -46,10 +46,23 @@ Ada.Assertions
     Check : Boolean;
     Message : String := Debug.Source_Location);
 
+.. code-block:: ada
+
+ procedure Raise_Assertion_Error (
+    Message : String := Debug.Source_Location);
+
 Ada.Calendar.Formatting
 -----------------------
 
 :file: `a-calfor.ads <https://github.com/ytomino/drake/blob/master/source/calendar/a-calfor.ads>`_
+
+.. code-block:: ada
+
+ --  function Day_of_Week (Date : Time) return Day_Name;
+ function Day_Of_Week (
+    Date : Time;
+    Time_Zone : Time_Zones.Time_Offset := 0) -- additional
+    return Day_Name;
 
 | This function returns seconds in a day (including the offset of the time zone).
 
@@ -733,8 +746,7 @@ Ada.Containers.Indefinite_Holders
 
 .. code-block:: ada
 
- function Element (
-    Container : Holder'Class) -- not primitive
+ function Element (Container : Holder'Class) -- not primitive
     return Element_Type;
 
 .. code-block:: ada
@@ -1331,11 +1343,9 @@ Ada.Containers.Vectors
  package Slicing is
     new References.Generic_Slicing (Index_Type, Element_Type, Element_Array);
  
- function Constant_Reference (
-    Container : aliased Vector)
+ function Constant_Reference (Container : aliased Vector)
     return Slicing.Constant_Reference_Type;
- function Reference (
-    Container : aliased in out Vector)
+ function Reference (Container : aliased in out Vector)
     return Slicing.Reference_Type;
  
 
@@ -1410,17 +1420,6 @@ Ada.Directories
  function Is_Assigned (Directory_Entry : Directory_Entry_Type)
     return Boolean;
 
-| Search_Type has its iterator. See below.
-
-.. code-block:: ada
-
- --  type Search_Type is limited private;
- type Search_Type is tagged limited private
-    with
-       Constant_Indexing => Constant_Reference,
-       Default_Iterator => Iterate,
-       Iterator_Element => Directory_Entry_Type;
-
 .. code-block:: ada
 
  function Is_Open (Search : Search_Type) return Boolean;
@@ -1432,8 +1431,6 @@ Ada.Directories
     Directory : String;
     Pattern : String := "*"; -- additional default
     Filter : Filter_Type := (others => True));
-
-| This function version Start_Search enables to write "for E of Start_Search (...) loop".
 
 .. code-block:: ada
 
@@ -1451,16 +1448,21 @@ Ada.Directories
     Search : aliased in out Search_Type) -- Open_Search_Type
     return Directory_Entry_Type;
 
-| Get Directory_Entry_Type of one file to get plural information.
+| Efficient way to get the next entry without copying.
 
 .. code-block:: ada
 
- procedure Get_Entry (
-    Name : String;
-    Directory_Entry : out Directory_Entry_Type);
- function Get_Entry (
-    Name : String)
-    return Directory_Entry_Type;
+ type Constant_Reference_Type (
+    Element : not null access constant Directory_Entry_Type) is null record
+    with Implicit_Dereference => Element;
+ 
+ function Look_Next_Entry (
+    Search : aliased Search_Type) -- Open_Search_Type
+    return Constant_Reference_Type;
+ 
+ procedure Skip_Next_Entry (
+    Search : in out Search_Type); -- Open_Search_Type
+ 
 
 .. code-block:: ada
 
@@ -1471,35 +1473,68 @@ Ada.Directories
     Process : not null access procedure (
        Directory_Entry : Directory_Entry_Type));
 
-| There is an iterator for AI12-0009-1 (?)
+| AI12-0009-1, Directory Iteration
 
 .. code-block:: ada
 
+ type Directory_Listing is tagged limited private
+    with
+ --       Constant_Indexing => Current_Entry,
+       Constant_Indexing => Constant_Reference,
+       Default_Iterator => Iterate,
+       Iterator_Element => Directory_Entry_Type;
+ 
+ --  subtype Open_Directory_Listing is Directory_Listing
+ --    with
+ --       Dynamic_Predicate => Is_Open (Open_Directory_Listing),
+ --       Predicate_Failure => raise Status_Error;
+ 
+ function Is_Open (Listing : Directory_Listing) return Boolean; -- additional
+ 
+ function Entries (
+    Directory : String;
+    Pattern : String := "*"; -- additional default
+    Filter : Filter_Type := (others => True))
+    return Directory_Listing;
+ 
  type Cursor is private;
  
- function Has_Element (Position : Cursor) return Boolean;
+ function Has_Entry (Position : Cursor) return Boolean;
  
- function Element (
-    Container : Search_Type'Class; -- Open_Search_Type'Class
-    Position : Cursor)
-    return Directory_Entry_Type;
+ package Directory_Iterators is
+    new Iterator_Interfaces (Cursor, Has_Entry);
  
- type Constant_Reference_Type (
-    Element : not null access constant Directory_Entry_Type) is null record
-    with Implicit_Dereference => Element;
- 
- function Constant_Reference (
-    Container : aliased Search_Type; -- Open_Search_Type
-    Position : Cursor)
-    return Constant_Reference_Type;
- 
- package Search_Iterator_Interfaces is
-    new Iterator_Interfaces (Cursor, Has_Element);
+ --  Note: To be consistent with the existing instances in Ada.Containers,
+ --    like Vector/List/Set/Map_Iterator_Interfaces, should it be renamed to
+ --    Directory_Listing_Iterator_Interfaces?
  
  function Iterate (
-    Container : Search_Type'Class) -- Open_Search_Type'Class
-    return Search_Iterator_Interfaces.Forward_Iterator'Class;
+    Listing : Directory_Listing'Class) -- Open_Directory_Listing'Class
+    return Directory_Iterators.Forward_Iterator'Class;
  
+ function Current_Entry (
+    Entries : Directory_Listing'Class; -- Open_Directory_Listing'Class
+    Position : Cursor)
+    return Directory_Entry_Type;
+ --    with Pre => Has_Entry (Position);
+ 
+ function Constant_Reference (
+    Container : aliased Directory_Listing; -- Open_Directory_Listing
+    Position : Cursor)
+    return Constant_Reference_Type;
+    --  additional
+ 
+
+| Get Directory_Entry_Type of one file to get plural information.
+
+.. code-block:: ada
+
+ procedure Get_Entry (
+    Name : String;
+    Directory_Entry : out Directory_Entry_Type);
+ function Get_Entry (
+    Name : String)
+    return Directory_Entry_Type;
 
 Ada.Directories.Hierarchical_File_Names
 ---------------------------------------
@@ -1540,6 +1575,21 @@ Ada.Directories.Information
     Directory_Entry : Directory_Entry_Type) -- Assigned_Directory_Entry_Type
     return String;
 
+| The permissions of the current user.
+
+.. code-block:: ada
+
+ type User_Permission is (User_Execute, User_Write, User_Read);
+ 
+ type User_Permission_Set_Type is array (User_Permission) of Boolean;
+ 
+ function User_Permission_Set (Name : String)
+    return User_Permission_Set_Type;
+ function User_Permission_Set (
+    Directory_Entry : Directory_Entry_Type) -- Assigned_Directory_Entry_Type
+    return User_Permission_Set_Type;
+ 
+
 | Unique file identifier.
 
 .. code-block:: ada
@@ -1555,11 +1605,11 @@ Ada.Environment_Variables
 
 :file: `a-envvar.ads <https://github.com/ytomino/drake/blob/master/source/environment/a-envvar.ads>`_
 
-| There is an iterator for AI12-0009-1 (?)
+| There is a simple iterator:
 
 .. code-block:: ada
 
- type Cursor is private;
+ type Cursor is private; -- moved from below
  
  function Has_Element (Position : Cursor) return Boolean;
  
@@ -1581,9 +1631,9 @@ Ada.Exceptions
 
 .. code-block:: ada
 
- procedure Unchecked_Reraise_Occurrence (X : Exception_Occurrence);
+ procedure Reraise_Nonnull_Occurrence (X : Exception_Occurrence);
 
-| Effective alternatives of: begin raise E; when X : E => Save_Occurrence (Target, X); end;
+| Efficient alternatives of: begin raise E; when X : E => Save_Occurrence (Target, X); end;
 
 .. code-block:: ada
 
@@ -1655,7 +1705,7 @@ Ada.Locales
  function To_Alpha_3 (Item : ISO_639_Alpha_2) return ISO_639_Alpha_3;
  
  function Language return ISO_639_Alpha_2;
- function Language return ISO_639_Alpha_3;
+ function Language return ISO_639_Alpha_3; -- Language_Code
  
 
 | These are country code defined by ISO 3166-1.
@@ -1668,7 +1718,7 @@ Ada.Locales
  
  ISO_3166_1_Alpha_2_Unknown : constant ISO_3166_1_Alpha_2 := "ZZ";
  
- function Country return ISO_3166_1_Alpha_2;
+ function Country return ISO_3166_1_Alpha_2; -- Country_Code
  
 
 .. code-block:: ada
@@ -2451,7 +2501,7 @@ Ada.Strings.UTF_Encoding.Conversions
 
 :file: `a-suenco.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-suenco.ads>`_
 
-| This function convets from binary to 32
+| This function convets from binary to 32.
 
 .. code-block:: ada
 
@@ -2461,7 +2511,7 @@ Ada.Strings.UTF_Encoding.Conversions
     Output_BOM : Boolean := False)
     return UTF_32_Wide_Wide_String;
 
-| This function convets from 8 to 32
+| This function convets from 8 to 32.
 
 .. code-block:: ada
 
@@ -2470,7 +2520,7 @@ Ada.Strings.UTF_Encoding.Conversions
     Output_BOM : Boolean := False)
     return UTF_32_Wide_Wide_String;
 
-| This function convets from 16 to 32
+| This function convets from 16 to 32.
 
 .. code-block:: ada
 
@@ -2479,7 +2529,7 @@ Ada.Strings.UTF_Encoding.Conversions
     Output_BOM : Boolean := False)
     return UTF_32_Wide_Wide_String;
 
-| This function convets from 32 to binary
+| This function convets from 32 to binary.
 
 .. code-block:: ada
 
@@ -2489,7 +2539,7 @@ Ada.Strings.UTF_Encoding.Conversions
     Output_BOM : Boolean := False)
     return UTF_String;
 
-| This function convets from 32 to 8
+| This function convets from 32 to 8.
 
 .. code-block:: ada
 
@@ -2498,7 +2548,7 @@ Ada.Strings.UTF_Encoding.Conversions
     Output_BOM : Boolean := False)
     return UTF_8_String;
 
-| This function convets from 32 to 16
+| This function convets from 32 to 16.
 
 .. code-block:: ada
 
@@ -4902,7 +4952,7 @@ Interfaces.C
     Substitute : Wide_String := "?") -- additional
     renames To_Wide_String;
 
-| Wide Wide Character and Wide Wide String
+| Wide Wide Character and Wide Wide String:
 
 .. code-block:: ada
 
@@ -5497,7 +5547,7 @@ Ada.IO_Modes
 
 :file: `a-iomode.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-iomode.ads>`_
 
-| This package provides the root type of File_Mode, and the types for the parameters Form of Stream_IO
+| This package provides the root type of File_Mode, and the types for the parameters Form of Stream_IO.
 
 Ada.Numerics.Distributions
 --------------------------
@@ -5587,28 +5637,28 @@ Ada.Streams.Block_Transmission
 
 :file: `a-stbltr.ads <https://github.com/ytomino/drake/blob/master/source/a-stbltr.ads>`_
 
-| There are effective read/write/input/output operations for stream.
+| There are efficient read/write/input/output operations for stream.
 
 Ada.Streams.Block_Transmission.Strings
 --------------------------------------
 
 :file: `a-sbtrst.ads <https://github.com/ytomino/drake/blob/master/source/a-sbtrst.ads>`_
 
-| There are effective streaming operations for String.
+| There are efficient streaming operations for String.
 
 Ada.Streams.Block_Transmission.Wide_Strings
 -------------------------------------------
 
 :file: `a-sbtwst.ads <https://github.com/ytomino/drake/blob/master/source/a-sbtwst.ads>`_
 
-| There are effective streaming operations for Wide_String.
+| There are efficient streaming operations for Wide_String.
 
 Ada.Streams.Block_Transmission.Wide_Wide_Strings
 ------------------------------------------------
 
 :file: `a-sbtzst.ads <https://github.com/ytomino/drake/blob/master/source/a-sbtzst.ads>`_
 
-| There are effective streaming operations for Wide_Wide_String.
+| There are efficient streaming operations for Wide_Wide_String.
 
 Ada.Streams.Overlaps_Storage_IO
 -------------------------------
@@ -5731,6 +5781,12 @@ Ada.Strings.Generic_Bounded
 :file: `a-stgebo.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgebo.ads>`_
 :reference: `Ada.Strings.Bounded`
 
+Ada.Strings.Generic_Bounded.Generic_Functions
+---------------------------------------------
+
+:file: `a-sgbgfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sgbgfu.ads>`_
+:reference: `a part of Ada.Strings.Bounded`
+
 Ada.Strings.Generic_Equal_Case_Insensitive
 ------------------------------------------
 
@@ -5766,6 +5822,12 @@ Ada.Strings.Generic_Unbounded
 
 :file: `a-stgeun.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-stgeun.ads>`_
 :reference: `Ada.Strings.Unbounded`
+
+Ada.Strings.Generic_Unbounded.Generic_Functions
+-----------------------------------------------
+
+:file: `a-sgugfu.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-sgugfu.ads>`_
+:reference: `a part of Ada.Strings.Unbounded`
 
 Ada.Strings.Generic_Unbounded.Generic_Hash
 ------------------------------------------
@@ -6021,3 +6083,4 @@ System.Storage_Pools.Unbounded
 :file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/machine-apple-darwin/s-stpoun.ads>`_
 
 | This package provides a separated stogae pool for local scope.
+
