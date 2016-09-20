@@ -68,6 +68,7 @@ What's new in gcc-4.8
 +++++++++++++++++++++
 
 - -Og
+- -gnatn[12] for inlining control
 - Ada 2005 pragma Preelaborable_Initialization, Priority_Specific_Dispatching, and Relative_Deadline.
 - Ada 2012 attribute 'First_Valid, and 'Last_Valid.
 - Ada 2012 aspect Export, Convention, and Import.
