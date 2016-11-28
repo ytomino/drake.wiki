@@ -31,20 +31,22 @@ GNAT runtime also refers the environment variable ``GNAT_CCS_ENCODING`` to selec
 shared (locking mode)
 +++++++++++++++++++++
 
-======================= ===================================== ======================================
-Form in GNAT            Form in drake                         Locking mode
-======================= ===================================== ======================================
-default                 nothing                               Use_Error when reopening same file
-"shared=yes"            nothing                               sharing FILE * for same file
-"shared=no"             nothing                               creating another FILE * for same file
-nothing                 "shared=allow" or "shared=yes"        no locking
-nothing                 "shared=read" or default of In_File   trying to acquire O_SHLOCK
-nothing                 "shared=deny" or default of Out_File  trying to acquire O_EXLOCK
-nothing                 "shared=no"                           selecting default by Mode parameter
-======================= ===================================== ======================================
+============== =========================================== =====================================
+Form in GNAT   Form in drake                               Locking mode
+============== =========================================== =====================================
+default        nothing                                     Use_Error when reopening same file
+"shared=yes"   nothing                                     sharing FILE * for same file
+"shared=no"    nothing                                     creating another FILE * for same file
+nothing        "shared=allow", "shared=yes" or "shared=no" no locking
+nothing        "shared=read" or default of In_File         trying to acquire O_SHLOCK
+nothing        "shared=deny" or default of Out_File        trying to acquire O_EXLOCK
+nothing        "shared=no"                                 selecting default by Mode parameter
+============== =========================================== =====================================
 
 The file locking of GNAT runtime is closed in GNAT runtime. It's no effect on other processes.
 While, it of drake tries to acquire the lock of operating-system level.
+
+Instead of ``Use_Error`` in GNAT runtime, ``Tasking_Error`` is raised in drake, to separate the locking error from the other errors.
 
 wcem (encoding of file contents)
 ++++++++++++++++++++++++++++++++
