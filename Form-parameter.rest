@@ -16,23 +16,23 @@ shared (locking mode)
 
 When ``In_File``,
 
-======================================= =======================================
-Form (when In_File)                     Which locking flag does Create/Open try
-======================================= =======================================
-"shared=allow" or "shared=yes"          0, FILE_SHARE_READ or FILE_SHARE_WRITE
-"shared=read", "shared=no" or default   O_SHLOCK, FILE_SHARE_READ
-"shared=deny"                           O_EXLOCK, 0
-======================================= =======================================
+=========================================== =========================================
+Form (when In_File)                         Which locking flag does Create/Open try
+=========================================== =========================================
+"shared=allow", "shared=yes" or "shared=no" 0, FILE_SHARE_READ or FILE_SHARE_WRITE
+"shared=read" or default                    O_SHLOCK, FILE_SHARE_READ
+"shared=deny"                               O_EXLOCK, 0
+=========================================== =========================================
 
 When ``Out_File`` or ``Append_File`` (or ``Inout_File`` of ``Ada.Direct_IO``),
 
-======================================= =======================================
-Form (when Out_File or Append_File)     Which locking flag does Create/Open try
-======================================= =======================================
-"shared=allow" or "shared=yes"          0, FILE_SHARE_READ or FILE_SHARE_WRITE
-"shared=read"                           O_SHLOCK, FILE_SHARE_READ
-"shared=deny", "shared=no" or default   O_EXLOCK, 0
-======================================= =======================================
+=========================================== =========================================
+Form (when Out_File or Append_File)         Which locking flag does Create/Open try
+=========================================== =========================================
+"shared=allow", "shared=yes" or "shared=no" 0, FILE_SHARE_READ or FILE_SHARE_WRITE
+"shared=read"                               O_SHLOCK, FILE_SHARE_READ
+"shared=deny" or default                    O_EXLOCK, 0
+=========================================== =========================================
 
 In POSIX, the locking flags are 0 (does not care, allows others to read/write), ``O_SHLOCK`` (allows others only to read) or ``O_EXLOCK`` (disallows others from reading/writing).
 
