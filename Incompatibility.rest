@@ -27,7 +27,7 @@ It means that ``To_Upper`` may break multi-byte characters in UTF-8.
 You can't use standard library and have to write new function for case conversion yourself.
 
 It's not possible to use almost all standard functions at all like this...
-if we keep the standard :-)
+if I keep the standard :-)
 
 *All* functions of drake treat ``String`` as UTF-8, ``Wide_String`` as UTF-16, and ``Wide_Wide_String`` as UTF-32. No exception.
 
@@ -352,7 +352,7 @@ Environment Variables
 GNAT runtime defines/refers some environment variables.
 For example, ``GNAT$EXTENDED_FILE_SPECIFICATIONS``, ``GNAT_FILE_NAME_CASE_SENSITIVE``, ``GNAT_CODE_PAGE``, ``GNAT_CCS_ENCODING``, ``EH_DEBUG``, ``GNAT_MEMORY_LIMIT``, ``GNAT_STACK_LIMIT``, etc...
 
-(These are disagreeable because they make parent process to be able to control our programs unexpectedly.)
+(These are disagreeable because they make parent process to be able to control GNAT applications unexpectedly.)
 
 These environment variables are no effect for drake.
 
@@ -362,7 +362,7 @@ Attention for writing a string literal
 Do not use ``prama Wide_Character_Encoding`` and/or -gnatW8.
 Save your source code as UTF-8, and compile it while keeping the binary form by default -gnatWb.
 
-Inevitably, we can't use unicode identifier since the compiler don't think source code as UTF-8.
+Inevitably, the unicode identifier can not be used since the compiler don't think source code as UTF-8.
 
 Ada.Strings.Fixed.Move
 ----------------------

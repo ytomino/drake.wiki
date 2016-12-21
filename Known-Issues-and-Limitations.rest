@@ -258,8 +258,8 @@ But, try it in Darwin. ::
  0000000100000e40 T start
 
 The exception-handling mechanism is linked against my will.
-A workaround is that we can override the (weak) symbol.
-We need a dummy of ``___drake_ref_install_exception_handler``, and it's already prepared as nosig.o (the purpose of nosig.o is to suppress installing the signal handler. However it's applicable). ::
+A workaround is that the (weak) symbol can be overridden.
+It need a dummy of ``___drake_ref_install_exception_handler``, and it's already prepared as nosig.o (the purpose of nosig.o is to suppress installing the signal handler. However it's applicable). ::
 
  % gcc -c noeh.ads
  % gnatmake --RTS=... nop -largs -dead_strip -lnosig.o

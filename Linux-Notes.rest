@@ -20,7 +20,7 @@ If ...
 Size of the file > 0 after this sequence (calling ``Create`` with locking option).
 
 Is this illegal?
-Should we call ``ftruncate`` after ``flock``?
+Should it call ``ftruncate`` after ``flock``?
 
 Linux terminal
 **************

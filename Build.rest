@@ -164,7 +164,7 @@ Drake (and original GNAT runtime, too) installs the signal handler (or the SEH h
 
 SIGILL, SIGFPE, SIGBUS and SIGSEGV (or equivalent exceptions) would be handled by the runtime.
 
-Sometimes, this behavior may disturb our debugging.
+Sometimes, this behavior may disturb my debugging.
 
 Pleace link *adalib/nosig.o* into your application in such cases.
 This object file suppress installing the signal handler. ::

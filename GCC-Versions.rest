@@ -72,7 +72,7 @@ What's new in gcc-4.8
 - Ada 2005 pragma Preelaborable_Initialization, Priority_Specific_Dispatching, and Relative_Deadline.
 - Ada 2012 attribute 'First_Valid, and 'Last_Valid.
 - Ada 2012 aspect Export, Convention, and Import.
-- new pragma Attribute_Definition, Check_Float_Overflow, Lock_Free (swithces protected objects from mutex or read-write lock to compare-and-swap), [[Loop_Optimize|http://gcc.gnu.org/onlinedocs/gnat_rm/Pragma-Loop_005fOptimize.html]] (lets us to use auto-vectorize with Ada frontend), No_Inline, Overflow_Mode, Overriding_Renamings, Partition_Elaboration_Policy, and Rational.
+- new pragma Attribute_Definition, Check_Float_Overflow, Lock_Free (swithces protected objects from mutex or read-write lock to compare-and-swap), [[Loop_Optimize|http://gcc.gnu.org/onlinedocs/gnat_rm/Pragma-Loop_005fOptimize.html]] (auto-vectorize with Ada frontend), No_Inline, Overflow_Mode, Overriding_Renamings, Partition_Elaboration_Policy, and Rational.
 - pragma Warnings controls some warnings reported by gcc backend.
 - new attribute 'Atomic_Always_Lock_Free, 'Scalar_Storage_Order, 'Valid_Scalars, and 'Update.
 - new restriction No_Default_Initialization, No_Direct_Boolean_Operators, No_Exception_Propagation, No_Finalization, No_Implicit_Aliasing, No_Initialize_Scalars, No_Stream_Optimizations, and No_Tasking.
@@ -242,6 +242,6 @@ Additional note: The implicit conversion from array to pointer is effective in `
 However, this conversion uses rax register!
 ``'Address`` is OK if the compiler is in a good mood.
 
-After all, it's undefined behavior. We can NOT use printf in 64bit environment.
+After all, it's undefined behavior. ``printf`` can NOT be used in 64bit environment.
 
 `AI12-0028-1/03 Import of variadic C functions <http://www.ada-auth.org/cgi-bin/cvsweb.cgi/ai12s/ai12-0028-1.txt>`_ is proposed now.
