@@ -161,6 +161,25 @@ Note: This example has lower priority than above `example of a expression`_.
  SHORTVAR_X := LONGEXPRESSION_A +
     LONGEXPRESSION_B;
 
+Selected components
+-------------------
+
+Insert line breaks before ``.``.
+
+*Good:*
+
+.. code-block:: ada
+
+ return LONG_EXPRESSION_A
+    .LONG_COMPONENT_B;
+
+*Bad:*
+
+.. code-block:: ada
+
+ return LONG_EXPRESSION_A.
+    LONG_COMPONENT_B;
+
 Parameters and aspects
 ----------------------
 
@@ -207,6 +226,45 @@ In addition, treat unnamed parameters and named parameters separately.
     with BOOLEANASPECT_A, BOOLEANASPECT_B, SHORTASPECT_C => EXPRESSION_C,
        LONGASPECT_D => EXPRESSION_D;
 
+Extension aggregates
+--------------------
+
+Follow the above examples of the parameters and aspects.
+
+*Good:*
+
+.. code-block:: ada
+
+ VAR_X :=
+    (ANCESTOR_PART_A
+       with COMPONENT_A => EXPRESSION_A, COMPONENT_B => EXPRESSION_B, COMPONENT_C => EXPRESSION_C);
+
+.. code-block:: ada
+
+ VAR_X :=
+    (ANCESTOR_PART_A
+       with
+          LONG_COMPONENT_A => EXPRESSION_A,
+          LONG_COMPONENT_B => EXPRESSION_B,
+          LONG_COMPONENT_C => EXPRESSION_C);
+
+*Bad:*
+
+.. code-block:: ada
+
+ VAR_X := (
+    ANCESTOR_PART_A with
+       COMPONENT_A => EXPRESSION_A, COMPONENT_B => EXPRESSION_B,
+       COMPONENT_C => EXPRESSION_C);
+
+.. code-block:: ada
+
+ VAR_X := (
+    ANCESTOR_PART_A with
+    LONG_COMPONENT_A => EXPRESSION_A,
+    LONG_COMPONENT_B => EXPRESSION_B,
+    LONG_COMPONENT_C => EXPRESSION_C);
+
 Null procedures and abstract subprograms
 ----------------------------------------
 
@@ -248,6 +306,13 @@ However, Increasing two-level sometimes becomes better.
           LONG_EXPRESSION_X,
           LONG_EXPRESSION_Y)
        + EXPRESSION_Z;
+
+.. code-block:: ada
+
+ type TYPE_T is array (
+       LONG_FIRST_A ..
+       LONG_LAST_B) of
+    COMPONENT_TYPE_U;
 
 Pragmas for subprograms
 =======================
