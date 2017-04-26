@@ -171,6 +171,7 @@ What's new in gcc-7
 
 - -fno-trampolines.
 - Ada 201Y index parameters in array aggregates is implemented (AI12-061-1).
+- Ada 201Y with delta (AI12-0127-1).
 - Ada 201Y @ is implemented (AI12-0125-3).
 - Ada 201Y attribute 'Image for objects.
 - new pragma Rename_Pragma, Unused.
