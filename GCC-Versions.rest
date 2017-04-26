@@ -166,12 +166,34 @@ What's new in gcc-6
 
   - new pragma Constant_After_Elaboration.
 
-.. comment
+What's new in gcc-7
++++++++++++++++++++
 
- What's new in gcc-7
- +++++++++++++++++++
- 
- - new intrinsic subprogram Compilation_ISO_Date.
+- -fno-trampolines.
+- Ada 201Y index parameters in array aggregates is implemented (AI12-061-1).
+- Ada 201Y @ is implemented (AI12-0125-3).
+- Ada 201Y attribute 'Image for objects.
+- new pragma Rename_Pragma, Unused.
+- new pragma/aspect Max_Queue_Length, Secondary_Stack_Size.
+- new attribute Finalization_Size.
+- new assertion policy Suppressible.
+- new intrinsic subprogram Compilation_ISO_Date.
+- the restriction No_Implicit_Loops is no longer partition-wide.
+- the pragma Compile_Time_Warning and Compile_Time_Error works fully for 'Size and 'Alignment.
+- the pragma Implicit_Packing works fully for array of scalar types.
+- the attribute 'Scalar_Storage_Order is activated in gcc.gnu.org-version gcc.
+- the attribute Type_Key uses CRC.
+- Interfaces.C.char is compatible with signed char.
+- on limited with clauses and expression functions, the dependencies are reduced.
+- array aggregates are more optimized (?)
+- allocations/deallocations for non-controlled objects are more optimized (?)
+- returning strings and accessors are more optimized (?)
+- string comparisons are static for static predicates.
+- `-gnatceg <https://gcc.gnu.org/onlinedocs/gnat_ugn/Running-the-C-Header-Generator.html>`_.
+- the elaboration order algorithm of gnatbind is improved, and a new switch ``-f``.
+- bug fixed.
+  
+  - incomplete types in profiles are more supported.
 
 Unsupported Ada features of Ada frontend
 ****************************************
