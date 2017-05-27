@@ -40,7 +40,6 @@ default        nothing                                     Use_Error when reopen
 nothing        "shared=allow", "shared=yes" or "shared=no" no locking
 nothing        "shared=read" or default of In_File         trying to acquire O_SHLOCK
 nothing        "shared=deny" or default of Out_File        trying to acquire O_EXLOCK
-nothing        "shared=no"                                 selecting default by Mode parameter
 ============== =========================================== =====================================
 
 The file locking of GNAT runtime is closed in GNAT runtime. It's no effect on other processes.
