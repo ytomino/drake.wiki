@@ -5,6 +5,14 @@ Downloads pre-translated headers
 
 - MacOSX (Darwin)
   
+  - MacOSX 10.9 (Darwin13)
+  
+    - `x86_64-apple-darwin13 <https://gist.github.com/ytomino/d49057c0aa51e07e9ee7b2e7e09a1630>`_
+  
+  - MacOSX 10.8 (Darwin12)
+  
+    - `x86_64-apple-darwin12 <https://gist.github.com/ytomino/03f2f687483674feff1446e64c3fdac9>`_
+  
   - MacOSX 10.7 (Darwin11)
 
     - `x86_64-apple-darwin11 <https://gist.github.com/ytomino/93b75b07b1c812afcaf0>`_
