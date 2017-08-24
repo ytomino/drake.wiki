@@ -192,9 +192,13 @@ What's new in gcc-7
 - string comparisons are static for static predicates.
 - `-gnatceg <https://gcc.gnu.org/onlinedocs/gnat_ugn/Running-the-C-Header-Generator.html>`_.
 - the elaboration order algorithm of gnatbind is improved, and a new switch ``-f``.
-- bug fixed.
+- bug fixed:
   
   - incomplete types in profiles are more supported.
+
+- new critical bug:
+
+  - https://gcc.gnu.org/bugzilla/show_bug.cgi?id=81961
 
 Unsupported Ada features of Ada frontend
 ****************************************
