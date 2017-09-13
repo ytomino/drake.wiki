@@ -49,14 +49,10 @@ DEBUG       for debugging  for optimization  runtime checking
 2 (default) full debugging minimal           inserted
 =========== ============== ================= ====================
 
-Additionally,
+Additionally, add preferred options into ``CFLAGS``.
 
-``WITHF=1`` tells gcc `-ffast-math <http://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html#index-ffast-math-906>`_ and ``pragma Fast_Math;``.
-This option also suppresses some runtime checks against Ada RM.
-
-``WITHL=1`` tells gcc `-flto <http://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html#index-flto-891>`_ in an effort to link time optimization.
-
-Or, add your preferred options into ``CFLAGS``.
+``CFLAGS=-ffast-math`` is special treatment by Makefile also that ``pragma Fast_Math;`` is added.
+This pragma suppresses some runtime checks against Ada RM.
 
 Compile with suffixed gcc
 +++++++++++++++++++++++++
