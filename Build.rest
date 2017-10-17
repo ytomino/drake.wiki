@@ -14,7 +14,7 @@ The target-triplet of your gcc is printed by: ::
 Build drake
 ***********
 
-Run make in *source* directory of drake ::
+Run make in the directory *source* of drake ::
 
  $ make -C ~/Downloads/drake/source \ # drake source path
    IMPORTDIR=~/Downloads/x86_64-apple-darwin10 \ # translated headers path
@@ -34,7 +34,7 @@ Especially, the variations, SjLj and ZCX are available for 32bit Windows.
 If your target is 32bit Windows (the target-triplet is like i686-w64-mingw32), check ``gcc -v`` and search the configure flag ``--disable-sjlj-exceptions`` or ``--enable-sjlj-exceptions``.
 Add ``EH=zcx`` if your gcc is configured with ``--disable-sjlj-exceptions``.
 
-The other environments including 64bit Windows do not have the variations in fact.
+The other environments including 64bit Windows do not have the variations in practical use.
 
 Debug level and optimization
 ++++++++++++++++++++++++++++
@@ -51,7 +51,7 @@ DEBUG       for debugging  for optimization  runtime checking
 
 Additionally, add preferred options into ``CFLAGS``.
 
-``CFLAGS=-ffast-math`` is special treatment by Makefile also that ``pragma Fast_Math;`` is added.
+``CFLAGS=-ffast-math`` is special treatment by *Makefile* also that ``pragma Fast_Math;`` is added.
 This pragma suppresses some runtime checks against Ada RM.
 
 Compile with suffixed gcc
@@ -81,15 +81,15 @@ For example ::
    IMPORTDIR=~/Downloads/x86_64-pc-freebsd9 \ # translated headers path
    RTSDIR=$PWD/rts-drake-freebsd # destination path
 
+In this case, *x86_64-pc-freebsd9-gcc* and *x86_64-pc-freebsd9-ar* would be used.
+You can override the prefix of gcc by ``GCCPREFIX`` variable, or specify ``GCC`` and ``AR`` directly.
+
 If the headmaster is installed, header files will be translated automatically.
 It's more simpler, but takes longer. ::
 
  $ make -C ~/Downloads/drake/source \ # drake source path
    TARGET=x86_64-pc-freebsd9 \ # target-triplet
    RTSDIR=$PWD/rts-drake-freebsd # destination path
-
-In this case, *x86_64-pc-freebsd9-gcc* and *x86_64-pc-freebsd9-ar* would be used.
-You can override the prefix of gcc by ``GCCPREFIX`` variable, or specify ``GCC`` and ``AR`` directly.
 
 Compile into a 32 bit binary in a 64 bit OS (and vice versa)
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
@@ -109,6 +109,8 @@ Use ``make tree`` to make only *adainclude* and stop before compilation. ::
  ^D
  $ make RTSDIR=$PWD/rts-drake ... # continue, use same options
 
+Note, if some *.adc* file exists in *adainclude*, it would be used by *Makefile*.
+
 Build examples
 **************
 
@@ -117,7 +119,7 @@ Specify ``IMPORTDIR`` variable. ::
  $ cd ~/Downloads/drake/examples
  $ make IMPORTDIR=~/Downloads/x86_64-apple-darwin10
 
-Or, if *examples/import/(target-triplet)* directory exists, it would be used. ::
+Or, if a directory *examples/import/(target-triplet)* exists, it would be used. ::
 
  $ cd ~/Downloads/drake/examples
  $ mkdir import
@@ -130,7 +132,7 @@ Or, if the headmaster is installed, header files will be translated automaticall
  $ make
 
 Specifying ``RTSDIR`` variable is not necessary for building examples.
-All object files of drake runtime and examples would be built in *examples/(target-triplet).build* directory.
+All object files of drake runtime and examples would be built into one directory *examples/(target-triplet).build*.
 
 Compile examples into a 32 bit binary in a 64 bit OS (and vice versa)
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
