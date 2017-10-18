@@ -27,9 +27,9 @@ Select the mechanism of exception handling (32bit Windows)
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 The mechanism of exception handling of the runtime library should be matched to your compiler.
-In drake the default mechanism of exception handling is setjmp-and-longjmp (SjLj) for 32-bit Windows, Win64 SEH for 64-bit Windows, and Dwarf2 (ZCX) for other platforms. Additionally, some platforms like 32-bit Windows offer a choice between SjLj and ZCX.
+In drake the default mechanism of exception handling is setjmp-and-longjmp (SjLj) for 32bit Windows, Win64 SEH for 64bit Windows, and Dwarf2 (ZCX) for other platforms. Additionally, some platforms like 32bit Windows offer a choice between SjLj and ZCX.
 
-For example, if your target is 32-bit Windows (the target-triplet is like i686-w64-mingw32), check ``gcc -v`` and search the configure flag ``--disable-sjlj-exceptions`` or ``--enable-sjlj-exceptions``.
+For example, if your target is 32bit Windows (the target-triplet is like i686-w64-mingw32), check ``gcc -v`` and search the configure flag ``--disable-sjlj-exceptions`` or ``--enable-sjlj-exceptions``.
 Add ``EH=zcx`` if your gcc is configured with ``--disable-sjlj-exceptions``.
 
 Debug level and optimization
@@ -47,7 +47,7 @@ DEBUG       for debugging  for optimization  runtime checking
 
 Additionally, you can add preferred options into ``CFLAGS``.
 
-``CFLAGS=-ffast-math`` is specially treated by the *Makefile* and results in the addition of the pragma ``Fast_Math`` which suppresses some runtime checks against the Ada RM.
+``CFLAGS=-ffast-math`` is specially treated by the *Makefile* as that is applied together with additional ``pragma Fast_Math`` which suppresses some runtime checks against the Ada RM.
 
 Compile with suffixed gcc
 +++++++++++++++++++++++++
@@ -58,9 +58,9 @@ Especially in Linux, gcc installed via packages are suffixed with their version 
 
  $ make GCCSUFFIX="-6" ...
 
-The library archive files also have to be suffixed as *adalib/libgnat-6.a* instead of *adalib/libgnat.a*, in this case.
+The library archive file also has to be suffixed as *adalib/libgnat-6.a* instead of *adalib/libgnat.a*, in this case.
 
-The Drake build log for Ubuntu exists can be found here `Semaphore <https://semaphoreci.com/ytomino/drake>`_.
+The Drake build log for Ubuntu exists and can be found here `Semaphore <https://semaphoreci.com/ytomino/drake>`_.
 It might be helpful if you encounter some trouble.
 
 Cross compile
@@ -155,11 +155,11 @@ Suppress installing the signal handler
 
 Drake (and the original GNAT runtime) install their signal handler (or the SEH handler in Windows) to convert signals (or hardware-exceptions handled by SEH) to Ada exceptions.
 
-SIGILL, SIGFPE, SIGBUS and SIGSEGV (or equivalent exceptions) would be handled by the runtime.
+SIGILL, SIGFPE, SIGBUS and SIGSEGV (or equivalent SEH exceptions) would be handled by the runtime.
 
 Sometimes this behavior may disturb debugging.
 
-Pleace link *adalib/nosig.o* into your application in such cases.
+Link *adalib/nosig.o* into your application in such cases.
 This object file suppress installing the signal handler. ::
 
  $ gnatmake yourmain.adb --RTS=$PWD/rts-drake -largs -lnosig.o
