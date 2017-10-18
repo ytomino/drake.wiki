@@ -14,7 +14,7 @@ The target-triplet of your gcc is printed by: ::
 Build drake
 ***********
 
-Run make in the directory *source* of drake ::
+Run make in Drake's *source* ::
 
  $ make -C ~/Downloads/drake/source \ # drake source path
    IMPORTDIR=~/Downloads/x86_64-apple-darwin10 \ # translated headers path
@@ -27,14 +27,10 @@ Select the mechanism of exception handling (32bit Windows)
 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
 The mechanism of exception handling of the runtime library should be matched to your compiler.
-In drake, the default mechanism of exception handling is setjmp-and-longjmp (SjLj) for 32bit Windows, Win64 SEH for 64bit Windows, or Dwarf2 (ZCX) for other platforms.
+In drake the default mechanism of exception handling is setjmp-and-longjmp (SjLj) for 32-bit Windows, Win64 SEH for 64-bit Windows, and Dwarf2 (ZCX) for other platforms. Additionally, some platforms like 32-bit Windows offer a choice between SjLj and ZCX.
 
-Especially, the variations, SjLj and ZCX are available for 32bit Windows.
-
-If your target is 32bit Windows (the target-triplet is like i686-w64-mingw32), check ``gcc -v`` and search the configure flag ``--disable-sjlj-exceptions`` or ``--enable-sjlj-exceptions``.
+For example, if your target is 32-bit Windows (the target-triplet is like i686-w64-mingw32), check ``gcc -v`` and search the configure flag ``--disable-sjlj-exceptions`` or ``--enable-sjlj-exceptions``.
 Add ``EH=zcx`` if your gcc is configured with ``--disable-sjlj-exceptions``.
-
-The other environments including 64bit Windows do not have the variations in practical use.
 
 Debug level and optimization
 ++++++++++++++++++++++++++++
@@ -49,29 +45,28 @@ DEBUG       for debugging  for optimization  runtime checking
 2 (default) full debugging minimal           inserted
 =========== ============== ================= ====================
 
-Additionally, add preferred options into ``CFLAGS``.
+Additionally, you can add preferred options into ``CFLAGS``.
 
-``CFLAGS=-ffast-math`` is special treatment by *Makefile* also that ``pragma Fast_Math;`` is added.
-This pragma suppresses some runtime checks against Ada RM.
+``CFLAGS=-ffast-math`` is specially treated by the *Makefile* and results in the addition of the pragma ``Fast_Math`` which suppresses some runtime checks against the Ada RM.
 
 Compile with suffixed gcc
 +++++++++++++++++++++++++
 
-By some reason like that plural gcc are installed, if your gcc is suffixed, add ``GCCSUFFIX`` variable.
+If, for some reason, multiple gcc instances are installed you must sure they are suffixed by adding the ``GCCSUFFIX`` variable.
 
-Especially, in Linux, gcc installed from the packages are suffixed with their version numbers. ::
+Especially in Linux, gcc installed via packages are suffixed with their version numbers. ::
 
  $ make GCCSUFFIX="-6" ...
 
-The library archive file also have to be suffixed as *adalib/libgnat-6.a* instead of *adalib/libgnat.a*, in this case.
+The library archive files also have to be suffixed as *adalib/libgnat-6.a* instead of *adalib/libgnat.a*, in this case.
 
-The log of building drake on Ubuntu exists in `Semaphore <https://semaphoreci.com/ytomino/drake>`_.
+The Drake build log for Ubuntu exists can be found here `Semaphore <https://semaphoreci.com/ytomino/drake>`_.
 It might be helpful if you encounter some trouble.
 
 Cross compile
 +++++++++++++
 
-At first, setup binutils and gcc for the target environment.
+First, setup binutils and gcc for the target environment.
 
 Then, add ``TARGET`` variable to make drake.
 For example ::
@@ -82,7 +77,7 @@ For example ::
    RTSDIR=$PWD/rts-drake-freebsd # destination path
 
 In this case, *x86_64-pc-freebsd9-gcc* and *x86_64-pc-freebsd9-ar* would be used.
-You can override the prefix of gcc by ``GCCPREFIX`` variable, or specify ``GCC`` and ``AR`` directly.
+You can override the gcc's prefix using the ``GCCPREFIX`` variable, or specifying ``GCC`` and ``AR`` directly.
 
 If the headmaster is installed, header files will be translated automatically.
 It's more simpler, but takes longer. ::
@@ -119,7 +114,7 @@ Specify ``IMPORTDIR`` variable. ::
  $ cd ~/Downloads/drake/examples
  $ make IMPORTDIR=~/Downloads/x86_64-apple-darwin10
 
-Or, if a directory *examples/import/(target-triplet)* exists, it would be used. ::
+Or, if the directory *examples/import/(target-triplet)* exists, it would be used. ::
 
  $ cd ~/Downloads/drake/examples
  $ mkdir import
@@ -158,11 +153,11 @@ Specify simply ``--RTS=...`` for gnatmake (or gprbuild). ::
 Suppress installing the signal handler
 ++++++++++++++++++++++++++++++++++++++
 
-Drake (and original GNAT runtime, too) installs the signal handler (or the SEH handler in Windows) of themselves to convert signals (or hardware-exceptions handled by SEH) to Ada exceptions.
+Drake (and the original GNAT runtime) install their signal handler (or the SEH handler in Windows) to convert signals (or hardware-exceptions handled by SEH) to Ada exceptions.
 
 SIGILL, SIGFPE, SIGBUS and SIGSEGV (or equivalent exceptions) would be handled by the runtime.
 
-Sometimes, this behavior may disturb my debugging.
+Sometimes this behavior may disturb debugging.
 
 Pleace link *adalib/nosig.o* into your application in such cases.
 This object file suppress installing the signal handler. ::
