@@ -260,7 +260,7 @@ But the rewritten code in below is ok.
     printf (Message'Address);
  end;
 
-This is because a variadic-arguments (varargs) function from C in 64-bit environment requires that eax(rax) contains the number of floating-point parameters.
+This is because a variadic-arguments (varargs) function from C in 64bit environment requires that eax(rax) contains the number of floating-point parameters.
 It takes SSE registers as parameters according to the eax value.
 But, A *varargs* function could not be declared in Ada.
 So eax shows a junk value, therefore causing a crash!
