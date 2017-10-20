@@ -1,0 +1,3 @@
+There is a `testsuite <https://github.com/ytomino/drake.testsuite>`_ containing DejaGnu style tests and modified ACATS corresponding to some intentional incompatibility of drake.
+
+`runtest.sh <https://gist.github.com/ytomino/8f4762169634cc0b286b928c61e378df>`_ is an unrefined test runner without DejaGnu.
