@@ -5,8 +5,8 @@ Step 1: Download drake
 
 Clone this repository. ::
 
- git clone git://github.com/ytomino/drake.git # for gcc-6
- git clone git://github.com/ytomino/drake.git -b gcc-5 # for gcc-5
+ git clone git://github.com/ytomino/drake.git # for gcc-7
+ git clone git://github.com/ytomino/drake.git -b gcc-6 # for gcc-6
  git clone git://github.com/ytomino/drake.git -b gcc-4.9 # for older gcc
 
 *Attention, I sometimes reformat old commits to merge branches for old gcc, or other more trivial reasons (like fixing typos)... If you see the message* ``(forced update)`` *when using commands like* ``git fetch`` *or* ``git pull`` *, using* ``git reset origin/master`` *may fix the issue.*
