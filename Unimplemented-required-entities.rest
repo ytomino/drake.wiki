@@ -28,11 +28,6 @@ RE_Big_Abs, RE_Big_Add .. RE_From_Bignum
 
 For ``ragma Overflow_Mode (Eliminated);``.
 
-RE_Bswap_16, RE_Bswap_32, RE_Bswap_64
--------------------------------------
-
-For reversed scalar storage order.
-
 RE_Checked_Pool
 ---------------
 
