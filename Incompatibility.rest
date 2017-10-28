@@ -96,7 +96,7 @@ Strict End_Of_File
 
 ``Text_IO.End_Of_File`` shold return true over one end-of-line in the standard,
 but this behavior has a little problem that it ignores the last empty line in a file.
-Please imagine a file containing 10 empty lines, and you are going to copy this file with ``Text_IO``.
+Imagine a file containing 10 empty lines, and you are going to copy this file with ``Text_IO``.
 
 .. code-block:: ada
 
@@ -332,8 +332,8 @@ GNAT runtime provides ``C_Streams`` package to access ``FILE *`` of C runtime.
 These I/O packages in drake use system calls directly. These do not use ``FILE *``.
 So, there is no way to access to ``FILE *``.
 
-If you want to use ``Text_IO.File_Type`` as a stream, please use ``Ada.Text_IO.Text_Streams`` package.
-If you want to do low-level operation, please see ``Naked`` packages.
+If you want to use ``Text_IO.File_Type`` as a stream, use ``Ada.Text_IO.Text_Streams`` package.
+If you want to do low-level operation, see ``Naked`` packages.
 (Attention please. The packages named ``Naked`` are for implementation. I may change these more easily.)
 
 Other packages

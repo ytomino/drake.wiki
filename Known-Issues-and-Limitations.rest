@@ -341,7 +341,7 @@ However ACATS CXA3002 requires that ``To_Upper`` returns itself for it.
 abort suppresses Program_Error from Finalize excessively
 ========================================================
 
-Please look the below examples:
+Look the below examples:
 
 .. code-block:: ada
 

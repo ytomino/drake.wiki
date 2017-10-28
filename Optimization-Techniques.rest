@@ -130,7 +130,7 @@ Do not add aliased to constant if its access value is unnecessary
 
 "aliased" prevents the constant object from being true read-only.
 
-Please see the comment in gcc/ada/freeze.adb.
+See the comment in gcc/ada/freeze.adb.
 
 Use aliased parameters instead of anonymous access parameters
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -212,7 +212,7 @@ For example:
    0,
    (Message & ASCII.NUL)'Address);
 
-Resolution? Please look the output of ``gcc -s``.
+Resolution? Look the output of ``gcc -s``.
 
 ``(GNAT.Source_Info.File (1) & ASCII.NUL)'Address`` may be compiled to ::
 
