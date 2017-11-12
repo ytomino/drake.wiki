@@ -46,6 +46,7 @@ Downloads pre-translated headers
   
   - `i686-pc-linux-gnu <https://gist.github.com/ytomino/e79f3157ff6d0b291502>`_
   - `x86_64-pc-linux-gnu <https://gist.github.com/ytomino/9478f4ddf6e90770c33a>`_
+  - **experimental** `x32 on x86_64-pc-linux-gnu <https://gist.github.com/ytomino/04976434db12bf932fdc603ab247bd8f>`_
 
 - Windows (MinGW-w64)
   
