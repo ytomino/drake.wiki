@@ -134,7 +134,7 @@ Compile examples into a 32 bit binary in a 64 bit OS (and vice versa)
 
 Use ``-m32`` or ``-m64`` option of gcc. ::
 
- $ make GCC="gcc -m32"
+ $ make GCC="gcc -m32" ...
 
 Compile examples with Address Sanitizer
 +++++++++++++++++++++++++++++++++++++++
@@ -163,3 +163,19 @@ Link *adalib/nosig.o* into your application in such cases.
 This object file suppress installing the signal handler. ::
 
  $ gnatmake yourmain.adb --RTS=$PWD/rts-drake -largs -lnosig.o
+
+Smart linking
++++++++++++++
+
+This paragraph is not limited to drake.
+I'd like you to use the linker's dead code elimination (sometimes called **smart link**) for release build.
+It's a very strong function to reduce final code size.
+Of course drake is written being conscious of smart linking.
+
+GNU ld: ::
+
+  $ gnatmake ... -largs -Xlinker --gc-sections
+
+Apple ld: ::
+
+  $ gnatmake ... -largs -Xlinker --dead_strip
