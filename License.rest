@@ -23,4 +23,6 @@ And, drake has some additional translated headers by hand.
 All other files are my writing.
 I have not yet decided to use which license.
 
-(I like BSD License, otherwise, zlib license or NYSL.)
+(I like BSD-like licenses.)
+
+Leave a comment in `<https://github.com/ytomino/drake/issues/3>`_.
