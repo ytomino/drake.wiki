@@ -141,7 +141,7 @@ Compile examples with Address Sanitizer
 
 Specify ``CFLAGS`` for gcc and ``LFLAGS`` for gnatlink. ::
 
- $ make CFLAGS=-fsanitize=address LFLAGS=-lasan
+ $ make CFLAGS=-fsanitize=address LFLAGS=-lasan ...
 
 Build your applications
 ***********************
@@ -149,6 +149,8 @@ Build your applications
 Specify simply ``--RTS=...`` for gnatmake (or gprbuild). ::
 
  $ gnatmake yourmain.adb --RTS=$PWD/rts-drake
+
+Most probably additional ``-l`` options like ``-lpthread`` are required. It's related to platform and **with**-ed packages. Sorry, a tool like configure/pkg-config is missing at the moment.
 
 Suppress installing the signal handler
 ++++++++++++++++++++++++++++++++++++++
