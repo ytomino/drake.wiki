@@ -150,7 +150,7 @@ Specify simply ``--RTS=...`` for gnatmake (or gprbuild). ::
 
  $ gnatmake yourmain.adb --RTS=$PWD/rts-drake
 
-Most probably additional ``-l`` options like ``-lpthread`` are required. It's related to platform and **with**-ed packages. Sorry, a tool like configure/pkg-config is missing at the moment.
+Most probably additional ``-l`` options like ``-lpthread`` are required, mainly in BSD and Linux. It's related to platform and **with**-ed packages. Sorry, a tool like configure/pkg-config is missing at the moment.
 
 Suppress installing the signal handler
 ++++++++++++++++++++++++++++++++++++++
