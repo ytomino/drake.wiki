@@ -2,23 +2,70 @@ Translated headers by automatic have same license of original header files.
 
 - Darwin headers are *Apple Public Source License Version 2.0*.
 - FreeBSD headers are *BSD License*.
-- Linux headers are *GPLv2*.
+- Linux headers are *GPLv2*, and glibc headers are *LGPLv2*.
 - Windows headers are parts of mingw-w64, those are *Public Domain*.
 
-And, drake has some additional translated headers by hand.
+And, this repository includes some files derived from other softwares.
+Such files have inherited their original licenses.
 
-- `c-unwind_pe.ads/adb <https://github.com/ytomino/drake/blob/master/source/zcx/c-unwind_pe.ads>`_ is translated from `unwind-pe.h <http://gcc.gnu.org/svn/gcc/trunk/libgcc/unwind-pe.h>`_ that's a part of libgcc.
-
-  - This file is licensed under *GPLv3 with GCC Runtime Library Exception*.
-
-- `c-hfs_casetables.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/c-hfs_casetables.ads>`_ is translated from `hfs_CaseTables.h <http://www.opensource.apple.com/source/boot/boot-132/i386/libsaio/hfs_CaseTables.h>`_.
-- `c-vfs_utfconvdata.ads <https://github.com/ytomino/drake/blob/master/source/directories/univ-apple-darwin/c-vfs_utfconvdata.ads>`_ is translated from `vfs_utfconvdata.h <http://www.opensource.apple.com/source/xnu/xnu-1504.15.3/bsd/vfs/vfs_utfconvdata.h>`_.
-
-  - These two files are licensed under *Apple Public Source License Version 2.0*.
-
-- `c-icucore.ads <https://github.com/ytomino/drake/blob/master/source/nls/univ-apple-darwin/c-icucore.ads>`_ is translated from `icu4c <http://icu-project.org/apiref/icu4c/>`_.
+* gcc_, distributed under `GPL version 3`_ with `GCC Runtime Library Exception`_
   
-  - This file is licensed under *MIT License*.
+  * ``source/zcx/unwind-pe.h``
+  * ``source/zcx/c-unwind_pe.ads``, ``c-unwind_pe.adb`` \
+    (translated from ``unwind-pe.h``)
+  
+* ICU_, distributed under the `ICU License`_
+  
+  * ``source/nls/machine-apple-darwin/c-icucore.ads`` \
+    (translated from the header files of ICU)
+  
+* MT19937_ and SFMT_, distributed under `BSD-like LICENSE.txt`__
+  
+  * ``examples/random_mt19937.adb`` \
+    (translated from ``mtTest.c`` of MT19937)
+  * ``examples/random_sfmt.adb`` \
+    (translated from ``test.c`` of SFMT)
+  * ``source/numerics/a-nummt1.ads``, ``a-nummt1.adb`` \
+    (translated from ``mt19937ar.h``, ``mt19937ar.c``)
+  * ``source/numerics/a-numsfm.ads``, ``source/numerics/a-numsfm.adb``
+    (translated from ``SFMT.c``)
+  * ``source/numerics/a-nusf19.ads`` \
+    (translated from ``SFMT-params19937.h``)
+  * ``source/numerics/a-nusf21.ads`` \
+    (translated from ``SFMT-params216091.h``)
+  * ``source/numerics/generic/a-nusfge.ads``, ``a-nusfge.adb``
+    (translated from ``SFMT-common.h``)
+  * ``source/numerics/x86_64/a-nusfge.ads``, ``a-nusfge.adb``
+    (translated from ``SFMT-sse2.h``)
+  
+* MurmurHash3_, distributed under public domain
+  
+  * ``source/hash/a-cmuha3.ads``, ``a-cmuha3.adb`` \
+    (translated from ``MurmurHash3.cpp``)
+  
+* XNU_, distributed under `Apple Public Source License Version 2.0`_
+  
+  * ``source/directories/machine-apple-darwin/hfs_CaseTables.h``
+  * ``source/directories/machine-apple-darwin/c-hfs_casetables.ads`` \
+    (translated from ``hfs_CaseTables.h``)
+  * ``source/directories/machine-apple-darwin/vfs_utfconvdata.h``
+  * ``source/directories/machine-apple-darwin/c-vfs_utfconvdata.ads`` \
+    (translated from ``vfs_utfconvdata.h``)
+
+__ `MT LICENSE.txt`_
+
+.. _gcc: https://gcc.gnu.org/
+.. _`GPL version 3`: https://gcc.gnu.org/svn/gcc/trunk/COPYING3
+.. _`GCC Runtime Library Exception`: https://gcc.gnu.org/svn/gcc/trunk/COPYING.RUNTIME
+.. _ICU: http://site.icu-project.org/
+.. _`ICU License`: http://www.unicode.org/copyright.html#License
+.. _MT19937: http://www.math.sci.hiroshima-u.ac.jp/~m-mat/MT/MT2002/emt19937ar.html
+.. _SFMT: http://www.math.sci.hiroshima-u.ac.jp/~m-mat/MT/SFMT/
+.. _`MT LICENSE.txt`: http://www.math.sci.hiroshima-u.ac.jp/~m-mat/MT/SFMT/LICENSE.txt
+.. _MurmurHash3: https://github.com/aappleby/smhasher
+.. _XNU: https://opensource.apple.com/
+.. _`Apple Public Source License Version 2.0`: https://opensource.apple.com/apsl
+.. _`LGPL version 2.1`: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
 
 All other files are my writing.
 I have not yet decided to use which license.
