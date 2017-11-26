@@ -67,9 +67,6 @@ __ `MT LICENSE.txt`_
 .. _`Apple Public Source License Version 2.0`: https://opensource.apple.com/apsl
 .. _`LGPL version 2.1`: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
 
-All other files are my writing.
-I have not yet decided to use which license.
-
-(I like BSD-like licenses.)
+All other files are my writing, MIT License.
 
 Leave a comment in `<https://github.com/ytomino/drake/issues/3>`_.
