@@ -55,6 +55,9 @@ And if any ``-g`` (``-g0``, ``-g1``, ``-g2``, ``-ggdb``, ``-ggdb1``, or ``-ggdb2
 ``-gnatn2`` and ``-gnatp`` are recommended at least, even if you want to specify own optimization flags.
 Also ``-ffunction-sections`` and ``-fdata-sections`` are recommended for `smart linking`_.
 
+Or else, ``-gnata`` is needed for runtime checking according with Ada RM, for debugging purpose, because some parts of checking is implemented with ``pragma Check``, and needless for optimization.
+In the normally behavior of ``Makefile``, ``-gnata`` is added only when ``DEBUG=2`` that is default.
+
 Compile with suffixed gcc
 +++++++++++++++++++++++++
 
