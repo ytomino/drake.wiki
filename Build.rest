@@ -49,7 +49,7 @@ Additionally, you can add preferred options into ``CFLAGS``.
 
 ``CFLAGS=-ffast-math`` is specially treated by the *Makefile* as that is applied together with additional ``pragma Fast_Math`` which suppresses some runtime checks against the Ada RM.
 
-If you want to control all flags, add both of some ``-O`` (``-O0``, ``-O1``, ``-O2``, ``-O3``, ``-Os``, ``-Ofast``, or ``-Og``) and some `-gnat*` in ``CFLAGS``. All of the default flags related to optimization would be suppressed. Be careful of ``-gnata`` that is needed for runtime checking according with Ada RM, because some parts of checking is implemented with ``pragma Check``, and needless for optimization.
+If you want to control all flags, add both of some ``-O`` (``-O0``, ``-O1``, ``-O2``, ``-O3``, ``-Os``, ``-Ofast``, or ``-Og``) and some ``-gnat*`` in ``CFLAGS``. All of the default flags related to optimization would be suppressed. Be careful of ``-gnata`` that is needed for runtime checking according with Ada RM, because some parts of checking is implemented with ``pragma Check``, and needless for optimization.
 
 When only some ``-O`` is given, the default flags except ``-gnat*`` would be suppressed. Because in most cases, it's expected that ``CFLAGS`` will be set without caring about GNAT.
 
