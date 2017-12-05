@@ -1,37 +1,42 @@
 .. contents::
 
+Indeed, the most part of existing Ada libraries are depending on The GNAT Library (the children of the package GNAT, basically).
+These can not be used with drake.
+
+However, supplying packages are possible in some cases by the degree of dependence on The GNAT Library.
+
+See [[gnat4drake|https://github.com/ytomino/gnat4drake]].
+
 AUnit
 =====
 
-[[Aunit|http://libre.adacore.com/tools/aunit/]] is the testing framework for GNAT.
+`Aunit <https://www.adacore.com/download/more>`_ is the testing framework for GNAT.
 
-GNATライブラリの一部が使われているので、代替を用意してやります。
+*この手順は全部AUnitにまとめてしまう場合です。gnat4drakeを別に配置して.gprファイルを使うように書き換える必要あり。*
 
-https://gist.github.com/4649592
-
-それを使ってAunitをビルド。 ::
+::
 
  DRAKE_RTSDIR=#drakeを配置したパス
- DRAKE2GNAT=#代替ソース(上記gist)のパス
+ GNAT4DRAKE=#gnat4drakeのパス
  AUNIT_DESTDIR=#Aunitの配置先、デフォルトですとgccと同じ位置にインストールしようとしますので必ず指定
  
  make -C aunit-gpl-2012-src all install GPRBUILD=gnatmake INSTALL="$AUNIT_DESTDIR" \
-     RTS_CONF="--RTS=$DRAKE_RTSDIR -aI$DRAKE2GNAT"
+     RTS_CONF="--RTS=$DRAKE_RTSDIR -aI$GNAT4DRAKE"
 
-代替もコンパイルして、libaunit.aに含めてしまいましょう。 ::
+gnat4drakeもコンパイルして、libaunit.aに含めてしまいましょう。 ::
 
- gnatmake -gnatc -gnatp $DRAKE2GNAT/*.ad?
+ gnatmake -gnatc -gnatp $GNAT4DRAKE/*.ad?
  
  ar -r $AUNIT_DESTDIR/lib/aunit/native-full/libaunit.a *.o
  ranlib $AUNIT_DESTDIR/lib/aunit/native-full/libaunit.a
 
 使う側からaunit.gprを指定するだけで代替ソースも見つかるように、aunitのソースと同じ位置に配置。 ::
 
- cp $DRAKE2GNAT/*.ad? $AUNIT_DESTDIR/include/aunit/framework/
+ cp $GNAT4DRAKE/*.ad? $AUNIT_DESTDIR/include/aunit/framework/
 
 .aliも。 ::
 
- cp $DRAKE2GNAT/*.ali $AUNIT_DESTDIR/drake/lib/aunit/native-full/
+ cp $GNAT4DRAKE/*.ali $AUNIT_DESTDIR/drake/lib/aunit/native-full/
 
 これでAunitが使えるようになりました。
 
@@ -39,3 +44,15 @@ https://gist.github.com/4649592
 .gprファイルを使う時は、 ``-aP`` スイッチを使うか環境変数 ``ADA_PROJECT_PATH`` に ``$DESTDIR/lib/gnat`` を含めればいいです。 ::
 
  gnatmake -Pmytestproject.gpr -aP$AUNIT_DESTDIR/gnat/lib/gnat --RTS=$DRAKE_RTSDIR
+
+Florist
+=======
+
+`Florist <https://www.adacore.com/download/more>`_ is an implementation of POSIX.5.
+Refer `<https://en.wikibooks.org/wiki/Ada_Programming/Platform/POSIX>`_.
+
+The functions of POSIX.5 and the translated headers (by headmaster) are same.
+Therefore, the case of that POSIX.5 is necessary, is limited to that source-level compatibility with existing applications is necessary.
+
+Building Florist is a work in progress.
+See `<https://github.com/ytomino/drake/issues/6>`_.
