@@ -169,8 +169,8 @@ MurmurHash3
 
 (GNATランタイムはSDBMで使われているアルゴリズムを使用しています)
 
-non-GPL license (not yet decided)
-*********************************
+non-GPL license
+***************
 
 See [[License]].
 
