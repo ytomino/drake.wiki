@@ -16,6 +16,7 @@ Welcome to the drake wiki!
 * [[Status by ACATS]]
 * [[Testsuite]]
 * [[Why a new Ada runtime?]]
+* [[License]]
 * Implementation Notes
   
   - Platform Issues
@@ -35,11 +36,7 @@ Welcome to the drake wiki!
   - [[Optimization Techniques|Optimization-Techniques]]
   - [[Coding Style]]
   - [[Generating documents]]
-  - [[License|License]]
 
 * [[Debugging with GDB]]
-* Using drake with other Ada libraries
-
-  - [[With Aunit]]
-
+* [[Using drake with other Ada libraries]]
 * [[Acknowledgement]]
