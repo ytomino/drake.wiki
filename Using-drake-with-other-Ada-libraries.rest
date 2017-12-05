@@ -1,3 +1,8 @@
+.. contents::
+
+AUnit
+=====
+
 [[Aunit|http://libre.adacore.com/tools/aunit/]] is the testing framework for GNAT.
 
 GNATライブラリの一部が使われているので、代替を用意してやります。
