@@ -131,3 +131,8 @@ But for ``for T'Storage_Size use 0;`` (or ``with Storage_Size => 0;``) it is mea
 Meaning it's too early!
 
 Note, I have to try https://www.adacore.com/developers/development-log/NF-18-P629-041-gnat/ after gcc-8.
+
+Useful Links
+------------
+
+https://sources.debian.org/src/gcc-7/latest/debian/patches/
