@@ -43,7 +43,7 @@ Conversely, you can't process latin-1 text in drake.
 'Image and 'Value
 +++++++++++++++++
 
-``Character'Image`` returns no ASCII names (ex. ``"BPH"`` for ``16#82#``) but returns ``"Hex_82"``.
+``Character'Image`` returns no ASCII names (e.g. ``"BPH"`` for ``16#82#``) but returns ``"Hex_82"``.
 ``Character'Value`` does not parse ASCII names.
 
 Ada.Characters.Conversions
@@ -80,7 +80,7 @@ The functions in ``Ada.Wide_Text_IO``/``Wide_Wide_Text_IO`` convert between UTF-
 Miscellany
 ++++++++++
 
-Other Wide/Wide_Wide version functions (ex. ``Ada.Exceptions.Wide_Exception_Name``, ``Ada.Tags.Wide_Wide_Expanded_Name`` and etc...) returns UTF-16/32 converted from UTF-8 ``String``.
+Other Wide/Wide_Wide version functions (e.g. ``Ada.Exceptions.Wide_Exception_Name``, ``Ada.Tags.Wide_Wide_Expanded_Name`` and etc...) returns UTF-16/32 converted from UTF-8 ``String``.
 
 Ada.Calendar can't handle all range
 -----------------------------------
@@ -145,7 +145,7 @@ It's able to switch to use no file locking.
 Separated packages
 ------------------
 
-Some packages (ex. ``Ada.Strings.Bounded`` and etc...) are separated since convenience of my implemetation like below:
+Some packages (e.g. ``Ada.Strings.Bounded`` and etc...) are separated since convenience of my implemetation like below:
 
 .. code-block:: ada
 

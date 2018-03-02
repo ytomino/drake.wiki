@@ -147,7 +147,7 @@ What's new in gcc-6
 - new restriction No_Dynamic_Sized_Objects, No_Implicit_Protected_Object_Allocations, No_Implicit_Task_Allocations, No_Task_At_Interrupt_Priority, and Pure_Barriers.
 - new check-identifiers Container_Checks, and Tampering_Check.
 - Alignment_Check is suppressed for the environments that can accept non-strict alignment.
-- Use of secondary stack is avoided for fixed-size types having discriminants. (ex. Reference_Type)
+- Use of secondary stack is avoided for fixed-size types having discriminants. (e.g. Reference_Type)
 - More complex-layouted objects can be initialized statically (?)
 - "for .. of" loops can be optimized by non-standard expansion with Pseudo_Reference and Get_Element_Access.
 - A# and JGNAT features (including pragma and attribute) are removed from gcc.
