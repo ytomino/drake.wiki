@@ -128,11 +128,11 @@ More fast-math
 
 浮動小数点数の関数はgccのビルトイン関数を呼ぶように作ってますので、 ``-O3 -ffast-math -gnatn`` でコンパイルすれば、Ada.Numerics.Elementary_Functions.Sin等の呼び出しは機械語レベルでインライン展開され、引数が定数であれば畳み込まれます。
 
-MT19937 and SFMT
-++++++++++++++++
+MT19937, SFMT, and dSFMT
+++++++++++++++++++++++++
 
-乱数アルゴリズムのMT19937とSFMTを、Adaに移植してAda.Numerics以下に持ってます。
-SFMTのほうはSSE版も用意してます。
+乱数アルゴリズムのMT19937/SFMT/dSFMTを、Adaに移植してAda.Numerics以下に持ってます。
+SFMT/dSFMTは汎用版とSSE2版を用意してます。
 
 (GNATランタイムはMT19937です)
 
