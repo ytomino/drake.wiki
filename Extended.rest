@@ -1335,7 +1335,7 @@ Ada.Containers.Vectors
  function Iterate (Container : Vector'Class; First, Last : Cursor)
     return Vector_Iterator_Interfaces.Reversible_Iterator'Class;
 
-| These functions provides a convenient way to directly access.
+| Convenient way to direct access.
 
 .. code-block:: ada
 
@@ -1659,6 +1659,24 @@ Ada.Interrupts
 
 :file: `a-interr.ads <https://github.com/ytomino/drake/blob/master/source/tasking/a-interr.ads>`_
 
+| Check the interrupt mask of current process.
+
+.. code-block:: ada
+
+ function Is_Blocked (Interrupt : Interrupt_Id) return Boolean;
+
+| Set the interrupt mask of current process.
+
+.. code-block:: ada
+
+ procedure Block (Interrupt : Interrupt_Id);
+
+| Unset the interrupt mask of current process.
+
+.. code-block:: ada
+
+ procedure Unblock (Interrupt : Interrupt_Id);
+
 | Unchecked version of Attach_Handler.
 
 .. code-block:: ada
@@ -1675,6 +1693,12 @@ Ada.Interrupts
     Old_Handler : out Parameterless_Handler;
     New_Handler : Parameterless_Handler;
     Interrupt : Interrupt_Id);
+
+| Unchecked version of Detach_Handler.
+
+.. code-block:: ada
+
+ procedure Unchecked_Detach_Handler (Interrupt : Interrupt_Id);
 
 | Raise a interrupt from/to itself.
 
@@ -5295,7 +5319,7 @@ Ada.Characters.ASCII
 
 :file: `a-chaasc.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-chaasc.ads>`_
 
-| This is an alternative package of Standard.ASCII.
+| Alternative version of Standard.ASCII.
 
 Ada.Characters.ASCII.Handling
 -----------------------------
@@ -5352,21 +5376,21 @@ Ada.Containers.Forward_Iterators
 
 :file: `a-cofoit.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-cofoit.ads>`_
 
-| This package makes a normal forward iterator from a non-rollbackable forward iterator (input iterator).
+| Making a normal forward iterator from a non-rollbackable forward iterator (input iterator).
 
 Ada.Containers.Generic_Array_Access_Types
 -----------------------------------------
 
 :file: `a-cgaaty.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-cgaaty.ads>`_
 
-| There are utilities like Vectors for access-to-array types.
+| Ada.Containers.Vectors-like utilities for access-to-array types.
 
 Ada.Containers.Generic_Array_Types
 ----------------------------------
 
 :file: `a-cgarty.ads <https://github.com/ytomino/drake/blob/master/source/containers/a-cgarty.ads>`_
 
-| There are utilities like Vectors for array types.
+| Ada.Containers.Vectors-like utilities for array types.
 
 Ada.Containers.Limited_Doubly_Linked_Lists
 ------------------------------------------
@@ -5433,7 +5457,7 @@ Ada.Directories.Temporary
 
 :file: `a-dirtem.ads <https://github.com/ytomino/drake/blob/master/source/directories/a-dirtem.ads>`_
 
-| There are subprograms to create temporary file or directory.
+| Creating temporary files and directories.
 
 Ada.Directories.Volumes
 -----------------------
@@ -5447,7 +5471,7 @@ Ada.Enumeration
 
 :file: `a-enumer.ads <https://github.com/ytomino/drake/blob/master/source/a-enumer.ads>`_
 
-| There are helper subprograms for enumeration types.
+| Interfaces.C.Pointers-like utilities for enumeration types.
 
 Ada.Environment_Encoding
 ------------------------
@@ -5468,14 +5492,14 @@ Ada.Environment_Encoding.Generic_Strings
 
 :file: `a-eegest.ads <https://github.com/ytomino/drake/blob/master/source/nls/a-eegest.ads>`_
 
-| Subprograms encode/decode text between string types and Ada.Streams.Stream_Element_Array.
+| Encoding/decoding between strings and character sequences in Ada.Streams.Stream_Element_Array.
 
 Ada.Environment_Encoding.Names
 ------------------------------
 
 :file: `a-enenna.ads <https://github.com/ytomino/drake/blob/master/source/nls/machine-apple-darwin/a-enenna.ads>`_
 
-| Constants for schemes of platform-depended text encoding.
+| Constants for schemes of system-specific text encoding.
 
 Ada.Environment_Encoding.Strings
 --------------------------------
@@ -5506,7 +5530,7 @@ Ada.Exception_Identification
 
 :file: `a-excide.ads <https://github.com/ytomino/drake/blob/master/source/a-excide.ads>`_
 
-| This package is the "Pure" version of Ada.Exceptions.
+| "Pure" version of Ada.Exceptions.
 
 Ada.Exception_Identification.From_Here
 --------------------------------------
@@ -5520,36 +5544,37 @@ Ada.Exceptions.Finally
 
 :file: `a-excfin.ads <https://github.com/ytomino/drake/blob/master/source/a-excfin.ads>`_
 
-| This package provides scope guard.
+| Scope guard.
 
 Ada.Float
 ---------
 
 :file: `a-float.ads <https://github.com/ytomino/drake/blob/master/source/a-float.ads>`_
 
-| There are helper subprograms for float-types.
+| Ada.Decimal-like (and more) utilities for float types.
 
 Ada.Formatting
 --------------
 
 :file: `a-format.ads <https://github.com/ytomino/drake/blob/master/source/a-format.ads>`_
 
-| There are generic formatting functions more powerful than Ada.Text_IO.*_IO.
-| This package also provides the root type of Type_Set.
+| Generic formatting functions more powerful than Ada.Text_IO.*_IO.
+| Also, the root type of Type_Set is declared in here.
 
 Ada.Hierarchical_File_Names
 ---------------------------
 
 :file: `a-hifina.ads <https://github.com/ytomino/drake/blob/master/source/directories/machine-apple-darwin/a-hifina.ads>`_
 
-| This package is "Pure" version of Ada.Directories.Hierarchical_File_Names.
+| "Pure" and detailed version of Ada.Directories.Hierarchical_File_Names.
+| This package is system-specific.
 
 Ada.IO_Modes
 ------------
 
 :file: `a-iomode.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-iomode.ads>`_
 
-| This package provides the root type of File_Mode, and the types for the parameters Form of Stream_IO.
+| Root types of File_Mode and for the parameters Form.
 
 Ada.Numerics.Distributions
 --------------------------
@@ -5592,47 +5617,74 @@ Ada.Numerics.SFMT_216091
 
 | The largest periods.
 
+Ada.Numerics.dSFMT
+------------------
+
+:file: `a-numdsf.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-numdsf.ads>`_
+:reference: `dSFMT`
+
+| Double precision SIMD oriented Fast Mersenne Twister(dSFMT)
+| pseudorandom number generator based on IEEE 754 format.
+
+Ada.Numerics.dSFMT_19937
+------------------------
+
+:file: `a-nuds19.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-nuds19.ads>`_
+:instantiation: `dSFMT`
+:reference: `dSFMT (dSFMT-params19937.h)`
+
+| For normal use.
+
+Ada.Numerics.dSFMT_216091
+-------------------------
+
+:file: `a-nuds21.ads <https://github.com/ytomino/drake/blob/master/source/numerics/a-nuds21.ads>`_
+:instantiation: `dSFMT`
+:reference: `dSFMT (dSFMT-params216091.h)`
+
+| The largest periods.
+
 Ada.Processes
 -------------
 
 :file: `a-proces.ads <https://github.com/ytomino/drake/blob/master/source/distributed/a-proces.ads>`_
 
-| This package provides the way to execute new child process.
+| Spawning child processes.
 
 Ada.References
 --------------
 
 :file: `a-refere.ads <https://github.com/ytomino/drake/blob/master/source/a-refere.ads>`_
 
-| There are helpers for returning sliced pointer of array from a function.
+| Returning access values to sliced arrays from functions.
 
 Ada.References.Strings
 ----------------------
 
 :file: `a-refstr.ads <https://github.com/ytomino/drake/blob/master/source/a-refstr.ads>`_
 
-| There are helpers for returning sliced string from a function.
+| Returning access values to sliced String from functions.
 
 Ada.References.Wide_Strings
 ---------------------------
 
 :file: `a-rewist.ads <https://github.com/ytomino/drake/blob/master/source/a-rewist.ads>`_
 
-| There are helpers for returning sliced wide string from a function.
+| Returning access values to sliced Wide_String from functions.
 
 Ada.References.Wide_Wide_Strings
 --------------------------------
 
 :file: `a-rezstr.ads <https://github.com/ytomino/drake/blob/master/source/a-rezstr.ads>`_
 
-| There are helpers for returning sliced wide wide string from a function.
+| Returning access values to sliced Wide_Wide_String from functions.
 
 Ada.Storage_Mapped_IO
 ---------------------
 
 :file: `a-stmaio.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-stmaio.ads>`_
 
-| This package provides memory-mapped I/O.
+| Memory-mapped I/O.
 
 Ada.Streams.Block_Transmission
 ------------------------------
@@ -5667,14 +5719,14 @@ Ada.Streams.Overlaps_Storage_IO
 
 :file: `a-sostio.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-sostio.ads>`_
 
-| This package provides overlapping stream to access existing memory.
+| Overlapping stream access to existing memory.
 
 Ada.Streams.Stream_IO.Pipes
 ---------------------------
 
 :file: `a-ssiopi.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-ssiopi.ads>`_
 
-| There is a subprogram to create pipe.
+| Creating pipe.
 
 Ada.Streams.Stream_IO.Sockets
 -----------------------------
@@ -5688,14 +5740,14 @@ Ada.Streams.Stream_IO.Standard_Files
 
 :file: `a-ssisfi.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-ssisfi.ads>`_
 
-| There are Stream_IO version file objects of Standard_Input, Standard_Output and Standard_Error.
+| There are Stream_IO version file objects of Standard_Input, Standard_Output, and Standard_Error.
 
 Ada.Streams.Unbounded_Storage_IO
 --------------------------------
 
 :file: `a-sustio.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-sustio.ads>`_
 
-| This package provides temporary stream on memory.
+| Temporary stream on memory.
 
 Ada.Strings.Bounded_Strings
 ---------------------------
@@ -5842,7 +5894,7 @@ Ada.Strings.Normalization
 
 :file: `a-strnor.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-strnor.ads>`_
 
-| This package provides unicode normalization.
+| Unicode normalization.
 
 Ada.Strings.UTF_Encoding.Generic_Strings
 ----------------------------------------
@@ -5933,7 +5985,7 @@ Ada.Tags.Delegating
 
 :file: `a-tagdel.ads <https://github.com/ytomino/drake/blob/master/source/a-tagdel.ads>`_
 
-| This package provides Delphi-like interface delegation.
+| Delphi-like interface delegation.
 
 Ada.Text_IO.Generic_Bounded_IO
 ------------------------------
@@ -5973,7 +6025,7 @@ Ada.Text_IO.Terminal.Colors.Names
 
 :file: `a-titcna.ads <https://github.com/ytomino/drake/blob/master/source/textio/machine-apple-darwin/a-titcna.ads>`_
 
-| Constants for platform-depended system colors.
+| Constants for system-specific system colors.
 
 Ada.Unchecked_Reallocation
 --------------------------
@@ -6084,5 +6136,5 @@ System.Storage_Pools.Unbounded
 
 :file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/machine-apple-darwin/s-stpoun.ads>`_
 
-| This package provides a separated storage pool for local scope.
+| Separated storage pool for local scope.
 
