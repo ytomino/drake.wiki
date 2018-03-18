@@ -98,6 +98,34 @@ overwrite
 
 Same as overwrite_ of ``Ada.Streams.Stream_IO``.
 
+Ada.Storage_Mapped_IO
+*********************
+
+shared (locking mode)
++++++++++++++++++++++
+
+Same as shared_ of ``Ada.Streams.Stream_IO``.
+
+wait (when the lock could not acquired)
++++++++++++++++++++++++++++++++++++++++
+
+Same as wait_ of ``Ada.Streams.Stream_IO``.
+
+overwrite
++++++++++
+
+Same as overwrite_ of ``Ada.Streams.Stream_IO``.
+
+private
++++++++
+
+=========================== ==============================================
+Form                        What happens on writing
+=========================== ==============================================
+"private=false" or default  the change is shared and saved to the file
+"private=true"              the change is local and not visible to others
+=========================== ==============================================
+
 Ada.Text_IO
 ***********
 
