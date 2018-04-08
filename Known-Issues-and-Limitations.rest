@@ -24,6 +24,12 @@ For example:
 
 However, this code works fine if standard-input is redirected to another file (ordinary file, pipe, or etc) except terminal.
 
+Ada.Text_IO.Float_IO.Get cannot read NaN/Infinity
+=================================================
+
+It have to check the range for ``Data_Error``.
+And it is not easy to determine the float type ``Num`` is constrained or not, in generic.
+
 pragma Weak_External does not work in non-ELF targets
 =====================================================
 
