@@ -285,6 +285,16 @@ Do not insert a line break for ``null`` or ``abstract``, if possible.
     LONGPARAMETER_A : TYPE_T) is
     null;
 
+Discriminants
+=============
+
+Similarly.
+
+.. code-block:: ada
+
+ type LONGTYPENAME (
+    LONGDISCRININANT_A : TYPE_D) is private;
+
 Exceptional Two-level indents
 =============================
 
