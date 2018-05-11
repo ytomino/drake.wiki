@@ -285,8 +285,8 @@ Do not insert a line break for ``null`` or ``abstract``, if possible.
     LONGPARAMETER_A : TYPE_T) is
     null;
 
-Discriminants
-=============
+Types with discriminants
+------------------------
 
 Similarly.
 
