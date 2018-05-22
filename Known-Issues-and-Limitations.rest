@@ -1,5 +1,32 @@
 .. contents::
 
+Ada.Exceptions.Reraise_Occurrence
+=================================
+
+For ``Foreign_Exception``, use ``raise;`` statement as possible.
+
+See `<https://gcc.gnu.org/ml/gcc-patches/2018-05/msg01151.html>`_.
+At first sight, ``Reraise_Occurrence`` seems to be fixed as same as 'raise;'.
+However, ``Reraise_Occurrence`` of GNAT runtime in this fix has still a double-free bug.
+
+.. code-block:: ada
+
+ begin
+    ...
+ exception
+    when E : Foreign_Exception =>
+       Reraise_Occurrence (E); -- reuse the Machine_Occurrence
+       -- __gnat_end_handler is called in here and will free the Machine_Occurrence
+ end;
+ -- and, the outer catch handler will free the Machine_Occurrence, again
+
+``raise;`` is different than ``Reraise_Occurrence``.
+The compiler detects re-raising and suppresses the freeing the Machine_Occurrence in ``__gnat_end_handler``.
+Unfortunately the calling of ``Reraise_Occurrence`` is just a normal subprogram calling and the special handling of the compiler can not be expected.
+
+``Reraise_Occurrence`` of drake does not handle ``Foreign_Exception`` specially as of now.
+It propagates not C++ exception but just ``Foreign_Exception``, so it can not be caught by C++.
+
 Ada.Streams.Stream_IO.End_Of_File reads one stream-element from non-ordinary file
 =================================================================================
 
