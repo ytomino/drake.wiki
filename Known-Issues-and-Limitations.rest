@@ -6,7 +6,7 @@ Ada.Exceptions.Reraise_Occurrence
 For ``Foreign_Exception``, use ``raise;`` statement as possible.
 
 See `<https://gcc.gnu.org/ml/gcc-patches/2018-05/msg01151.html>`_.
-At first sight, ``Reraise_Occurrence`` seems to be fixed as same as 'raise;'.
+At first sight, ``Reraise_Occurrence`` seems to be fixed as same as ``raise;``.
 However, ``Reraise_Occurrence`` of GNAT runtime in this fix has still a double-free bug.
 
 .. code-block:: ada
