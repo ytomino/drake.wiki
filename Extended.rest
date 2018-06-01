@@ -285,6 +285,14 @@ Ada.Characters.Handling
 
 :file: `a-chahan.ads <https://github.com/ytomino/drake/blob/master/source/strings/a-chahan.ads>`_
 
+| These are the implementation of Wide_Characters.Handling.Is_Basic and Wide_Wide_Characters.Handling.Is_Basic.
+| They are defined different from Characters.Handling.Is_Basic.
+
+.. code-block:: ada
+
+ function Overloaded_Is_Basic (Item : Wide_Character) return Boolean;
+ function Overloaded_Is_Basic (Item : Wide_Wide_Character) return Boolean;
+
 .. code-block:: ada
 
  function Overloaded_Is_Control (Item : Character) return Boolean;
@@ -335,6 +343,11 @@ Ada.Characters.Handling
     return Wide_Character;
  function Overloaded_To_Upper (Item : Wide_Wide_Character)
     return Wide_Wide_Character;
+ function Overloaded_To_Basic (Item : Character) return Character;
+ function Overloaded_To_Basic (Item : Wide_Character)
+    return Wide_Character;
+ function Overloaded_To_Basic (Item : Wide_Wide_Character)
+    return Wide_Wide_Character;
 
 | Unicode case folding for comparison.
 
@@ -352,6 +365,10 @@ Ada.Characters.Handling
  function Overloaded_To_Upper (Item : String) return String;
  function Overloaded_To_Upper (Item : Wide_String) return Wide_String;
  function Overloaded_To_Upper (Item : Wide_Wide_String)
+    return Wide_Wide_String;
+ function Overloaded_To_Basic (Item : String) return String;
+ function Overloaded_To_Basic (Item : Wide_String) return Wide_String;
+ function Overloaded_To_Basic (Item : Wide_Wide_String)
     return Wide_Wide_String;
 
 .. code-block:: ada
@@ -1354,6 +1371,22 @@ Ada.Directories
 ---------------
 
 :file: `a-direct.ads <https://github.com/ytomino/drake/blob/master/source/directories/a-direct.ads>`_
+
+.. code-block:: ada
+
+ procedure Create_Directory (
+    New_Directory : String;
+    Form : String); -- removed default
+ procedure Create_Directory (
+    New_Directory : String);
+
+.. code-block:: ada
+
+ procedure Create_Path (
+    New_Directory : String;
+    Form : String); -- removed default
+ procedure Create_Path (
+    New_Directory : String);
 
 | These functions fail if Overwrite = False and New_Name already exists.
 
@@ -2475,7 +2508,6 @@ Ada.Strings.Maps.Constants
 .. code-block:: ada
 
  function Case_Folding_Map return Character_Mapping;
- function Base_Map return Character_Mapping;
 
 Ada.Strings.UTF_Encoding
 ------------------------
@@ -3291,8 +3323,6 @@ Ada.Strings.Wide_Maps.Wide_Constants
 
  function Case_Folding_Map return Wide_Character_Mapping
     renames Maps.Constants.Case_Folding_Map;
- function Base_Map return Wide_Character_Mapping
-    renames Maps.Constants.Base_Map;
 
 Ada.Strings.Wide_Unbounded
 --------------------------
@@ -3935,8 +3965,6 @@ Ada.Strings.Wide_Wide_Maps.Wide_Wide_Constants
 
  function Case_Folding_Map return Wide_Wide_Character_Mapping
     renames Maps.Constants.Case_Folding_Map;
- function Base_Map return Wide_Wide_Character_Mapping
-    renames Maps.Constants.Base_Map;
 
 Ada.Strings.Wide_Wide_Unbounded
 -------------------------------
@@ -4597,74 +4625,6 @@ Ada.Text_IO.Float_IO
     Aft : Field := Default_Aft;
     Exp : Field := Default_Exp);
 
-Ada.Text_IO.Integer_IO
-----------------------
-
-:file: `a-tiinio.ads <https://github.com/ytomino/drake/blob/master/source/textio/a-tiinio.ads>`_
-
-.. code-block:: ada
-
- Default_Padding : Character := ' ';
-
-.. code-block:: ada
-
- procedure Put (
-    File : File_Type; -- Output_File_Type
-    Item : Num;
-    Width : Field := Default_Width;
-    Base : Number_Base := Default_Base;
-    Padding : Character := Default_Padding); -- additional
- procedure Put (
-    Item : Num;
-    Width : Field := Default_Width;
-    Base : Number_Base := Default_Base;
-    Padding : Character := Default_Padding); -- additional
- procedure Put (
-    File : not null File_Access; -- alt
-    Item : Num;
-    Width : Field := Default_Width;
-    Base : Number_Base := Default_Base;
-    Padding : Character := Default_Padding);
-
-.. code-block:: ada
-
- procedure Put (
-    To : out String;
-    Item : Num;
-    Base : Number_Base := Default_Base;
-    Padding : Character := Default_Padding); -- additional
-
-Ada.Text_IO.Modular_IO
-----------------------
-
-:file: `a-timoio.ads <https://github.com/ytomino/drake/blob/master/source/textio/a-timoio.ads>`_
-
-.. code-block:: ada
-
- Default_Padding : Character := ' ';
-
-.. code-block:: ada
-
- procedure Put (
-    File : File_Type; -- Output_File_Type
-    Item : Num;
-    Width : Field := Default_Width;
-    Base : Number_Base := Default_Base;
-    Padding : Character := Default_Padding); -- additional
- procedure Put (
-    Item : Num;
-    Width : Field := Default_Width;
-    Base : Number_Base := Default_Base;
-    Padding : Character := Default_Padding); -- additional
-
-.. code-block:: ada
-
- procedure Put (
-    To : out String;
-    Item : Num;
-    Base : Number_Base := Default_Base;
-    Padding : Character := Default_Padding); -- additional
-
 Ada.Text_IO.Text_Streams
 ------------------------
 
@@ -4688,6 +4648,16 @@ Ada.Text_IO.Text_Streams
     Overwrite : Boolean := True;
     External : IO_Modes.File_External_Spec := IO_Modes.By_Target;
     New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target);
+ function Open (
+    Mode : File_Mode;
+    Stream : Stream_Access;
+    Name : String := "";
+    Shared : IO_Modes.File_Shared_Spec := IO_Modes.By_Mode;
+    Wait : Boolean := False;
+    Overwrite : Boolean := True;
+    External : IO_Modes.File_External_Spec := IO_Modes.By_Target;
+    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target)
+    return File_Type;
 
 Ada.Wide_Text_IO
 ----------------
@@ -4709,32 +4679,6 @@ Ada.Wide_Text_IO.Editing
  --  type Picture is private;
  subtype Picture is Text_IO.Editing.Picture;
 
-Ada.Wide_Text_IO.Text_Streams
------------------------------
-
-:file: `a-wttest.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-wttest.ads>`_
-
-.. code-block:: ada
-
- procedure Open (
-    File : in out File_Type;
-    Mode : File_Mode;
-    Stream : Stream_Access;
-    Name : String := "";
-    Form : String) -- removed default
-    renames Text_IO.Text_Streams.Open;
- procedure Open (
-    File : in out File_Type;
-    Mode : File_Mode;
-    Stream : Stream_Access;
-    Name : String := "";
-    Shared : IO_Modes.File_Shared_Spec := IO_Modes.By_Mode;
-    Wait : Boolean := False;
-    Overwrite : Boolean := True;
-    External : IO_Modes.File_External_Spec := IO_Modes.By_Target;
-    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target)
-    renames Text_IO.Text_Streams.Open;
-
 Ada.Wide_Wide_Text_IO
 ---------------------
 
@@ -4754,32 +4698,6 @@ Ada.Wide_Wide_Text_IO.Editing
 
  --  type Picture is private;
  subtype Picture is Text_IO.Editing.Picture;
-
-Ada.Wide_Wide_Text_IO.Text_Streams
-----------------------------------
-
-:file: `a-zttest.ads <https://github.com/ytomino/drake/blob/master/source/streams/a-zttest.ads>`_
-
-.. code-block:: ada
-
- procedure Open (
-    File : in out File_Type;
-    Mode : File_Mode;
-    Stream : Stream_Access;
-    Name : String := "";
-    Form : String) -- removed default
-    renames Text_IO.Text_Streams.Open;
- procedure Open (
-    File : in out File_Type;
-    Mode : File_Mode;
-    Stream : Stream_Access;
-    Name : String := "";
-    Shared : IO_Modes.File_Shared_Spec := IO_Modes.By_Mode;
-    Wait : Boolean := False;
-    Overwrite : Boolean := True;
-    External : IO_Modes.File_External_Spec := IO_Modes.By_Target;
-    New_Line : IO_Modes.File_New_Line_Spec := IO_Modes.By_Target)
-    renames Text_IO.Text_Streams.Open;
 
 Interfaces.C
 ------------
@@ -5546,6 +5464,13 @@ Ada.Exceptions.Finally
 
 | Scope guard.
 
+Ada.Fixed
+---------
+
+:file: `a-fixed.ads <https://github.com/ytomino/drake/blob/master/source/a-fixed.ads>`_
+
+| Ada.Decimal-like utilities for ordinary fixed types.
+
 Ada.Float
 ---------
 
@@ -6134,7 +6059,10 @@ System.Storage_Elements.Formatting
 System.Storage_Pools.Unbounded
 ------------------------------
 
-:file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/machine-apple-darwin/s-stpoun.ads>`_
+:file: `s-stpoun.ads <https://github.com/ytomino/drake/blob/master/source/pools/s-stpoun.ads>`_
 
 | Separated storage pool for local scope.
+| The compiler (gcc) does not support scope-based automatic deallocation.
+| Instead, some custom pool, like System.Pool_Local of GNAT runtime, having different lifetime from the standard storage pool can be used for deallocating all at once.
+| This package provides the similar pool using separated storage by every pool object.
 
