@@ -39,4 +39,5 @@ Welcome to the drake wiki!
 
 * [[Debugging with GDB]]
 * [[Using drake with other Ada libraries]]
+* [[Setup cross compilers]]
 * [[Acknowledgement]]
