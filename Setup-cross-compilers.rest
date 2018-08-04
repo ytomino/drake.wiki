@@ -1,0 +1,168 @@
+.. contents ::
+
+Put the headers and libraries
+=============================
+
+Copy the files from the target to the host.
+``tar`` is a good tool to copy a whole directory structure with keeping links.
+
+MacOSX (Darwin)
+---------------
+
+- ~/opt/ (any path)
+
+  - x86_64-apple-darwin13/ (if Mavericks)
+
+    - usr/
+
+      - include/
+        (copied from /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOS10.9.sdk/usr/include)
+      - lib/
+        (copied from /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOS10.9.sdk/usr/lib)
+
+FreeBSD
+-------
+
+- ~/opt/ (any path)
+
+  - x86_64-pc-freebsd9/ (if FreeBSD9)
+
+    - usr/
+
+      - include/ (copied from /usr/include)
+      - lib/ (copied from /lib and /usr/lib)
+
+You may have to adjust the symbolic links.
+
+Linux
+-----
+
+- ~/opt/ (any path)
+
+  - x86_64-linux-gnu/ (if Debian/Ubuntu)
+
+    - usr/
+ 
+      - include/ (copied from /usr/include)
+      - lib/
+
+        - \*.o (copied from /usr/lib/x86_64-linux-gnu/\*.o)
+        - libc.so (copied from /usr/lib/x86_64-linux-gnu/libc.so, and **edit**)
+        - libc.so.6 (link to libc-2.\*.so)
+        - libc-2.\*.so (copied from /lib/x86_64-linux-gnu/libc-2.\*.so)
+        - libc_nonshared.a
+          (coped from /usr/lib/x86_64-linux-gnu/libc_nonshared.a)
+        - ld-linux-x86_64.so.2 (link to ld-2.\*.so)
+        - ld-2.\*.so (copied from /lib/x86_64-linux-gnu/ld-2.\*.so)
+        - libm.so (copied from /usr/lib/x86_64-linux-gnu/libm.so, and **edit**)
+        - libm.so.6 (link to libm-2.\*.so)
+        - libm-2.\*.so (coped from /lib/x86_64-linux-gnu/libm-2.\*.so)
+        - libmvec_nonshared.a
+          (coped from /usr/lib/x86_64-linux-gnu/libmvec_nonshared.a)
+        - libmvec.so.1 (link to libmvec-2.\*.so)
+        - libmvec-2.\*.so (copied from /lib/x86_64-linux-gnu/libmvec-2.27.so)
+        - libpthread.so
+          (coped from /usr/lib/x86_64-linux-gnu/libpthread.so, and **edit**)
+        - libpthread.so.0 (link to libpthread-2.\*.so)
+        - libpthread-2.\*.so
+          (coped from /lib/x86_64-linux-gnu/libpthread-2.\*.so)
+        - libpthread_nonshared.a
+          (coped from /usr/lib/x86_64-linux-gnu/libpthread_nonshared.a)
+        - libdl.so (link to libdl.so.2)
+        - libdl.so.2 (link to libdl-2.\*.so)
+        - libdl-2.\*.so (coped from /lib/x86_64-linux-gnu/libdl-2.\*.so)
+        - librt.so (link to librt.so.1)
+        - librt.so.1 (link to librt-2.\*.so)
+        - librt-2.\*.so (copied from /lib/x86_64-linux-gnu/librt-2.\*.so)
+        - ...
+
+You may have to adjust the symbolic links, and edit the path in libc.so,
+libm.so, and libpthread.so because those are text files!
+
+Windows (MinGW-w64)
+-------------------
+
+- ~/opt/ (any path)
+
+  - i686-w64-mingw32/
+
+    - mingw/
+
+      - include/ (copied from /mingw/include)
+      - lib/ (copied from /mingw/lib)
+
+Setup the toolchan
+==================
+
+MacOSX (Darwin)
+---------------
+
+Use a patched cctools, like `<https://github.com/tpoechtrager/cctools-port>`_.
+
+FreeBSD
+-------
+
+Use binutils. ::
+
+ configure \
+   --prefix=$HOME/opt/binutils \ # any path
+   --with-sysroot=$HOME/opt/x86_64-pc-freebsd9 \
+   --target=x86_64-pc-freebsd9 \
+   --enable-lto \
+   --enable-plugins \
+   --disable-nls \
+   --with-system-zlib
+
+GNU/Linux
+---------
+
+Use binutils. ::
+
+ configure \
+   --prefix=$HOME/opt/binutils \ # any path
+   --with-sysroot=$HOME/opt/x86_64-linux-gnu \
+   --target=x86_64-linux-gnu \
+   --enable-lto \
+   --enable-plugins \
+   --disable-nls \
+   --with-system-zlib
+
+Windows (MinGW-w64)
+-------------------
+
+Use binutils. ::
+
+ configure \
+   --prefix=$HOME/opt/binutils \ # any path
+   --with-sysroot=$HOME/opt/i686-w64-mingw32 \
+   --with-lib-path='=/mingw/mingw32/lib:=/mingw/lib' \ # from sysroot
+   --target=i686-w64-mingw32 \
+   --enable-lto \
+   --enable-plugins \
+   --disable-nls \
+   --with-system-zlib
+
+Setup gcc
+=========
+
+::
+
+ configure \
+   --prefix=$HOME/opt/gcc-7.3.0 \ # any path
+   --infodir=$HOME/opt/gcc-7.3.0/share/info \
+   --mandir=$HOME/opt/gcc-7.3.0/share/man \
+   --with-sysroot=$HOME/i686-w64-mingw32 \
+   --with-as=$HOME/opt/binutils/i686-w64-mingw32-as \ # absolute path
+   --with-ld=$HOME/opt/binutils/i686-w64-mingw32-ld \ # absolute path
+   --target=i686-w64-mingw32 \
+   --enable-languages=c,ada \
+   --disable-nls \
+   --with-tune=generic \
+   --with-system-zlib \
+   --enable-static \
+   --disable-shared \
+   --enable-shared=libgcc \
+   --disable-multilib \
+   --disable-checking
+
+Append your preferred options like ``--enable-lto``, ``--with-cpu=``, etc.
