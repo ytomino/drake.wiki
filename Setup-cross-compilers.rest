@@ -19,6 +19,8 @@ MacOSX (Darwin)
         (copied from /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOS10.9.sdk/usr/include)
       - lib/
         (copied from /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOS10.9.sdk/usr/lib)
+    - System/
+      (copied from /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOS10.9.sdk/System)
 
 FreeBSD
 -------
@@ -97,7 +99,13 @@ Setup the toolchan
 MacOSX (Darwin)
 ---------------
 
-Use a patched cctools, like `<https://github.com/tpoechtrager/cctools-port>`_.
+Use a patched cctools, like `<https://github.com/tpoechtrager/cctools-port>`_. ::
+
+ configure \
+   --prefix=$HOME/opt/cctools-895 \ # any path
+   --with-sysroot=$HOME/opt/x86_64-apple-darwin13 \
+   --target=x86_64-apple-darwin13 \
+   --with-llvm-config=/usr/bin/llvm-config-5.0
 
 FreeBSD
 -------
