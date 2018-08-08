@@ -102,10 +102,12 @@ MacOSX (Darwin)
 Use a patched cctools, like `<https://github.com/tpoechtrager/cctools-port>`_. ::
 
  configure \
-   --prefix=$HOME/opt/cctools-895 \ # any path
+   --prefix=$HOME/opt/cctools \ # any path
    --with-sysroot=$HOME/opt/x86_64-apple-darwin13 \
    --target=x86_64-apple-darwin13 \
    --with-llvm-config=/usr/bin/llvm-config-5.0
+
+``clang`` is required for ``ar``.
 
 FreeBSD
 -------
@@ -174,3 +176,5 @@ Setup gcc
    --disable-checking
 
 Append your preferred options like ``--enable-lto``, ``--with-cpu=``, etc.
+
+If the target is darwin, ``dsymutil`` is required for building libgcc. do ``ln -s /usr/bin/llvm-dsymutil-5.0 dsymutil``.
