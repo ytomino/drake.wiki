@@ -2,6 +2,11 @@ This page is my memo about Linux.
 
 .. contents::
 
+Versions
+********
+
+The current assumed base is Debian 9 (stretch), kernel 2.6 and glibc 2.24.
+
 Truncate a file after it acquired lock
 **************************************
 
