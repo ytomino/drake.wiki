@@ -7,165 +7,6 @@ Language specific improvements of the Ada front-end
 
 Version-information of the Ada frontend is missing in [[the changes page(s) of gcc|http://gcc.gnu.org/gcc-4.9/changes.html]].
 
-What's new in gcc-4.6
-+++++++++++++++++++++
-
-- -fomit-frame-pointer is defaulted.
-- Ada 2012 function expressions. (like ``function Zero return Integer is (0);``)
-- Ada 2012 use all type is accepted, but it has no effect.
-- Ada 2012 aspect syntax is accepted, but there are no useful aspects.
-- Ada 2012 generalized loop (like ``for E of Array``), but only with arrays.
-- Ada 2012 *in* (like ``E in X1 | Y1``), if/case expressions and quantified expressions.
-- Ada 2012, no null statement is required after labels or pragma.
-- Ada 2012 pragma CPU, and Default_Storage_Pool.
-- Ada 2012 attribute 'Max_Alignment_For_Allocation.
-- Ada 2012 aspect Post, and Pre.
-- new pragma Ada_2012 (Ada_12), Extensions_Allowed, Ordered, and Short_Descriptors (VMS).
-- new pragma from Ada 2012 aspect Independent, Independent_Components, and Predicate.
-- new pragma from implementation-defined aspect Invariant.
-- pragma Implemented_By_Entry is changed to pragma Implemented.
-- new attribute Ref, and Type_Key.
-- some builtin functions (like sin, cosh, nan or etc) are compiled to machine-code. The runtime library is not need. (some long double functions are important because FreeBSD does not have them.)
-- declared prototypes of builtin functions are checked. (but this check is excess. some right declarations are warned.)
-- tagged types have the abstract flag of itself.
-- an exception occurrence contains a column of source code.
-- meaning of the master-level values of tasks is changed.
-- bug fixed:
-  
-  - built-in-place functions having no arguments are fixed.
-  - Wide_Character/Wide_Wide_Character'Image are fixed.
-  - array of aliased components can be packed.
-
-What's new in gcc-4.7
-+++++++++++++++++++++
-
-- Ada 2012 use all type is implemented a little, very very limited. (only in initializing expressions)
-- Ada 2012 aliased arguments.
-- Ada 2012 user-defined indexing, but 'Variable_Indexing is always used for variable view. (RM requires to use 'Constant_Indexing for right-hand side expressions.)
-- Ada 2012 subpool.
-- Ada 2005 pragma Assertion_Policy.
-- Ada 2012 pramga Annotate (AAMP), Disable_Atomic_Synchronization, Dispatching_Domain, and Enable_Atomic_Synchronization.
-- Ada 2012 attribute 'Overlaps_Storage.
-- Ada 2012 aspect Constant_Indexing, Default_Iterator, Default_Value, Default_Component_Value, Dynamic_Predicate, Implicit_Dereference, Iterator_Element, Static_Predicate, Synchronization, Type_Invariant, and Variable_Indexing.
-- new pragma Implementation_Defined, Pure_12, Remote_Access_Type, and Simple_Storage_Pool_Type.
-- new attribute 'Descriptor_Size, 'Elab_Subp_Body, 'Simple_Storage_Pool, and 'System_Allocator_Alignment.
-- new attribute from Ada 2012 aspect 'Constant_Indexing, 'Default_Iterator, 'Implicit_Dereference, 'Iterator_Element, and 'Variable_Indexing.
-- new aspect Dimension, and Dimension_System.
-- new convention Ada_Pass_By_Copy, and Ada_Pass_By_Reference.
-- controlled objects do not have linked pointers now. (It's a big change for runtime! gcc-4.7 has many bugs related to this change.)
-- protected objects use read-write lock instead of mutex, if available.
-- any exceptions raised from other languages are mapped to ``System.Exceptions.Foreign_Exception``.
-- bug fixed:
-  
-  - `<http://gcc.gnu.org/bugzilla/show_bug.cgi?id=47748>`_ is fixed.
-  - The bug of pragma Inline_Always in gcc-4.6 is fixed.
-  
-- SPARK:
-  
-  - new pragma Test_Case.
-
-What's new in gcc-4.8
-+++++++++++++++++++++
-
-- -Og
-- -gnatn[12] for inlining control
-- Ada 2005 pragma Preelaborable_Initialization, Priority_Specific_Dispatching, and Relative_Deadline.
-- Ada 2012 attribute 'First_Valid, and 'Last_Valid.
-- Ada 2012 aspect Export, Convention, and Import.
-- new pragma Attribute_Definition, Check_Float_Overflow, Lock_Free (swithces protected objects from mutex or read-write lock to compare-and-swap), [[Loop_Optimize|http://gcc.gnu.org/onlinedocs/gnat_rm/Pragma-Loop_005fOptimize.html]] (auto-vectorize with Ada frontend), No_Inline, Overflow_Mode, Overriding_Renamings, Partition_Elaboration_Policy, and Rational.
-- pragma Warnings controls some warnings reported by gcc backend.
-- new attribute 'Atomic_Always_Lock_Free, 'Scalar_Storage_Order, 'Valid_Scalars, and 'Update.
-- new restriction No_Default_Initialization, No_Direct_Boolean_Operators, No_Exception_Propagation, No_Finalization, No_Implicit_Aliasing, No_Initialize_Scalars, No_Stream_Optimizations, and No_Tasking.
-- System.Address does not require alignment.
-- tasks do not have the names of theirs entries.
-- bug fixed:
-  
-  - User-defined indexing with two and more arguments functions.
-  - The crash is fixed when overloading of ``String``, ``Wide_String`` and ``Wide_Wide_String``.
-  - Discriminants are improved.
-  
-- SPARK:
-  
-  - new pragma Abstract_State, Assert_And_Cut, Assume, Global, Contract_Cases, Loop_Invariant, and Loop_Variant.
-  - new attribute 'Loop_Entry.
-
-What's new in gcc-4.9
-+++++++++++++++++++++
-
-- GNAT switched to Ada 2012 instead of Ada 2005 by default.
-- Ada 201Y raise expressions.
-- new pragma Allow_Integer_Address, Compiler_Unit_Warning, Provide_Shift_Operators, and Warning_As_Error.
-- new pragma from Ada 2012 aspect Post, Post_Class, Pre, Pre_Class, Type_Invariant, and Type_Invariant_Class.
-- pragma Import accepts C++ Exceptions
-- new attribute 'Iterable, 'Library_Level, and 'Restriction_Set.
-- new aspect Iterable
-- alignment is improved.
-- Stream_Element_Array/Storage_Element_Array'Read/Write are optimized.
-- bug fixed:
-  
-  - Type-conversion from a full-view of private type to a derived type declared outside of the package.
-  - predicates(?)
-  
-- SPARK:
-  
-  - new pragma Async_Readers, Depends, Async_Writers, Effective_Reads, and Effective_Writes, Initial_Condition, Initializes, Part_Of, Refined_Depends, Refined_Global, Refined_Post, and Refined_State.
-  - new aspect SPARK_Mode.
-
-What's new in gcc-5
-+++++++++++++++++++
-
-- integer overflow checking is defaulted.
-- Ada 2012 attribute 'Has_Same_Storage.
-- new pragma Default_Scalar_Storage_Order, No_Elaboration_Code_All, No_Tagged_Streams, Prefix_Exception_Messages, and Unevaluated_Use_Of_Old.
-- pragma Suppress_Initialization accepts variables instead of types.
-- new attribute 'Default_Scalar_Storage_Order, and 'Deref.
-- new restriction No_Fixed_IO, No_Multiple_Elaboration, No_Long_Long_Integers, and No_Use_Of_Entity.
-- new intrinsic functions Compilation_Date, and Compilation_Time.
-- new builtin functions __builtin_add_overflow and similar operations
-- Inline_Always and Intrinsic subprogram is not generated into object file.
-- Inline is effective for renames-stub.
-- imported function in Pure unit should be Pure_Function.
-- bug fixed:
-  
-  - static predicates for real and string types are now fully implemented.
-  - renaming generic intrinsic subprogram is fixed.
-  - pragma Provide_Shift_Operators is fixed.
-  - `not primitive but class-wide function is allowed for Default_Iterator. <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=62205>`_
-  
-- SPARK:
-  
-  - new pragma Default_Initial_Condition.
-
-What's new in gcc-6
-+++++++++++++++++++
-
-- SSE is enabled by default for x86 32bit environments.
-- Ada 201Y aspect Predicate_Failure.
-- new pragma Ignore_Pragma.
-- new pragma/aspect Volatile_Full_Access.
-- new aspect Disable_Controlled.
-- new restriction No_Dynamic_Sized_Objects, No_Implicit_Protected_Object_Allocations, No_Implicit_Task_Allocations, No_Task_At_Interrupt_Priority, and Pure_Barriers.
-- new check-identifiers Container_Checks, and Tampering_Check.
-- Alignment_Check is suppressed for the environments that can accept non-strict alignment.
-- Use of secondary stack is avoided for fixed-size types having discriminants. (e.g. Reference_Type)
-- More complex-layouted objects can be initialized statically (?)
-- "for .. of" loops can be optimized by non-standard expansion with Pseudo_Reference and Get_Element_Access.
-- A# and JGNAT features (including pragma and attribute) are removed from gcc.
-- handling .gpr is separated from gnatmake, unified to gprbuild.
-- the symbolic tracebacks option (-Es) is added into gnatbind, but unimplemented now.
-- bug fixed:
-  
-  - multiple predicates are now fully implemented, for AI12-0071.
-  - null procedures allowed in protected bodies.
-  - unnecessary Access_Check is removed for not null access.
-  - a function taking System.Address as its parameter, and declared in a Pure unit, is not pure now.
-  - Constant_Indexing is selected for right-hand expressions preferentially over Variable_Indexing according with RM 4.1.6 (12-15).
-  - `empty _elabs/_elabb by generic instantiation is removed <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=48013>`_ ([[My patch|Patch to remove empty _elabs _elabb]] is no longer needed!)
-
-- SPARK:
-
-  - new pragma Constant_After_Elaboration.
-
 What's new in gcc-7
 +++++++++++++++++++
 
@@ -199,6 +40,165 @@ What's new in gcc-7
 - new critical bug:
 
   - https://gcc.gnu.org/bugzilla/show_bug.cgi?id=81961
+
+What's new in gcc-6
++++++++++++++++++++
+
+- SSE is enabled by default for x86 32bit environments.
+- Ada 201Y aspect Predicate_Failure.
+- new pragma Ignore_Pragma.
+- new pragma/aspect Volatile_Full_Access.
+- new aspect Disable_Controlled.
+- new restriction No_Dynamic_Sized_Objects, No_Implicit_Protected_Object_Allocations, No_Implicit_Task_Allocations, No_Task_At_Interrupt_Priority, and Pure_Barriers.
+- new check-identifiers Container_Checks, and Tampering_Check.
+- Alignment_Check is suppressed for the environments that can accept non-strict alignment.
+- Use of secondary stack is avoided for fixed-size types having discriminants. (e.g. Reference_Type)
+- More complex-layouted objects can be initialized statically (?)
+- "for .. of" loops can be optimized by non-standard expansion with Pseudo_Reference and Get_Element_Access.
+- A# and JGNAT features (including pragma and attribute) are removed from gcc.
+- handling .gpr is separated from gnatmake, unified to gprbuild.
+- the symbolic tracebacks option (-Es) is added into gnatbind, but unimplemented now.
+- bug fixed:
+  
+  - multiple predicates are now fully implemented, for AI12-0071.
+  - null procedures allowed in protected bodies.
+  - unnecessary Access_Check is removed for not null access.
+  - a function taking System.Address as its parameter, and declared in a Pure unit, is not pure now.
+  - Constant_Indexing is selected for right-hand expressions preferentially over Variable_Indexing according with RM 4.1.6 (12-15).
+  - `empty _elabs/_elabb by generic instantiation is removed <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=48013>`_ ([[My patch|Patch to remove empty _elabs _elabb]] is no longer needed!)
+
+- SPARK:
+
+  - new pragma Constant_After_Elaboration.
+
+What's new in gcc-5
++++++++++++++++++++
+
+- integer overflow checking is defaulted.
+- Ada 2012 attribute 'Has_Same_Storage.
+- new pragma Default_Scalar_Storage_Order, No_Elaboration_Code_All, No_Tagged_Streams, Prefix_Exception_Messages, and Unevaluated_Use_Of_Old.
+- pragma Suppress_Initialization accepts variables instead of types.
+- new attribute 'Default_Scalar_Storage_Order, and 'Deref.
+- new restriction No_Fixed_IO, No_Multiple_Elaboration, No_Long_Long_Integers, and No_Use_Of_Entity.
+- new intrinsic functions Compilation_Date, and Compilation_Time.
+- new builtin functions __builtin_add_overflow and similar operations
+- Inline_Always and Intrinsic subprogram is not generated into object file.
+- Inline is effective for renames-stub.
+- imported function in Pure unit should be Pure_Function.
+- bug fixed:
+  
+  - static predicates for real and string types are now fully implemented.
+  - renaming generic intrinsic subprogram is fixed.
+  - pragma Provide_Shift_Operators is fixed.
+  - `not primitive but class-wide function is allowed for Default_Iterator. <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=62205>`_
+  
+- SPARK:
+  
+  - new pragma Default_Initial_Condition.
+
+What's new in gcc-4.9
++++++++++++++++++++++
+
+- GNAT switched to Ada 2012 instead of Ada 2005 by default.
+- Ada 201Y raise expressions.
+- new pragma Allow_Integer_Address, Compiler_Unit_Warning, Provide_Shift_Operators, and Warning_As_Error.
+- new pragma from Ada 2012 aspect Post, Post_Class, Pre, Pre_Class, Type_Invariant, and Type_Invariant_Class.
+- pragma Import accepts C++ Exceptions
+- new attribute 'Iterable, 'Library_Level, and 'Restriction_Set.
+- new aspect Iterable
+- alignment is improved.
+- Stream_Element_Array/Storage_Element_Array'Read/Write are optimized.
+- bug fixed:
+  
+  - Type-conversion from a full-view of private type to a derived type declared outside of the package.
+  - predicates(?)
+  
+- SPARK:
+  
+  - new pragma Async_Readers, Depends, Async_Writers, Effective_Reads, and Effective_Writes, Initial_Condition, Initializes, Part_Of, Refined_Depends, Refined_Global, Refined_Post, and Refined_State.
+  - new aspect SPARK_Mode.
+
+What's new in gcc-4.8
++++++++++++++++++++++
+
+- -Og
+- -gnatn[12] for inlining control
+- Ada 2005 pragma Preelaborable_Initialization, Priority_Specific_Dispatching, and Relative_Deadline.
+- Ada 2012 attribute 'First_Valid, and 'Last_Valid.
+- Ada 2012 aspect Export, Convention, and Import.
+- new pragma Attribute_Definition, Check_Float_Overflow, Lock_Free (swithces protected objects from mutex or read-write lock to compare-and-swap), [[Loop_Optimize|http://gcc.gnu.org/onlinedocs/gnat_rm/Pragma-Loop_005fOptimize.html]] (auto-vectorize with Ada frontend), No_Inline, Overflow_Mode, Overriding_Renamings, Partition_Elaboration_Policy, and Rational.
+- pragma Warnings controls some warnings reported by gcc backend.
+- new attribute 'Atomic_Always_Lock_Free, 'Scalar_Storage_Order, 'Valid_Scalars, and 'Update.
+- new restriction No_Default_Initialization, No_Direct_Boolean_Operators, No_Exception_Propagation, No_Finalization, No_Implicit_Aliasing, No_Initialize_Scalars, No_Stream_Optimizations, and No_Tasking.
+- System.Address does not require alignment.
+- tasks do not have the names of theirs entries.
+- bug fixed:
+  
+  - User-defined indexing with two and more arguments functions.
+  - The crash is fixed when overloading of ``String``, ``Wide_String`` and ``Wide_Wide_String``.
+  - Discriminants are improved.
+  
+- SPARK:
+  
+  - new pragma Abstract_State, Assert_And_Cut, Assume, Global, Contract_Cases, Loop_Invariant, and Loop_Variant.
+  - new attribute 'Loop_Entry.
+
+What's new in gcc-4.7
++++++++++++++++++++++
+
+- Ada 2012 use all type is implemented a little, very very limited. (only in initializing expressions)
+- Ada 2012 aliased arguments.
+- Ada 2012 user-defined indexing, but 'Variable_Indexing is always used for variable view. (RM requires to use 'Constant_Indexing for right-hand side expressions.)
+- Ada 2012 subpool.
+- Ada 2005 pragma Assertion_Policy.
+- Ada 2012 pramga Annotate (AAMP), Disable_Atomic_Synchronization, Dispatching_Domain, and Enable_Atomic_Synchronization.
+- Ada 2012 attribute 'Overlaps_Storage.
+- Ada 2012 aspect Constant_Indexing, Default_Iterator, Default_Value, Default_Component_Value, Dynamic_Predicate, Implicit_Dereference, Iterator_Element, Static_Predicate, Synchronization, Type_Invariant, and Variable_Indexing.
+- new pragma Implementation_Defined, Pure_12, Remote_Access_Type, and Simple_Storage_Pool_Type.
+- new attribute 'Descriptor_Size, 'Elab_Subp_Body, 'Simple_Storage_Pool, and 'System_Allocator_Alignment.
+- new attribute from Ada 2012 aspect 'Constant_Indexing, 'Default_Iterator, 'Implicit_Dereference, 'Iterator_Element, and 'Variable_Indexing.
+- new aspect Dimension, and Dimension_System.
+- new convention Ada_Pass_By_Copy, and Ada_Pass_By_Reference.
+- controlled objects do not have linked pointers now. (It's a big change for runtime! gcc-4.7 has many bugs related to this change.)
+- protected objects use read-write lock instead of mutex, if available.
+- any exceptions raised from other languages are mapped to ``System.Exceptions.Foreign_Exception``.
+- bug fixed:
+  
+  - `<http://gcc.gnu.org/bugzilla/show_bug.cgi?id=47748>`_ is fixed.
+  - The bug of pragma Inline_Always in gcc-4.6 is fixed.
+  
+- SPARK:
+  
+  - new pragma Test_Case.
+
+What's new in gcc-4.6
++++++++++++++++++++++
+
+- -fomit-frame-pointer is defaulted.
+- Ada 2012 function expressions. (like ``function Zero return Integer is (0);``)
+- Ada 2012 use all type is accepted, but it has no effect.
+- Ada 2012 aspect syntax is accepted, but there are no useful aspects.
+- Ada 2012 generalized loop (like ``for E of Array``), but only with arrays.
+- Ada 2012 *in* (like ``E in X1 | Y1``), if/case expressions and quantified expressions.
+- Ada 2012, no null statement is required after labels or pragma.
+- Ada 2012 pragma CPU, and Default_Storage_Pool.
+- Ada 2012 attribute 'Max_Alignment_For_Allocation.
+- Ada 2012 aspect Post, and Pre.
+- new pragma Ada_2012 (Ada_12), Extensions_Allowed, Ordered, and Short_Descriptors (VMS).
+- new pragma from Ada 2012 aspect Independent, Independent_Components, and Predicate.
+- new pragma from implementation-defined aspect Invariant.
+- pragma Implemented_By_Entry is changed to pragma Implemented.
+- new attribute Ref, and Type_Key.
+- some builtin functions (like sin, cosh, nan or etc) are compiled to machine-code. The runtime library is not need. (some long double functions are important because FreeBSD does not have them.)
+- declared prototypes of builtin functions are checked. (but this check is excess. some right declarations are warned.)
+- tagged types have the abstract flag of itself.
+- an exception occurrence contains a column of source code.
+- meaning of the master-level values of tasks is changed.
+- bug fixed:
+  
+  - built-in-place functions having no arguments are fixed.
+  - Wide_Character/Wide_Wide_Character'Image are fixed.
+  - array of aliased components can be packed.
 
 Unsupported Ada features of Ada frontend
 ****************************************
