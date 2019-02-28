@@ -12,7 +12,6 @@ What's new in gcc-8
 
 - ``-gnat2020``.
 - new warning switch ``-gnatwE`` to treat all run-time warnings as errors.
-- new switch of gnatbind ``-Dnnn`` for default secondary stack size.
 - new pragma Ada_2020, No_Component_Reordering, Deadline_Floor, and No_Heap_Finalization.
 - new aspect No_Inline.
 - new restriction Static_Dispatch_Tables.
@@ -26,6 +25,7 @@ What's new in gcc-8
 - ineffective use clauses are warned.
 - new warnings for late dispatching primitives, ``-gnatw.j``.
 - debug information for imported entities are generated.
+- the output of gnatbind ``-Dnnn`` (default secondary stack size) is changed.
 - command name is displayed on unhandled exception. (e.g. ``Execution of ./a.out terminated by unhandled exception``.)
 
 - bug fixed:
