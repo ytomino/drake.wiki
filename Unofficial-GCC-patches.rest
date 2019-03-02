@@ -6,14 +6,14 @@ Patches
 -------
 
 .. csv-table::
- :header: "Patch \\\\ GCC Version", 4.5, 4.6, 4.7, 4.8, 4.9, 5, 6, 7
- :widths: 65, 5, 5, 5, 5, 5, 5, 5, 5
+ :header: "Patch \\\\ GCC Version", 4.5, 4.6, 4.7, 4.8, 4.9, 5, 6, 7, 8
+ :widths: 65, 5, 5, 5, 5, 5, 5, 5, 5, 5
  
- [[Patch to match anonymous access discriminants of formal types]], *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*
- [[Patch to always use Raise_From_Controlled_Operation]],           *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*
- [[Patch to remove empty finalize_spec finalize_body]],             *N*, *N*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*
- [[Patch to fix global buffer overflow reported by ASAN]],          *N*, *N*, *N*, *Y*, *Y*, *Y*, *Y*, *Y*
- [[Patch to remove _master of access types across limited with]],   *N*, *N*, *N*, *N*, *N*, *Y*, *Y*, *Y*
+ [[Patch to match anonymous access discriminants of formal types]], *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*
+ [[Patch to always use Raise_From_Controlled_Operation]],           *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*
+ [[Patch to remove empty finalize_spec finalize_body]],             *N*, *N*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*
+ [[Patch to fix global buffer overflow reported by ASAN]],          *N*, *N*, *N*, *Y*, *Y*, *Y*, *Y*, *Y*, *Y*
+ [[Patch to remove _master of access types across limited with]],   *N*, *N*, *N*, *N*, *N*, *Y*, *Y*, *Y*, *Y*
 
 (*Y* means applicable the patch, *N* means not applicable the patch.)
 
@@ -69,13 +69,6 @@ AdaCore introduced new finalization-master mechanism and many bugs with it in gc
 - https://gcc.gnu.org/bugzilla/show_bug.cgi?id=55725
   
   (Example: https://gist.github.com/ytomino/4239744)
-
-Class-wide precondition bug (misunderstanding)
-++++++++++++++++++++++++++++++++++++++++++++++
-
-See [[https://groups.google.com/d/msg/comp.lang.ada/3wVf_dRpdX0/xKfxZDya7YUJ]].
-
-To avoid this the ``Pre'Class`` aspect is not used.
 
 Ancestor parts could not be aggregated bug
 ++++++++++++++++++++++++++++++++++++++++++
