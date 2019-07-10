@@ -128,3 +128,8 @@ At the real operating systems, the rules of case insensitive to compare file nam
 See [[http://blogs.msdn.com/b/michkap/archive/2005/10/17/481600.aspx]]
 
 Also, reference [[Darwin and HFS+|Darwin-Notes]].
+
+Leap seconds on Windows 10
+**************************
+
+"23:59:60" が有り得るらしい。drake側は未サポート。
