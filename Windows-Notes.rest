@@ -132,4 +132,16 @@ Also, reference [[Darwin and HFS+|Darwin-Notes]].
 Leap seconds on Windows 10
 **************************
 
-"23:59:60" が有り得るらしい。drake側は未サポート。
+"23:59:60" を処理できます。
+
+実装後に閏秒はまだ実施されていないのでテストのためには追加しないといけない。2018年以降でないと追加不可能。そのため実施済みの閏秒を使うことはできない。
+
+.. code-block::
+
+ w32tm /leapseconds /add:+YYYY:MM:DDThh:mm /force /testmode
+
+削除は ``/remove`` でいいらしい。
+
+実行ファイル単位で有効にするには ``HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options`` にexe名を追加して ``GlobalFlag2`` を1(DWORD) に。
+
+https://techcommunity.microsoft.com/t5/Networking-Blog/Leap-Seconds-for-the-IT-Pro-What-you-need-to-know/ba-p/339811
