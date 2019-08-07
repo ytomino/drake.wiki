@@ -43,3 +43,10 @@ posix_spawn
 ***********
 
 posix_spawn cannot detect errors if glibc < 2.26.
+
+Leap seconds on Linux
+*********************
+
+.. code-block::
+
+ TZ=/usr/share/zoneinfo/right/...
