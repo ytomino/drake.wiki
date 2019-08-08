@@ -364,6 +364,17 @@ Save your source code as UTF-8, and compile it while keeping the binary form by 
 
 Inevitably, the unicode identifier can not be used since the compiler don't think source code as UTF-8.
 
+Ada.Calendar
+------------
+
+GNAT runtime does not follow the leap-seconds setting of the operating system, against AARM 9.6.1(89.b/2).
+Instead, it follows the switch ``-y`` of ``gnatbind``.
+
+Drake follows the operating system.
+
+The representation of ``Ada.Calendar.Time`` is shifted by whether the leap-seconds is enabled or not, on both runtimes.
+So it should be careful for writing ``Time`` as binary to any file.
+
 Ada.Strings.Fixed.Move
 ----------------------
 
