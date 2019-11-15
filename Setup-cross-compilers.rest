@@ -105,10 +105,10 @@ Use a patched cctools, like `<https://github.com/tpoechtrager/cctools-port>`_. :
    --prefix=$HOME/opt/cctools \ # any path
    --with-sysroot=$HOME/opt/x86_64-apple-darwin13 \
    --target=x86_64-apple-darwin13 \
+   --disable-clang-as \
    --with-llvm-config=/usr/bin/llvm-config-5.0
 
-``clang`` is required for ``ar``.
-If you don't want to use ``clang``, `MacPorts's patch <https://github.com/macports/macports-ports/blob/master/devel/cctools/files/not-clang.patch>`_ is useful.
+``clang`` is required for building cctools.
 
 FreeBSD
 -------
