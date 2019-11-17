@@ -57,3 +57,9 @@ https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=197695
 https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=198570
 
 ``F_GETPATH`` is proposed, but there is no reaction.
+
+__attribute__((destructor))
+***************************
+
+9向けにリンクしたバイナリを11で実行するとデストラクタが動きませんでした。
+要追調査。
