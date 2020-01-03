@@ -7,6 +7,17 @@ Language specific improvements of the Ada front-end
 
 Version-information of the Ada frontend is missing in [[the changes page(s) of gcc|http://gcc.gnu.org/gcc-4.9/changes.html]].
 
+What's new in gcc-10
+++++++++++++++++++++
+
+- new builtin function ``__builtin_roundeven``.
+
+What's new in gcc-9
++++++++++++++++++++
+
+- OpenACC
+- new builtin functions ``__builtin_expect_with_probability``, ``__builtin_has_attribute``, and ``__builtin_speculation_safe_value``.
+
 What's new in gcc-8
 +++++++++++++++++++
 
@@ -46,6 +57,7 @@ What's new in gcc-7
 - new attribute Finalization_Size.
 - new assertion policy Suppressible.
 - new intrinsic subprogram Compilation_ISO_Date.
+- new builtin function ``__builtin_add_overflow_p``, `` __builtin_sub_overflow_p``, and `` __builtin_mul_overflow_p``.
 - the restriction No_Implicit_Loops is no longer partition-wide.
 - the pragma Compile_Time_Warning and Compile_Time_Error works fully for 'Size and 'Alignment.
 - the pragma Implicit_Packing works fully for array of scalar types.
@@ -107,7 +119,7 @@ What's new in gcc-5
 - new attribute 'Default_Scalar_Storage_Order, and 'Deref.
 - new restriction No_Fixed_IO, No_Multiple_Elaboration, No_Long_Long_Integers, and No_Use_Of_Entity.
 - new intrinsic functions Compilation_Date, and Compilation_Time.
-- new builtin functions __builtin_add_overflow and similar operations
+- new builtin functions ``__builtin_add_overflow``, ``__builtin_sub_overflow``, and ``__builtin_mul_overflow``.
 - Inline_Always and Intrinsic subprogram is not generated into object file.
 - Inline is effective for renames-stub.
 - imported function in Pure unit should be Pure_Function.
