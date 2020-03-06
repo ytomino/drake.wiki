@@ -187,11 +187,19 @@ Setup gcc
 
 Append your preferred options like ``--enable-lto``, ``--with-cpu=``, etc.
 
-If the target is Darwin, *dsymutil* is required for building libgcc.
-Do ``ln -s /usr/bin/llvm-dsymutil-5.0 ~/bin/dsymutil``.
+MacOSX (Darwin)
+---------------
+
+If the target is Darwin, just *dsymutil* is required for building libgcc.
+Do ``ln -s /usr/bin/llvm-dsymutil-5.0 ~/bin/dsymutil`` (any directory in ``PATH``).
+
+Windows (MinGW-w64)
+-------------------
 
 If the target is MinGW-w64, the old paths */mingw/include* and */mingw/lib* are hard-coded in gcc.
 They should be fixed, or make a symbolic link.
+
+Refer https://github.com/msys2/MINGW-packages/tree/master/mingw-w64-gcc.
 
 .. code-block:: diff
 
