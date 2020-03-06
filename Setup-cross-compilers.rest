@@ -4,7 +4,7 @@ Put the headers and libraries
 =============================
 
 Copy the files from the target to the host.
-``tar`` is a good tool to copy a whole directory structure with keeping links.
+*tar* is a good tool to copy a whole directory structure with keeping links.
 
 MacOSX (Darwin)
 ---------------
@@ -78,8 +78,7 @@ Linux
         - librt-2.\*.so (copied from /lib/x86_64-linux-gnu/librt-2.\*.so)
         - ...
 
-You may have to adjust the symbolic links, and edit the path in libc.so,
-libm.so, and libpthread.so because those are text files!
+You may have to adjust the symbolic links, and edit the path in *libc.so*, *libm.so*, and *libpthread.so* because those are text files!
 
 Windows (MinGW-w64)
 -------------------
@@ -115,7 +114,7 @@ Use a patched cctools, like `<https://github.com/tpoechtrager/cctools-port>`_. :
    --disable-clang-as \
    --with-llvm-config=/usr/bin/llvm-config-5.0
 
-``clang`` is required for building cctools.
+*clang* is required for building cctools.
 
 FreeBSD
 -------
@@ -188,9 +187,10 @@ Setup gcc
 
 Append your preferred options like ``--enable-lto``, ``--with-cpu=``, etc.
 
-If the target is darwin, ``dsymutil`` is required for building libgcc. do ``ln -s /usr/bin/llvm-dsymutil-5.0 dsymutil``.
+If the target is Darwin, *dsymutil* is required for building libgcc.
+Do ``ln -s /usr/bin/llvm-dsymutil-5.0 ~/bin/dsymutil``.
 
-If the target is MinGW-w64, the old paths /mingw/include and /mingw/lib are hard-coded in gcc.
+If the target is MinGW-w64, the old paths */mingw/include* and */mingw/lib* are hard-coded in gcc.
 They should be fixed, or make a symbolic link.
 
 .. code-block:: diff
