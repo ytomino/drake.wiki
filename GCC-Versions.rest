@@ -11,12 +11,35 @@ What's new in gcc-10
 ++++++++++++++++++++
 
 - new builtin function ``__builtin_roundeven``.
+- new style switch ``-gnatyD``.
+- the pragma Machine_Attribute accepts "flatten", "used", "cold", "hot", "target", and "target_clones".
+- the pragma No_Inline works for generic subprograms and protected subprograms (?)
+- Rotate_Left and Rotate_Right are optimized (?)
+- record aggregates are more optimized (?)
+- the warnings for unaligned records works for arrays, ``-gnatw.z``.
 
 What's new in gcc-9
 +++++++++++++++++++
 
 - OpenACC.
 - new builtin functions ``__builtin_expect_with_probability``, ``__builtin_has_attribute``, and ``__builtin_speculation_safe_value``.
+- ``-fgnat-encodings``.
+- new pragma Acc_Data, Acc_Kernels, Acc_Loop, and Acc_Parallel.
+- the pragma Discard_Names can be applied to tagged types.
+- the pragma Thread_Local_Storage accepts composite types.
+- ``gnatbind -Q0`` suppresses for allocating secondary stack.
+- the attribute 'Address can be specified for controlled objects.
+- the attribute 'Max_Size_In_Storage_Elements includes the size of 'First and 'Last.
+- Atomic or Volatile parameter passing are changed according with RM C.6(19).
+- validation checkings of constrained subtype are more optimized (?)
+- renamed subprograms in generic are more inlined (?)
+- thunks of interfaces are more optimized (?)
+- callings pure functions having by-reference in parameters are optimized (?)
+- assignments to packed elements are more optimized (?)
+- unused formal parameters of expression functions are warned.
+- binding:
+
+  - ``-fdump-ada-spec`` generates Ada 2012 syntax.
 
 What's new in gcc-8
 +++++++++++++++++++
