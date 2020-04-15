@@ -15,7 +15,7 @@ What's new in gcc-10
 What's new in gcc-9
 +++++++++++++++++++
 
-- OpenACC
+- OpenACC.
 - new builtin functions ``__builtin_expect_with_probability``, ``__builtin_has_attribute``, and ``__builtin_speculation_safe_value``.
 
 What's new in gcc-8
@@ -141,9 +141,9 @@ What's new in gcc-4.9
 - Ada 201Y raise expressions.
 - new pragma Allow_Integer_Address, Compiler_Unit_Warning, Provide_Shift_Operators, and Warning_As_Error.
 - new pragma from Ada 2012 aspect Post, Post_Class, Pre, Pre_Class, Type_Invariant, and Type_Invariant_Class.
-- pragma Import accepts C++ Exceptions
+- pragma Import accepts C++ Exceptions.
 - new attribute 'Iterable, 'Library_Level, and 'Restriction_Set.
-- new aspect Iterable
+- new aspect Iterable.
 - alignment is improved.
 - Stream_Element_Array/Storage_Element_Array'Read/Write are optimized.
 - bug fixed:
@@ -159,8 +159,8 @@ What's new in gcc-4.9
 What's new in gcc-4.8
 +++++++++++++++++++++
 
-- -Og
-- -gnatn[12] for inlining control
+- -Og.
+- -gnatn[12] for inlining control.
 - Ada 2005 pragma Preelaborable_Initialization, Priority_Specific_Dispatching, and Relative_Deadline.
 - Ada 2012 attribute 'First_Valid, and 'Last_Valid.
 - Ada 2012 aspect Export, Convention, and Import.
