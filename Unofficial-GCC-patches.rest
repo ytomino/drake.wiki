@@ -42,25 +42,6 @@ GNAT has many name-lookup bugs related to generics, renames or use type clauses.
 - https://gcc.gnu.org/bugzilla/show_bug.cgi?id=48039
 - https://gcc.gnu.org/bugzilla/show_bug.cgi?id=64869
 
-Prototype checking for intrinsic functions is too strong in gcc-4.6
-+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-AdaCore introduced prototype checking for intrinsic functions in gcc-4.6 .
-It's too strong, however, and warns against correct declarations.
-
-.. code-block:: ada
-
-  function isinff (x : Standard.Float) return Integer;
-  pragma Import (Intrinsic, isinff, "__builtin_isinff"); -- ok
-  
-  function isinf (x : Long_Float) return Integer;
-  pragma Import (Intrinsic, isinf, "__builtin_isinf"); -- it's right, but warned!
-
-  function isinfl (x : Long_Long_Float) return Integer;
-  pragma Import (Intrinsic, isinfl, "__builtin_isinfl"); -- ok
-
-Because ``DOUBLE``-version builtin functions are declared as not ``DOUBLE``, but instead as ``VAR`` in [[builtins.def|http://gcc.gnu.org/svn/gcc/trunk/gcc/builtins.def]] the checker in the Ada frontend does not take ``VAR`` correctly.
-
 Build-in-place bug from gcc-4.7
 +++++++++++++++++++++++++++++++
 
