@@ -19,12 +19,29 @@ What's new in gcc-10
 - the pragma Initialize_Scalars accepts a pair of the type and the initial value as its parameter.
 - the pragma Machine_Attribute can handle "flatten", "used", "cold", "hot", "target", and "target_clones", and accepts plural parameters.
 - the pragma No_Inline works for generic subprograms and protected subprograms (?)
+- the attribute Alignment accepts 0 as 1.
+- the attribute Machine_Rounding is inlined.
 - Rotate_Left and Rotate_Right are optimized (?)
 - record aggregates are more optimized (?)
+- atomic types accept Pack with no effect.
+- composite atomic object are accessed as atomic.
+- private "=" is allowed.
+- non-tagged derived type parameter of generic does not match any tagged type.
+- discriminant in aggregate can be non-static.
+- raise expression can be used in expression that is limited type.
 - the warnings for unaligned records works for arrays, ``-gnatw.z``.
+- the warnings for unused are suppressed in the presence of the other errors.
+- the warnings for library-level anonymous allocators are suppressed.
+- the warnings for unused dispatching parameters are suppressed.
+- some Dynamic_Predicate (for integer types?) is checked in compile-time if static and warned if it failed.
+- required runtime library:
+  
+  - Copy_Bitfield
+  
 - gnatbind:
   
   - new gnatbind switch ``-H``, and ``-minimal``.
+  - the elaboration-order mechanism is changed.
   
 - bug fixed:
   
