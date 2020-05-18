@@ -13,7 +13,6 @@ What's new in gcc-10
 - new builtin function ``__builtin_roundeven``.
 - new warning switch ``-gnatw_a``/``-gnatw_A``, ``-gnatw_c``/``-gnatw_C``, and ``-gnatw_r``/``-gnatw_R``.
 - new style switch ``-gnatyD``.
-- new gnatbind switch ``-H``, and ``-minimal``.
 - new pragma Aggregate_Individually_Assign, Name_Max_Entry_Queue_Length(Ada 2020), and No_Caching.
 - new attribute 'Reduce(Ada 2020).
 - new aspect No_Caching.
@@ -23,6 +22,10 @@ What's new in gcc-10
 - Rotate_Left and Rotate_Right are optimized (?)
 - record aggregates are more optimized (?)
 - the warnings for unaligned records works for arrays, ``-gnatw.z``.
+- gnatbind:
+  
+  - new gnatbind switch ``-H``, and ``-minimal``.
+  
 - bug fixed:
   
   - https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65696
@@ -36,7 +39,6 @@ What's new in gcc-9
 - new pragma Acc_Data, Acc_Kernels, Acc_Loop, and Acc_Parallel.
 - the pragma Discard_Names can be applied to tagged types.
 - the pragma Thread_Local_Storage accepts composite types.
-- ``gnatbind -Q0`` suppresses for allocating secondary stack.
 - the attribute 'Address can be specified for controlled objects.
 - the attribute 'Max_Size_In_Storage_Elements includes the size of 'First and 'Last.
 - Atomic or Volatile parameter passing are changed according with RM C.6(19).
@@ -46,6 +48,10 @@ What's new in gcc-9
 - callings pure functions having by-reference in parameters are optimized (?)
 - assignments to packed elements are more optimized (?)
 - unused formal parameters of expression functions are warned.
+- gnatbind:
+  
+  - ``gnatbind -Q0`` suppresses for allocating secondary stack.
+  
 - binding:
 
   - ``-fdump-ada-spec`` generates Ada 2012 syntax.
@@ -68,9 +74,11 @@ What's new in gcc-8
 - ineffective use clauses are warned.
 - new warnings for late dispatching primitives, ``-gnatw.j``.
 - debug information for imported entities are generated.
-- the output of gnatbind ``-Dnnn`` (default secondary stack size) is changed.
 - command name is displayed on unhandled exception. (e.g. ``Execution of ./a.out terminated by unhandled exception``.)
-
+- gnatbind:
+  
+  - the output of gnatbind ``-Dnnn`` (default secondary stack size) is changed.
+  
 - bug fixed:
 
   - the behavior of Pre'Class (AI12-0131).
@@ -102,7 +110,10 @@ What's new in gcc-7
 - returning strings and accessors are more optimized (?)
 - string comparisons are static for static predicates.
 - `-gnatceg <https://gcc.gnu.org/onlinedocs/gnat_ugn/Running-the-C-Header-Generator.html>`_.
-- the elaboration order algorithm of gnatbind is improved, and a new switch ``-f``.
+- gnatbind:
+  
+  - the elaboration order algorithm of gnatbind is improved, and a new switch ``-f``.
+  
 - bug fixed:
   
   - incomplete types in profiles are more supported.
@@ -127,7 +138,10 @@ What's new in gcc-6
 - "for .. of" loops can be optimized by non-standard expansion with Pseudo_Reference and Get_Element_Access.
 - A# and JGNAT features (including pragma and attribute) are removed from gcc.
 - handling .gpr is separated from gnatmake, unified to gprbuild.
-- the symbolic tracebacks option (-Es) is added into gnatbind, but unimplemented now.
+- gnatbind:
+  
+  - the symbolic tracebacks option (-Es) is added into gnatbind, but unimplemented now.
+  
 - bug fixed:
   
   - multiple predicates are now fully implemented, for AI12-0071.
