@@ -11,12 +11,21 @@ What's new in gcc-10
 ++++++++++++++++++++
 
 - new builtin function ``__builtin_roundeven``.
+- new warning switch ``-gnatw_a``/``-gnatw_A``, ``-gnatw_c``/``-gnatw_C``, and ``-gnatw_r``/``-gnatw_R``.
 - new style switch ``-gnatyD``.
-- the pragma Machine_Attribute accepts "flatten", "used", "cold", "hot", "target", and "target_clones".
+- new gnatbind switch ``-H``, and ``-minimal``.
+- new pragma Aggregate_Individually_Assign, Name_Max_Entry_Queue_Length(Ada 2020), and No_Caching.
+- new attribute 'Reduce(Ada 2020).
+- new aspect No_Caching.
+- the pragma Initialize_Scalars accepts a pair of the type and the initial value as its parameter.
+- the pragma Machine_Attribute can handle "flatten", "used", "cold", "hot", "target", and "target_clones", and accepts plural parameters.
 - the pragma No_Inline works for generic subprograms and protected subprograms (?)
 - Rotate_Left and Rotate_Right are optimized (?)
 - record aggregates are more optimized (?)
 - the warnings for unaligned records works for arrays, ``-gnatw.z``.
+- bug fixed:
+  
+  - https://gcc.gnu.org/bugzilla/show_bug.cgi?id=65696
 
 What's new in gcc-9
 +++++++++++++++++++
