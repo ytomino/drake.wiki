@@ -13,6 +13,7 @@ What's new in gcc-10
 - new builtin function ``__builtin_roundeven``.
 - new warning switch ``-gnatw_a``/``-gnatw_A``, ``-gnatw_c``/``-gnatw_C``, and ``-gnatw_r``/``-gnatw_R``.
 - new style switch ``-gnatyD``.
+- ``[`` ``]`` for array aggregates(Ada 2020).
 - new pragma Aggregate_Individually_Assign, Name_Max_Entry_Queue_Length(Ada 2020), and No_Caching.
 - new attribute 'Reduce(Ada 2020).
 - new aspect No_Caching.
