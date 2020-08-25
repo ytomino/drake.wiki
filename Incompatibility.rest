@@ -151,7 +151,7 @@ Some packages (e.g. ``Ada.Strings.Bounded`` and etc...) are separated since conv
 
  with A_Impl_1;
  with A_Impl_2;
- pacakge A is
+ package A is
     subtype T is A_Impl_1.T;
     function "=" (Lef, Right : T) return Boolean renames A_Impl_1."=";
     procedure P renames A_Impl_2.P;
