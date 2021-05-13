@@ -7,6 +7,30 @@ Language specific improvements of the Ada front-end
 
 Version-information of the Ada frontend is missing in [[the changes page(s) of gcc|http://gcc.gnu.org/gcc-4.9/changes.html]].
 
+What's new in gcc-11
+++++++++++++++++++++
+
+- Long_Long_Long_Integer.
+- ``-gnateb`` and ``-gnaten``.
+- new aspect Exclusive_Functions, Full_Access_Only, Integer_Literal, Real_Literal, Stable_Properties, Static, String_Literal, and Yield(Ada 2020).
+- new attribute 'Put_Image(Ada 2020).
+- new attribute 'Small_Denominator, 'Small_Numerator, and Standard'Max_Integer_Size.
+- new pragma CUDA_Execute, and CUDA_Global, and Test_Case.
+- new convention C_Variadic_n(Ada 2012 Technical Corrigendum 1).
+- new restriction No_Unrecognized_Aspects and No_Unrecognized_Pragmas.
+- the pragma Assertion_Policy gets new option Subprogram_Variant.
+- the pragma Profile gets new option Jorvik.
+- the pragma Acc_Data, Acc_Kernels, Acc_Loop, Acc_Parallel, and Polling are removed.
+- The iterator filters.
+- gnatbind:
+  
+  - new gnatbind switch ``-xdr``.
+  
+- SPARK:
+  
+  - new aspect Relaxed_Initialization and Subprogram_Variant.
+  - new attribute 'Initialized.
+
 What's new in gcc-10
 ++++++++++++++++++++
 
