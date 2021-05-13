@@ -18,10 +18,14 @@ What's new in gcc-11
 - new pragma CUDA_Execute, and CUDA_Global, and Test_Case.
 - new convention C_Variadic_n(Ada 2012 Technical Corrigendum 1).
 - new restriction No_Unrecognized_Aspects and No_Unrecognized_Pragmas.
+- most of the attribute 'Image and 'Value are reimplemented.
 - the pragma Assertion_Policy gets new option Subprogram_Variant.
-- the pragma Profile gets new option Jorvik.
+- the pragma Profile gets new option Jorvik(Ada 2020).
+- the aspect/pragma No_Return can accept a function(Ada 2020).
 - the pragma Acc_Data, Acc_Kernels, Acc_Loop, Acc_Parallel, and Polling are removed.
-- The iterator filters.
+- The iterator filters(Ada 2020).
+- The declare expressions(Ada 2020).
+- Any values are renamable and a subtype names is optional now in the renaming(Ada 2020).
 - gnatbind:
   
   - new gnatbind switch ``-xdr``.
